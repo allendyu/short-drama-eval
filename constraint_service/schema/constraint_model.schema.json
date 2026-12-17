@@ -1,0 +1,303 @@
+{
+  "$defs": {
+    "Ambiguity": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "minLength": 2,
+          "title": "Question",
+          "type": "string"
+        },
+        "assumption": {
+          "description": "在本模型中采用的处理假设",
+          "minLength": 1,
+          "title": "Assumption",
+          "type": "string"
+        },
+        "evidence": {
+          "default": "",
+          "description": "可选：提示词原文依据",
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "assumption"
+      ],
+      "title": "Ambiguity",
+      "type": "object"
+    },
+    "Constraint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "约束编号，如 C01",
+          "pattern": "^C\\d{2,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "must",
+            "forbid",
+            "style",
+            "dialogue"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "character",
+            "action",
+            "scene",
+            "camera",
+            "effect",
+            "prop",
+            "audio",
+            "duration",
+            "other",
+            "subtitle",
+            "narration",
+            "voice",
+            "bgm",
+            "negative_scene",
+            "extra_character",
+            "text",
+            "black_and_white",
+            "color",
+            "dialect",
+            "visual_style",
+            "aspect_ratio",
+            "lighting",
+            "line"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "statement": {
+          "description": "可独立验收的约束陈述",
+          "minLength": 2,
+          "title": "Statement",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "提示词中的原文依据（连续片段）",
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "major",
+            "minor"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "detector": {
+          "enum": [
+            "asr",
+            "ocr",
+            "face",
+            "style_bw",
+            "clip",
+            "vlm",
+            "manual",
+            "rule",
+            "audio"
+          ],
+          "title": "Detector",
+          "type": "string"
+        },
+        "auto_checkable": {
+          "default": true,
+          "title": "Auto Checkable",
+          "type": "boolean"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "verification_hint": {
+          "default": "",
+          "description": "怎么判、判到什么算违规",
+          "title": "Verification Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "type",
+        "statement",
+        "evidence",
+        "severity",
+        "detector"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "description": "镜头序号，从 1 开始",
+          "minimum": 1,
+          "title": "Index",
+          "type": "integer"
+        },
+        "time_range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "如 0-6s；没有明确时间可空",
+          "title": "Time Range"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "起始秒",
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "结束秒",
+          "title": "End"
+        },
+        "description": {
+          "description": "该镜头画面内容",
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "提示词中的原文依据（连续片段）",
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "description",
+        "evidence"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "prompt_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Sha256"
+    },
+    "summary": {
+      "description": "一句话概括本条提示词的整体要求",
+      "minLength": 2,
+      "title": "Summary",
+      "type": "string"
+    },
+    "content_type": {
+      "default": "short_drama",
+      "title": "Content Type",
+      "type": "string"
+    },
+    "crowd_allowed": {
+      "default": false,
+      "description": "提示词是否明确允许人群/群体（人群豁免）",
+      "title": "Crowd Allowed",
+      "type": "boolean"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "constraints": {
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      },
+      "minItems": 1,
+      "title": "Constraints",
+      "type": "array"
+    },
+    "ambiguities": {
+      "items": {
+        "$ref": "#/$defs/Ambiguity"
+      },
+      "title": "Ambiguities",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "summary",
+    "shots",
+    "constraints",
+    "confidence"
+  ],
+  "title": "ConstraintModel",
+  "type": "object"
+}

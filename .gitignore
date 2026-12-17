@@ -6,6 +6,10 @@
 /test_out/
 /reports/
 /output/
+/constraints/
+.env
+.env.*
+!.env.example
 
 # Python
 __pycache__/

@@ -12,6 +12,8 @@
 > 相关讨论：[MicroDramaEval issue #6](https://github.com/ThinkFlowLab/MicroDramaEval/issues/6)
 >
 > 数据说明：本仓库不包含 10 个案例的原始视频（私有批次）；代码、提示词解析结果、判定逻辑、分数与校准结果全部在仓库内。
+>
+> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 18 个测试。
 
 ---
 
@@ -181,6 +183,10 @@ results/
   local/                   # v4 本地复核结果
   history/v1,v2,v3/        # 历史版本结果
 data/README.md             # 数据布局（视频不随仓库）
+data/prompts/c0..c9/       # 10 条原始提示词（约束服务直接可用）
+constraint_service/        # LLM 约束模型服务（OpenAI 协议 / API Key）
+  api.py / cli.py / ...    # 约束服务 API、CLI、schema、builder
+  tests/                   # mock OpenAI 服务与 18 个自动化测试
 models/README.md           # 模型来源与哈希
 requirements.txt
 ```
@@ -241,7 +247,34 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 
 ---
 
-## 6. 已知局限
+## 6. 约束模型服务（LLM，实验）
+
+`constraint_service/` 用 OpenAI 协议 + API Key 把**每条提示词**编译成独立的约束模型：
+
+- 输入：提示词；输出：`shots` + `constraints`（must / forbid / style / dialogue）+ 每条约束的原文 `evidence`、`severity`、`detector`、`verification_hint` + `ambiguities` + `confidence`；
+- 通过 `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL` 连接任意 OpenAI 兼容服务；`response_format=json_object` 不支持时自动降级；
+- Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查；失败自动让模型修复（默认 2 轮）；
+- 确定性派生 `derived.v4_spec`，为后续替换 `v4_score.py` 的正则解析做准备；
+- 自带本地 mock OpenAI 服务与 18 个测试，无真实 Key 也能跑通全链路。
+
+```powershell
+pip install -r constraint_service/requirements.txt
+Copy-Item constraint_service/.env.example .env    # 填 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL
+python -m constraint_service build-all --data-root data/prompts
+python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
+```
+
+详细用法、API、schema 与测试见 [constraint_service/README.md](constraint_service/README.md)。
+
+关于“大模型只解析提示词，还是也参与打分/汇总/修改意见”的分析，见 [docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)：
+
+- **LLM 负责**：提示词 → 约束模型；约束级语义取证（负向画面/特效/方言/说话人）；基于违规清单写修改意见；
+- **确定性代码负责**：最终汇总 `B × 合规系数` 与 critical 门控；
+- **不建议**：把各维度分数丢给 LLM 让它自由汇总总分——分数已丢证据，且会破坏 critical 一票否决与 16/16 校准。
+
+---
+
+## 7. 已知局限
 
 1. **说话人身份未验证**：能核对“这句台词是否在该镜头出现、内容对不对”，但无法判断是角色说的还是旁白/别人配的；需要声纹分离。
 2. **同主体重复（宠物/物体）依赖人工**：两只黑猫这类目前没有自动检测。
@@ -250,23 +283,26 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 5. **字幕 OCR 对场景文字仍有误报**：阈值收紧到 3 帧后好转，但招牌、字幕贴纸仍可能误判。
 6. **完整剧集未验证**：21 条都是 5–15 秒单条片段，不是多集多镜头成片；自动拆分分镜、跨镜头角色一致性都还没有数据。
 7. **无提示词视频**：v4 的合规系数依赖提示词；没有提示词时只能出质量参考分，不能验收。
+8. **LLM 约束服务尚无真实 Key 跑出的 10 条结果**：当前用 mock 服务验证了完整链路（18 个测试）；填入 API Key 后建议先跑 `build-all` 并人工抽检 2–3 条约束模型。
 
 这些也是我们希望继续讨论/改进的方向。
 
 ---
 
-## 7. 相关链接
+## 8. 相关链接
 
 - [MicroDramaEval issue #6：评测方法探讨](https://github.com/ThinkFlowLab/MicroDramaEval/issues/6)
 - 讨论稿全文：[docs/microdrama-eval-issue.md](docs/microdrama-eval-issue.md)
 - 技术报告（含 v3→v4 动机、完整方法、校准与边界）：[docs/技术报告.md](docs/技术报告.md)
 - SOP：[docs/评分SOP.md](docs/评分SOP.md)
 - 总体设计：[docs/AI视频评分系统设计方案_v2.md](docs/AI视频评分系统设计方案_v2.md)
+- 约束模型服务：[constraint_service/README.md](constraint_service/README.md)
+- LLM 参与边界分析：[docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)
 
 ---
 
-## 8. 数据与许可说明
+## 9. 数据与许可说明
 
-- 原始短剧视频与提示词为私有批次，**未随仓库上传**；仓库中的报告与 `scores_*.json` 包含提示词解析结果、台词文本与判定证据；
+- 原始短剧视频为私有批次，**未随仓库上传**；10 条提示词已放入 `data/prompts/` 供约束服务使用；仓库中的报告与 `scores_*.json` 包含提示词解析结果、台词文本与判定证据；
 - 代码供评测方法研究与复现使用；引用/转载报告内容请注明来源；
 - 模型来自 [OpenCV Zoo](https://github.com/opencv/opencv_zoo)（YuNet / SFace），请遵循其原始许可。
