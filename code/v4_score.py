@@ -14,6 +14,8 @@ ROOT = pathlib.Path(os.environ.get("V4_DATA") or (BASE / "duanju"))
 MODELS = str(pathlib.Path(os.environ.get("V4_MODELS") or (BASE / "models")))
 WAVDIR = pathlib.Path(os.environ.get("V4_WAV") or (BASE / "wav"))
 OUT = pathlib.Path(os.environ.get("V4_OUT") or (BASE / "scores_v4.json"))
+FINDINGS_DIR = os.environ.get("V4_FINDINGS_DIR") or ""
+_manual_override = os.environ.get("V4_MANUAL_FILE") or ""
 
 # assets: explicit env -> code/assets -> assets -> base
 _cands = []
@@ -38,7 +40,8 @@ except UnicodeEncodeError:
 
 PREV = json.loads((ASSETS / "correct_scores.json").read_text(encoding="utf-8-sig"))
 MAN = json.loads((ASSETS / "ref_manifest.json").read_text(encoding="utf-8-sig"))
-MANUAL = json.loads((ASSETS / "manual_findings.json").read_text(encoding="utf-8-sig")) if (ASSETS / "manual_findings.json").exists() else {}
+_manual_path = pathlib.Path(_manual_override) if _manual_override else (ASSETS / "manual_findings.json")
+MANUAL = json.loads(_manual_path.read_text(encoding="utf-8-sig")) if _manual_path.exists() else {}
 
 WM = WhisperModel("small", device="cpu", compute_type="int8")
 OCR = RapidOCR()
@@ -392,6 +395,18 @@ for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(
             crit.append({"type": "unrequested_voice", "desc": "提示词无台词，却有明显人声/旁白", "time": ""})
         if d.get("partial"):
             minor.append({"type": "dialogue_partial", "desc": f"台词部分不准（{d['partial']} 句）", "time": ""})
+        sem = []
+        if FINDINGS_DIR:
+            fpath = pathlib.Path(FINDINGS_DIR) / f"{key}.json"
+            if fpath.exists():
+                sem = json.loads(fpath.read_text(encoding="utf-8-sig")).get("findings", [])
+            else:
+                print("WARN no semantic findings:", fpath, flush=True)
+        for sf in sem:
+            # 同一视频自动检测已给出 prompt_read 时，不重复叠加 LLM 版本
+            if sf.get("type") == "prompt_read" and any(c.get("type") == "prompt_read" for c in crit):
+                continue
+            (crit if sf["level"] == "critical" else major if sf["level"] == "major" else minor).append(sf)
         for mf in ({} if no_manual else MANUAL.get(key, [])):
             (crit if mf["level"] == "critical" else major if mf["level"] == "major" else minor).append(mf)
         comp = 1 - 0.25 * len(crit) - 0.10 * len(major) - 0.03 * len(minor)

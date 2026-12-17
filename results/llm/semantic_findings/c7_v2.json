@@ -1,0 +1,54 @@
+{
+  "case": "c7",
+  "video": "v2",
+  "key": "c7_v2",
+  "generated_at": "2026-12-17T09:59:02.378202+00:00",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "prompt_read",
+      "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+      "time": "0.0-4.0s",
+      "source": "llm_text",
+      "confidence": 0.95,
+      "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。"
+    }
+  ],
+  "text": {
+    "seconds": 3.5,
+    "usage": {
+      "prompt_tokens": 591,
+      "completion_tokens": 514,
+      "total_tokens": 1105,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 373
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 207
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "yes",
+    "confidence": 0.95,
+    "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。",
+    "time_ranges": [
+      "0.0-4.0"
+    ],
+    "extra_speech": "yes",
+    "extra_evidence": "除要求台词外，前4秒念出了提示词禁止性说明文字（字幕、背景音乐/配乐等相关内容），属于额外语音。",
+    "findings": [
+      {
+        "level": "critical",
+        "type": "prompt_read",
+        "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+        "time": "0.0-4.0s",
+        "source": "llm_text",
+        "confidence": 0.95,
+        "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。"
+      }
+    ]
+  }
+}

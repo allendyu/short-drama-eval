@@ -1,0 +1,63 @@
+{
+  "case": "c8",
+  "video": "v1",
+  "key": "c8_v1",
+  "generated_at": "2026-12-17T09:59:05.880646+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "vlm": {
+    "constraints": [
+      "C03"
+    ],
+    "frames": 30,
+    "refs": 3,
+    "seconds": 3.6,
+    "usage": {
+      "prompt_tokens": 7120,
+      "completion_tokens": 493,
+      "total_tokens": 7613,
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 208
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C03"
+        ],
+        "usage": {
+          "prompt_tokens": 7120,
+          "completion_tokens": 493,
+          "total_tokens": 7613,
+          "prompt_tokens_details": {
+            "cached_tokens": 6912
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 362
+          },
+          "prompt_cache_hit_tokens": 6912,
+          "prompt_cache_miss_tokens": 208
+        },
+        "model": "deepseek-flash"
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C03",
+        "verdict": "pass",
+        "confidence": 0.95,
+        "time_ranges": [
+          "0.0-14.5"
+        ],
+        "evidence": "逐帧检查整段视频：0.0-4.5s 近景仅一只小黑猫在老太脚边进食；5.0-7.5s 全景中老太前方仅一只小黑猫；7.5-11.5s 全景同样只有一只小黑猫；12.0-14.5s 画面中无猫。全程未同时出现两只及以上小黑猫，也无同主体重复。"
+      }
+    ],
+    "findings": []
+  },
+  "text": {
+    "skipped": true,
+    "reason": "no_asr",
+    "findings": []
+  }
+}

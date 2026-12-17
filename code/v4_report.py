@@ -116,7 +116,7 @@ def build_case(case, group):
         lines.append(f"| {it['video']} | {it['read']['coverage']} | {it['subtitle']['has_subtitle']} | "
                      f"{it['face'].get('dup_ratio')} | {it['bw'].get('face_color_frames')} | "
                      f"{it['dialogue'].get('missing')}/{it['dialogue'].get('partial')} |")
-    lines += ["", "> 说明：念稿/字幕/重复/黑白为自动检查；负向画面、特效、方言为人工复核项，已在违规清单标注。", ""]
+    lines += ["", "> 说明：念稿/字幕/重复/黑白为自动检查；负向画面、特效、场景参考、额外角色可由 VLM/LLM 约束级判定；方言/主观质量仍为人工复核项，已在违规清单标注。", ""]
     return "\n".join(lines)
 
 

@@ -1,0 +1,34 @@
+{
+  "case": "c7",
+  "video": "v1",
+  "key": "c7_v1",
+  "generated_at": "2026-12-17T09:59:00.013418+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "seconds": 2.4,
+    "usage": {
+      "prompt_tokens": 555,
+      "completion_tokens": 313,
+      "total_tokens": 868,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 194
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 171
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.98,
+    "evidence": "ASR转写为“像”“很像迷”，与要求台词“像。很像咪。”仅存在同音错字（迷/咪），属于正常台词，未成段念出提示词、镜头描述或负面提示词。",
+    "time_ranges": [
+      "3.9-5.7"
+    ],
+    "extra_speech": "no",
+    "extra_evidence": "ASR仅包含对应要求台词的两段语音，未出现提示词说明、角色设定或分镜描述等额外内容。",
+    "findings": []
+  }
+}

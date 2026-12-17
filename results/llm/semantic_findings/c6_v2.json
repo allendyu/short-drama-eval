@@ -1,0 +1,97 @@
+{
+  "case": "c6",
+  "video": "v2",
+  "key": "c6_v2",
+  "generated_at": "2026-12-17T09:58:49.679952+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "vlm": {
+    "constraints": [
+      "C29"
+    ],
+    "frames": 25,
+    "refs": 3,
+    "seconds": 2.9,
+    "usage": {
+      "prompt_tokens": 5234,
+      "completion_tokens": 558,
+      "total_tokens": 5792,
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 242
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C29"
+        ],
+        "strategy": "negative_event",
+        "usage": {
+          "prompt_tokens": 5234,
+          "completion_tokens": 558,
+          "total_tokens": 5792,
+          "prompt_tokens_details": {
+            "cached_tokens": 4992
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 456
+          },
+          "prompt_cache_hit_tokens": 4992,
+          "prompt_cache_miss_tokens": 242
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C29",
+        "verdict": "pass",
+        "confidence": 0.98,
+        "time_ranges": [],
+        "evidence": "逐帧检查整段视频：0.0-8.0秒为乡村儿童在土路玩石子/跳房子，8.5-11.0秒为大货车在公路行驶及路边儿童、行人远景经过，11.5-12.0秒为地面圆形物体滚动画面；全片未见大货车与儿童发生接触、撞击或明确碰撞的镜头。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 5234,
+          "completion_tokens": 558,
+          "total_tokens": 5792,
+          "prompt_tokens_details": {
+            "cached_tokens": 4992
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 456
+          },
+          "prompt_cache_hit_tokens": 4992,
+          "prompt_cache_miss_tokens": 242
+        },
+        "strategy": "negative_event"
+      }
+    ],
+    "findings": []
+  },
+  "text": {
+    "seconds": 6.2,
+    "usage": {
+      "prompt_tokens": 1023,
+      "completion_tokens": 1484,
+      "total_tokens": 2507,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1326
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 255
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.86,
+    "evidence": "ASR转写“整支的数字要不然可以刹菜高得起了”语义混乱，未出现提示词中的“严禁出现字幕”“超写实真人电影感”“景别/构图/运镜/转场”等成段说明或负面提示词；也不匹配要求台词“我跳得最远！”，更像识别错误或环境声误转，不能判为念提示词。",
+    "time_ranges": [
+      "0.4-8.0"
+    ],
+    "extra_speech": "uncertain",
+    "extra_evidence": "转写内容不是要求台词且覆盖0.4-8.0s，但文本无法辨识，无法确认是否存在额外台词或旁白。",
+    "findings": []
+  }
+}

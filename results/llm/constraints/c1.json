@@ -7,7 +7,7 @@
     "schema_version": "1.0",
     "case_id": "c1",
     "prompt_sha256": "f9e20915a07ab3814feafd69c97acb65b35ccbe769ac580527bebfaf79235da3",
-    "summary": "5秒16:9横屏拟人兔班尼开门进入家中并走向右前方电脑桌的写实生活轻喜剧片段，要求自然空间转场、无夸张特效。",
+    "summary": "5秒16:9横屏拟人灰白长耳兔班尼在门口近景特写中亲手开门，门边墙面自然模糊过渡到班尼家客厅，开门后电脑桌与双显示器明确位于右前方，班尼进门后朝右前方电脑桌方向走去；整体为明亮通透、自然低饱和的真实生活电影风格，无夸张特效。",
     "content_type": "short_drama",
     "crowd_allowed": false,
     "shots": [
@@ -16,7 +16,7 @@
         "time_range": "0-1.2s",
         "start": 0.0,
         "end": 1.2,
-        "description": "开头即班尼开门的近景特写，手扶门把手准备开门，画面集中在上半身局部、手、木门与门框墙面。",
+        "description": "开头即班尼开门的近景特写：班尼站在深暖棕色木门前，一只手握住门把手，上半身局部入画，轻轻转动门把手开始推门/拉门，不先拍全身。",
         "evidence": "0—1.2秒｜开头就是开门特写"
       },
       {
@@ -24,7 +24,7 @@
         "time_range": "1.2-2.4s",
         "start": 1.2,
         "end": 2.4,
-        "description": "开门过程中门边墙面与门框出现轻微自然模糊过渡，逐渐转为班尼家墙面与居家材质。",
+        "description": "开门过程中，门边墙面与门框区域先出现轻微自然模糊，随后门框、墙面、材质、色温逐渐过渡为班尼家门口环境，形成无缝空间转场。",
         "evidence": "1.2—2.4秒｜门边墙面开始自然转场"
       },
       {
@@ -32,7 +32,7 @@
         "time_range": "2.4-3.5s",
         "start": 2.4,
         "end": 3.5,
-        "description": "门打开后画面完全变为班尼家，视野随门打开扩展，清楚看到客厅、沙发、茶几、木地板、大窗自然光，电脑桌在右前方且双显示器可见。",
+        "description": "门打开到足够宽，画面完全变为班尼家客厅：米白色沙发、木质茶几、暖木地板、大窗自然光，电脑桌与双显示器明确位于画面右前方。",
         "evidence": "2.4—3.5秒｜门打开后看到班尼家"
       },
       {
@@ -40,7 +40,7 @@
         "time_range": "3.5-5s",
         "start": 3.5,
         "end": 5.0,
-        "description": "班尼开门后自然迈步进入家中，视线和身体朝右前方电脑桌方向走，兔耳自然下垂晃动，镜头可轻微跟随。",
+        "description": "班尼完成开门后自然迈步进入家中，视线与身体朝右前方电脑桌方向，兔耳自然下垂晃动，步态轻松，镜头可轻微跟随，最终继续朝右前方电脑桌走去。",
         "evidence": "3.5—5秒｜班尼进门后朝电脑桌方向走"
       }
     ],
@@ -49,7 +49,7 @@
         "id": "C01",
         "kind": "must",
         "type": "duration",
-        "statement": "全段视频时长控制在5秒内",
+        "statement": "全片时长控制在5秒内",
         "evidence": "全段时长控制在5秒内",
         "severity": "major",
         "detector": "rule",
@@ -57,7 +57,7 @@
         "params": {
           "seconds": 5
         },
-        "verification_hint": "读取成片时长，超过5秒即违规；允许极小误差（如≤0.2秒）需人工确认。"
+        "verification_hint": "读取成片时长，超过5秒（允许约0.2秒编码误差）即违规。"
       },
       {
         "id": "C02",
@@ -71,52 +71,38 @@
         "params": {
           "value": "16:9"
         },
-        "verification_hint": "检查成片宽高比，非16:9横屏即违规。"
+        "verification_hint": "检查分辨率宽高比，非16:9横屏即违规。"
       },
       {
         "id": "C03",
         "kind": "style",
         "type": "visual_style",
-        "statement": "整体为电影级现实主义拟人动物生活轻喜剧风格，真实生活电影摄影，画面明亮通透、自然低饱和、不过黄不过暗，温暖自然居家氛围，材质细节自然可信",
-        "evidence": "电影级现实主义拟人动物生活轻喜剧，16:9横屏，时长5秒，真实生活电影摄影。 整体画面明亮通透、自然低饱和，不过黄不过暗，保持温暖自然的居家氛围。",
+        "statement": "整体为电影级现实主义拟人动物生活轻喜剧风格：真实生活电影摄影，画面明亮通透、自然低饱和，不过黄不过暗，温暖自然居家氛围，真实动物毛发与木门、墙面、木地板、家具、电脑桌、双显示器、窗帘、绿植等材质细节自然可信",
+        "evidence": "电影级现实主义拟人动物生活轻喜剧，16:9横屏，时长5秒，真实生活电影摄影。 整体画面明亮通透、自然低饱和，不过黄不过暗，保持温暖自然的居家氛围。真实动物毛发、木门、墙面、木地板、家具、电脑桌、双显示器、窗帘、绿植等材质细节自然可信",
         "severity": "major",
         "detector": "manual",
         "auto_checkable": false,
         "params": {
-          "description": "电影级现实主义拟人动物生活轻喜剧，真实生活电影摄影，明亮通透、自然低饱和、不过黄不过暗，温暖自然居家氛围，材质细节自然可信"
+          "description": "电影级现实主义拟人动物生活轻喜剧，明亮通透、自然低饱和、温暖居家，材质真实可信"
         },
-        "verification_hint": "人工或VLM复核整体影调与风格；明显过黄、过暗、卡通化或CG感即违规。"
+        "verification_hint": "人工或VLM整体评估：画面明显过黄/过暗、材质塑料化或风格偏离真实生活电影即违规。"
       },
       {
         "id": "C04",
         "kind": "style",
         "type": "other",
-        "statement": "采用35mm或50mm自然焦段、f/2.8-f/4真实景深与细腻克制的35mm胶片颗粒",
+        "statement": "采用35mm或50mm自然焦段、f/2.8-f/4真实景深，带细腻克制的35mm胶片颗粒",
         "evidence": "采用35mm或50mm自然焦段，f/2.8-f/4真实景深，细腻克制的35mm胶片颗粒。",
         "severity": "minor",
         "detector": "manual",
         "auto_checkable": false,
         "params": {
-          "description": "35mm或50mm自然焦段，f/2.8-f/4真实景深，细腻克制的35mm胶片颗粒"
+          "description": "35mm/50mm自然焦段，f/2.8-f/4景深，细腻克制胶片颗粒"
         },
-        "verification_hint": "人工复核景深与颗粒质感；明显广角畸变、无景深或颗粒过重需人工确认。"
+        "verification_hint": "人工检查景深与颗粒：明显广角畸变、极浅景深或粗重颗粒即违规。"
       },
       {
         "id": "C05",
-        "kind": "forbid",
-        "type": "effect",
-        "statement": "不得出现CG感、塑料感、玩偶感、游戏感和过度锐化",
-        "evidence": "避免CG感、塑料感、玩偶感、游戏感和过度锐化",
-        "severity": "major",
-        "detector": "vlm",
-        "auto_checkable": false,
-        "params": {
-          "description": "CG感、塑料感、玩偶感、游戏感、过度锐化"
-        },
-        "verification_hint": "画面出现明显CG/塑料/玩偶/游戏质感或过度锐化即违规。"
-      },
-      {
-        "id": "C06",
         "kind": "forbid",
         "type": "effect",
         "statement": "不得出现夸张特效、魔法感、传送门感",
@@ -127,13 +113,13 @@
         "params": {
           "description": "夸张特效、魔法感、传送门感"
         },
-        "verification_hint": "出现夸张特效、魔法光效或传送门式画面即违规。"
+        "verification_hint": "画面出现魔法光效、传送门、夸张特效即违规。"
       },
       {
-        "id": "C07",
+        "id": "C06",
         "kind": "must",
         "type": "character",
-        "statement": "画面主体为班尼：拟人化灰白色长耳兔，两只很长的兔耳自然下垂，穿浅米白色西装外套、浅色内搭、蓝色牛仔裤",
+        "statement": "画面主体为班尼：拟人化灰白色长耳兔，毛发细腻柔软，两只很长的兔耳自然下垂，穿浅米白色西装外套、浅色内搭、蓝色牛仔裤",
         "evidence": "主体为班尼，拟人化灰白色长耳兔，毛发细腻柔软，两只很长的兔耳自然下垂，穿浅米白色西装外套、浅色内搭、蓝色牛仔裤。",
         "severity": "critical",
         "detector": "face",
@@ -143,16 +129,16 @@
           "count": 1,
           "aliases": [
             "兔子",
-            "班尼"
+            "灰白色长耳兔"
           ]
         },
-        "verification_hint": "确认班尼作为唯一主体出现且外形服装符合描述；缺失或外形明显不符即违规。"
+        "verification_hint": "确认班尼出现且外观（灰白长耳兔、长耳下垂、浅米白西装外套、浅色内搭、蓝色牛仔裤）一致；缺失或外观明显不符即违规。"
       },
       {
-        "id": "C08",
+        "id": "C07",
         "kind": "forbid",
         "type": "extra_character",
-        "statement": "不得出现额外的班尼或同主体重复",
+        "statement": "不得出现额外的班尼或同主体重复（画面中只有一个班尼）",
         "evidence": "主体为班尼，拟人化灰白色长耳兔",
         "severity": "critical",
         "detector": "face",
@@ -160,7 +146,21 @@
         "params": {
           "description": "额外的班尼 / 同主体重复"
         },
-        "verification_hint": "画面中出现两个及以上班尼或同脸同主体重复即违规。"
+        "verification_hint": "同一画面出现两个及以上班尼形象即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "除班尼外不得出现其他角色或人物",
+        "evidence": "主体为班尼，拟人化灰白色长耳兔",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "除班尼以外的额外角色/其他人物"
+        },
+        "verification_hint": "画面出现班尼以外的角色或人物即违规。"
       },
       {
         "id": "C09",
@@ -175,7 +175,7 @@
           "subject": "班尼",
           "description": "动作自然，有真实身体重量感和步态，不夸张不卡通"
         },
-        "verification_hint": "动作明显卡通化、漂浮或夸张即违规。"
+        "verification_hint": "动作明显卡通化、漂浮无重量感即违规。"
       },
       {
         "id": "C10",
@@ -189,78 +189,78 @@
         "params": {
           "description": "木质门口区域，深暖棕色实木门，暖木色门框与浅米色墙面"
         },
-        "verification_hint": "开门前画面未呈现木质门口区域或门色明显不符即违规。"
+        "verification_hint": "开门前画面门与墙面颜色材质明显不符即违规。"
       },
       {
         "id": "C11",
         "kind": "must",
         "type": "scene",
-        "statement": "开门后场景必须变为班尼家空间，包含米白色沙发、木质茶几、暖木地板、大窗与自然日光、绿植、收纳柜/书架、现代高科技电脑桌、双显示器",
+        "statement": "开门后场景严格变为班尼家空间，包含米白色沙发、木质茶几、暖木地板、大窗与自然日光、绿植、收纳柜/书架、现代高科技电脑桌、双显示器",
         "evidence": "开门后场景必须严格变为图2 班尼家空间：",
-        "severity": "critical",
+        "severity": "major",
         "detector": "clip",
         "auto_checkable": true,
         "params": {
-          "description": "班尼家空间：米白色沙发、木质茶几、暖木地板、大窗自然日光、绿植、收纳柜/书架、现代高科技电脑桌、双显示器"
+          "description": "班尼家客厅：米白色沙发、木质茶几、暖木地板、大窗自然光、绿植、收纳柜/书架、现代高科技电脑桌、双显示器"
         },
-        "verification_hint": "开门后画面与图2班尼家空间明显不符或关键陈设缺失即违规。"
+        "verification_hint": "开门后画面与图2班尼家空间比对，主要陈设缺失或明显不符即违规。"
       },
       {
         "id": "C12",
         "kind": "must",
         "type": "other",
-        "statement": "开门后电脑桌必须位于画面右前方，观众一眼能明确看到",
+        "statement": "开门后电脑桌必须位于画面右前方，观众一眼可见，不能位于左边、正前方偏后或消失",
         "evidence": "最重要：开门以后，电脑桌一定在画面的右前方。",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "电脑桌位于画面右前方"
+          "description": "电脑桌位于画面右前方且清晰可见"
         },
-        "verification_hint": "开门后电脑桌不在右前方、模糊不清或消失即违规。"
+        "verification_hint": "开门后画面中电脑桌不在右前方、模糊不清或不可见即违规。"
       },
       {
         "id": "C13",
         "kind": "must",
         "type": "camera",
-        "statement": "镜头一开始就是兔子开门的近景特写，不要先拍全身，构图集中在班尼上半身局部、一只手握住门把手、深暖棕色木门、门框与局部墙面",
+        "statement": "镜头一开始就是班尼开门的近景特写，不先拍全身，构图集中在班尼上半身局部、一只手握住门把手、深暖棕色木门、门框与局部墙面",
         "evidence": "镜头一开始就是兔子开门的近景特写。 不要先拍全身。",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "开头为开门近景特写，非全身"
+          "description": "开头为开门近景特写，上半身局部与手扶门把手入画"
         },
-        "verification_hint": "开头先出现全身镜头或非近景特写即违规。"
+        "verification_hint": "开头镜头为全身或远景、未聚焦开门动作即违规。"
       },
       {
         "id": "C14",
         "kind": "must",
         "type": "action",
-        "statement": "班尼站在门前，手扶门把手，轻轻转动并开始推门/拉门",
+        "statement": "班尼亲手开门：手握门把手轻轻转动，开始推门/拉门",
         "evidence": "班尼动作自然：手握门把手，轻轻转动，开始推门/拉门。",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "subject": "班尼",
-          "description": "手握门把手，轻轻转动，开始推门/拉门"
+          "description": "手握门把手轻轻转动并推门/拉门"
         },
-        "verification_hint": "班尼未亲手开门或未出现握门把手转动动作即违规。"
+        "verification_hint": "门自行打开或班尼未亲手操作门把手即违规。"
       },
       {
         "id": "C15",
         "kind": "must",
         "type": "effect",
-        "statement": "开门过程中门边墙面与门框区域出现轻微自然模糊过渡，逐渐转变为班尼家墙面与居家材质",
+        "statement": "开门过程中门边墙面与门框区域出现轻微自然模糊过渡，门框、墙面、材质、色温逐渐过渡为班尼家门口环境",
         "evidence": "当班尼开始开门时，门旁边的墙面与门框区域出现轻微自然模糊过渡，逐渐转变为班尼家的墙面与居家材质。",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "门边墙面与门框轻微自然模糊过渡为班尼家材质"
+          "description": "门边墙面自然模糊过渡到班尼家门口环境"
         },
-        "verification_hint": "未出现自然模糊过渡或转场未发生在开门过程中即违规。"
+        "verification_hint": "转场未发生在开门过程中、或未从门边墙面开始模糊过渡即违规。"
       },
       {
         "id": "C16",
@@ -280,7 +280,7 @@
         "id": "C17",
         "kind": "must",
         "type": "camera",
-        "statement": "门打开后镜头视野随门打开自然扩展，清楚建立空间关系",
+        "statement": "门打开时镜头视野随门打开自然扩展，清楚建立空间关系",
         "evidence": "镜头视野随门打开自然扩展，清楚建立空间关系。",
         "severity": "major",
         "detector": "vlm",
@@ -288,7 +288,7 @@
         "params": {
           "description": "视野随门打开自然扩展，建立空间关系"
         },
-        "verification_hint": "视野未随门打开扩展或空间关系不清即违规。"
+        "verification_hint": "视野未随开门扩展或空间关系不清即违规。"
       },
       {
         "id": "C18",
@@ -302,39 +302,53 @@
         "params": {
           "name": "双显示器"
         },
-        "verification_hint": "双显示器不可见或数量不符即违规。"
+        "verification_hint": "开门后画面中电脑桌双显示器不可见或数量不符即违规。"
       },
       {
         "id": "C19",
         "kind": "must",
         "type": "action",
-        "statement": "班尼开门后自然迈步进入家中，视线和身体朝右前方电脑桌方向走，步行方向明确指向右前方电脑桌",
+        "statement": "班尼开门后自然迈步进入家中，视线和身体朝右前方电脑桌方向，步行方向明确指向右前方电脑桌",
         "evidence": "进入后一定不是站住，也不是往沙发方向走，而是明确朝右前方的电脑桌方向走。",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "subject": "班尼",
-          "description": "进入家中并朝右前方电脑桌方向走"
+          "description": "进门后朝右前方电脑桌方向走"
         },
-        "verification_hint": "班尼未进入、未朝电脑桌方向走或方向错误即违规。"
+        "verification_hint": "班尼未进门、走向沙发或其他方向即违规。"
       },
       {
         "id": "C20",
         "kind": "forbid",
         "type": "negative_scene",
-        "statement": "班尼不得走向沙发或别处，不得在门口停住不动",
-        "evidence": "不能走向别处，不能停住不动。",
+        "statement": "班尼不得走向沙发方向",
+        "evidence": "不能走向沙发",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "走向沙发/别处，或在门口停住不动"
+          "description": "班尼走向沙发"
         },
-        "verification_hint": "班尼走向沙发、走错方向或停住不动即违规。"
+        "verification_hint": "班尼行进方向指向沙发即违规。"
       },
       {
         "id": "C21",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "班尼不得在门口停住不动或停留过久",
+        "evidence": "不能在门口停太久",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "班尼在门口停住不动或停留过久"
+        },
+        "verification_hint": "班尼开门后长时间停在门口未迈步即违规。"
+      },
+      {
+        "id": "C22",
         "kind": "must",
         "type": "action",
         "statement": "班尼兔耳自然下垂晃动，步态轻松自然",
@@ -346,13 +360,13 @@
           "subject": "班尼",
           "description": "兔耳自然下垂晃动，步态轻松自然"
         },
-        "verification_hint": "兔耳僵硬或步态明显不自然需人工确认。"
+        "verification_hint": "兔耳僵硬不动或步态明显僵硬即违规。"
       },
       {
-        "id": "C22",
+        "id": "C23",
         "kind": "must",
         "type": "camera",
-        "statement": "镜头可以轻微跟随班尼，让观众看清行进路线就是去电脑桌",
+        "statement": "镜头可轻微跟随班尼，让观众看清行进路线是去电脑桌",
         "evidence": "镜头可以轻微跟随班尼，让观众看清楚他的行进路线就是去电脑桌。",
         "severity": "minor",
         "detector": "vlm",
@@ -360,10 +374,10 @@
         "params": {
           "description": "轻微跟随班尼，展示去电脑桌的行进路线"
         },
-        "verification_hint": "镜头未跟随或路线不清需人工确认。"
+        "verification_hint": "镜头完全静止或跟随导致路线不清，可判轻微偏差。"
       },
       {
-        "id": "C23",
+        "id": "C24",
         "kind": "must",
         "type": "other",
         "statement": "最终落点为班尼已进入家中并继续朝右前方电脑桌方向走去",
@@ -372,15 +386,15 @@
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "结尾班尼已进入家中并继续朝右前方电脑桌走"
+          "description": "结尾班尼已进入家中并朝右前方电脑桌走去"
         },
-        "verification_hint": "结尾班尼仍在门外或未朝电脑桌方向走即违规。"
+        "verification_hint": "结尾班尼仍在门外或未朝电脑桌方向行进即违规。"
       },
       {
-        "id": "C24",
+        "id": "C25",
         "kind": "must",
         "type": "other",
-        "statement": "节奏流畅，不拖沓",
+        "statement": "节奏流畅不拖沓",
         "evidence": "节奏流畅，不拖沓。",
         "severity": "minor",
         "detector": "manual",
@@ -388,22 +402,22 @@
         "params": {
           "description": "节奏流畅不拖沓"
         },
-        "verification_hint": "人工复核节奏；明显拖沓需人工确认。"
+        "verification_hint": "人工判断节奏明显拖沓或跳跃即违规。"
       }
     ],
     "ambiguities": [
       {
-        "question": "“图2”具体指哪张参考图？提示词中同时出现“图2”和“图2[曹yw-image.png (10).jpg]”，是否为同一素材？",
-        "assumption": "将“图2”与“图2[曹yw-image.png (10).jpg]”视为同一班尼家参考图。",
+        "question": "“图2”指哪张参考图？提示词中同时出现“图2”和“图2[曹yw-image.png (10).jpg]”，是否为同一张？",
+        "assumption": "视为同一张班尼家空间参考图，用于开门后场景比对。",
         "evidence": "开门后场景必须严格变为图2 班尼家空间"
       },
       {
-        "question": "“全段时长控制在5秒内”与分镜时间轴到5秒是否允许略短或略长？",
-        "assumption": "按5秒上限验收，允许极小误差需人工确认。",
+        "question": "“全段时长控制在5秒内”与分镜时间轴到5秒是否允许略超？",
+        "assumption": "按5秒整，允许约0.2秒编码误差。",
         "evidence": "全段时长控制在5秒内"
       }
     ],
-    "confidence": 0.88
+    "confidence": 0.86
   },
   "derived": {
     "characters": [
@@ -412,9 +426,9 @@
         "count": 1,
         "aliases": [
           "兔子",
-          "班尼"
+          "灰白色长耳兔"
         ],
-        "constraint_id": "C07",
+        "constraint_id": "C06",
         "severity": "critical"
       }
     ],
@@ -423,7 +437,7 @@
       "black_and_white": false,
       "dialect": null,
       "visual_styles": [
-        "电影级现实主义拟人动物生活轻喜剧，真实生活电影摄影，明亮通透、自然低饱和、不过黄不过暗，温暖自然居家氛围，材质细节自然可信"
+        "电影级现实主义拟人动物生活轻喜剧，明亮通透、自然低饱和、温暖居家，材质真实可信"
       ],
       "aspect_ratio": "16:9"
     },
@@ -434,11 +448,12 @@
       "bgm": false
     },
     "negatives": [
-      "CG感、塑料感、玩偶感、游戏感、过度锐化",
       "夸张特效、魔法感、传送门感",
       "额外的班尼 / 同主体重复",
+      "除班尼以外的额外角色/其他人物",
       "瞬移、硬切、传送门、魔法粒子、旋涡、闪电、空间扭曲",
-      "走向沙发/别处，或在门口停住不动"
+      "班尼走向沙发",
+      "班尼在门口停住不动或停留过久"
     ],
     "shots": [
       {
@@ -446,7 +461,7 @@
         "time_range": "0-1.2s",
         "start": 0.0,
         "end": 1.2,
-        "description": "开头即班尼开门的近景特写，手扶门把手准备开门，画面集中在上半身局部、手、木门与门框墙面。",
+        "description": "开头即班尼开门的近景特写：班尼站在深暖棕色木门前，一只手握住门把手，上半身局部入画，轻轻转动门把手开始推门/拉门，不先拍全身。",
         "evidence": "0—1.2秒｜开头就是开门特写"
       },
       {
@@ -454,7 +469,7 @@
         "time_range": "1.2-2.4s",
         "start": 1.2,
         "end": 2.4,
-        "description": "开门过程中门边墙面与门框出现轻微自然模糊过渡，逐渐转为班尼家墙面与居家材质。",
+        "description": "开门过程中，门边墙面与门框区域先出现轻微自然模糊，随后门框、墙面、材质、色温逐渐过渡为班尼家门口环境，形成无缝空间转场。",
         "evidence": "1.2—2.4秒｜门边墙面开始自然转场"
       },
       {
@@ -462,7 +477,7 @@
         "time_range": "2.4-3.5s",
         "start": 2.4,
         "end": 3.5,
-        "description": "门打开后画面完全变为班尼家，视野随门打开扩展，清楚看到客厅、沙发、茶几、木地板、大窗自然光，电脑桌在右前方且双显示器可见。",
+        "description": "门打开到足够宽，画面完全变为班尼家客厅：米白色沙发、木质茶几、暖木地板、大窗自然光，电脑桌与双显示器明确位于画面右前方。",
         "evidence": "2.4—3.5秒｜门打开后看到班尼家"
       },
       {
@@ -470,7 +485,7 @@
         "time_range": "3.5-5s",
         "start": 3.5,
         "end": 5.0,
-        "description": "班尼开门后自然迈步进入家中，视线和身体朝右前方电脑桌方向走，兔耳自然下垂晃动，镜头可轻微跟随。",
+        "description": "班尼完成开门后自然迈步进入家中，视线与身体朝右前方电脑桌方向，兔耳自然下垂晃动，步态轻松，镜头可轻微跟随，最终继续朝右前方电脑桌走去。",
         "evidence": "3.5—5秒｜班尼进门后朝电脑桌方向走"
       }
     ],
@@ -488,11 +503,12 @@
         "bgm": false
       },
       "negatives": [
-        "CG感、塑料感、玩偶感、游戏感、过度锐化",
         "夸张特效、魔法感、传送门感",
         "额外的班尼 / 同主体重复",
+        "除班尼以外的额外角色/其他人物",
         "瞬移、硬切、传送门、魔法粒子、旋涡、闪电、空间扭曲",
-        "走向沙发/别处，或在门口停住不动"
+        "班尼走向沙发",
+        "班尼在门口停住不动或停留过久"
       ],
       "shots": [
         {
@@ -530,14 +546,14 @@
     "service_version": "0.1.0",
     "model": "deepseek-flash",
     "usage": {
-      "prompt_tokens": 3952,
-      "completion_tokens": 3384,
-      "total_tokens": 7336,
-      "prompt_cache_hit_tokens": 2688,
-      "prompt_cache_miss_tokens": 1264
+      "prompt_tokens": 4116,
+      "completion_tokens": 3572,
+      "total_tokens": 7688,
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 2068
     },
     "attempts": 1,
     "repair_attempts": 2,
-    "created_at": "2026-12-17T07:30:46.919952+00:00"
+    "created_at": "2026-12-17T09:06:56.170176+00:00"
   }
 }

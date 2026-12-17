@@ -7,7 +7,7 @@
     "schema_version": "1.0",
     "case_id": "c3",
     "prompt_sha256": "d59232bd446398a7b6106a1dd5408ccf6f7c754b3caf80bd84f8e35482b9b945",
-    "summary": "科幻史诗写实风格的驾驶舱苏醒片段：郑晚棠在低照度驾驶舱中缓慢醒来，全程不露完整五官，红色旧棒球帽为视觉锚点，舷窗外烬海星与双卫星构图保留，无背景音乐、无字幕水印，运镜克制。",
+    "summary": "科幻史诗写实风格的驾驶舱苏醒段落：郑晚棠在低照度驾驶舱中缓慢醒来，全程不露完整五官，红色旧棒球帽为视觉锚点，舷窗外烬海星与两颗卫星保持构图关系，无背景音乐、无字幕水印。",
     "content_type": "short_drama",
     "crowd_allowed": false,
     "shots": [
@@ -16,7 +16,7 @@
         "time_range": "0-1s",
         "start": 0.0,
         "end": 1.0,
-        "description": "驾驶舱全景，仪表灯未全亮，弧面舷窗外烬海星与两颗卫星，右侧主驾驶位有人睡觉，镜头缓慢推进。",
+        "description": "驾驶舱全景，仪表灯未全亮，弧面舷窗外烬海星与两颗卫星，右侧主驾驶位一人睡觉，镜头缓慢推进。",
         "evidence": "0–1秒\n驾驶舱全景。驾驶舱里很安静，仪表灯还没有完全亮起"
       },
       {
@@ -24,7 +24,7 @@
         "time_range": "1-2s",
         "start": 1.0,
         "end": 2.0,
-        "description": "人物左侧面中景，郑晚棠斜靠座椅，红色旧棒球帽盖脸，只露短发和下颌轮廓。",
+        "description": "人物左侧面中景，郑晚棠斜靠座椅，红帽盖脸，只露短发与下颌轮廓。",
         "evidence": "1–2秒\n人物左侧面中景。郑晚棠斜靠在座椅里"
       },
       {
@@ -40,7 +40,7 @@
         "time_range": "4-6s",
         "start": 4.0,
         "end": 6.0,
-        "description": "帽檐下嘴角与下颌局部特写，嘴角不耐烦抿一下，不露眼睛和完整五官。",
+        "description": "帽檐下嘴角与下颌局部特写，嘴角不耐烦抿一下，不露眼睛与完整五官。",
         "evidence": "4–6秒\n特写。帽檐下方，只拍到嘴角与下颌局部"
       },
       {
@@ -72,7 +72,7 @@
         "time_range": "11-13s",
         "start": 11.0,
         "end": 13.0,
-        "description": "人物左侧背面中景，坐起挠头，肩甲机械摩擦声，脸隐在逆光里。",
+        "description": "人物左侧背面中景，坐起身挠头，肩甲机械摩擦声，脸隐在逆光里。",
         "evidence": "11–13秒\n人物左侧背面中景。她坐起身，随手挠了挠头"
       },
       {
@@ -80,60 +80,31 @@
         "time_range": "13-15s",
         "start": 13.0,
         "end": 15.0,
-        "description": "固定机位帽子停留位置特写作前景遮挡，郑晚棠将红帽挂在左侧副驾驶靠背上，结尾红帽、副座、主驾驶背影与舷窗外烬海星同框。",
+        "description": "固定机位，郑晚棠转身将红帽挂在左侧副驾驶座靠背上，帽子作为前景遮挡，结尾同框红帽、副座、主驾驶背影与舷窗外烬海星。",
         "evidence": "13–15秒\n固定机位帽子停留位置特写作为前景遮挡。郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上"
       }
     ],
     "constraints": [
       {
         "id": "C01",
-        "kind": "style",
-        "type": "visual_style",
-        "statement": "整体为35mm电影胶片质感、科幻史诗写实风格，画面具有真实天体尺度感、星球细节清晰、光影克制、质感厚重，呈超写实真人实景拍摄质感。",
-        "evidence": "风格核心：35mm电影胶片质感，科幻史诗写实风格，Dennis Villeneuve与Greig Fraser式宇宙摄影气质，画面具有真实天体尺度感，星球细节清晰，光影克制，质感厚重。",
-        "severity": "major",
-        "detector": "manual",
-        "auto_checkable": false,
-        "params": {
-          "description": "35mm电影胶片质感、科幻史诗写实、真实天体尺度、光影克制、超写实真人实景"
-        },
-        "verification_hint": "人工或VLM复核整体画面是否呈现写实科幻电影质感；若明显卡通化、游戏CG感或风格偏离则违规。"
-      },
-      {
-        "id": "C02",
-        "kind": "style",
-        "type": "lighting",
-        "statement": "整体低照度，以舷窗外冷青色天体光为主，舱内仅有少量基础光带和低亮度仪表灯，以逆光、侧逆光、轮廓光为主。",
-        "evidence": "光线关系：舷窗外冷青色天体光为主，舱内仅有少量基础光带和低亮度仪表灯，整体低照度、逆光、侧逆光、轮廓光为主。",
-        "severity": "major",
-        "detector": "vlm",
-        "auto_checkable": false,
-        "params": {
-          "description": "低照度、冷青色天体光、逆光/侧逆光/轮廓光"
-        },
-        "verification_hint": "检查画面是否整体偏暗、冷青色为主、人物多呈逆光轮廓；若舱内明亮均匀或暖光主导则违规。"
-      },
-      {
-        "id": "C03",
         "kind": "must",
         "type": "character",
-        "statement": "画面中出现郑晚棠，且仅以局部、侧面、背面、逆光、遮挡方式出现。",
-        "evidence": "郑晚棠必须只以局部、侧面、背面、逆光、遮挡的方式出现，保持神秘感。",
+        "statement": "画面中出现郑晚棠",
+        "evidence": "郑晚棠斜靠在座椅里",
         "severity": "critical",
         "detector": "face",
         "auto_checkable": true,
         "params": {
-          "name": "郑晚棠",
-          "count": 1
+          "name": "郑晚棠"
         },
-        "verification_hint": "确认郑晚棠作为唯一主要人物出现；若缺失或出现完整正脸则违规。"
+        "verification_hint": "确认郑晚棠作为主要人物出现；未出现则违规。"
       },
       {
-        "id": "C04",
+        "id": "C02",
         "kind": "forbid",
         "type": "extra_character",
-        "statement": "不得出现额外的郑晚棠或同主体重复。",
-        "evidence": "郑晚棠必须只以局部、侧面、背面、逆光、遮挡的方式出现",
+        "statement": "不得出现额外的郑晚棠或同主体重复",
+        "evidence": "一个人正在座位上睡觉",
         "severity": "critical",
         "detector": "face",
         "auto_checkable": true,
@@ -143,236 +114,179 @@
         "verification_hint": "画面中同一时间出现两个及以上郑晚棠形象即违规。"
       },
       {
-        "id": "C05",
+        "id": "C03",
         "kind": "forbid",
-        "type": "negative_scene",
-        "statement": "全程不得展示人物完整五官，不得出现清晰正脸，不得出现完整眼鼻口同时清晰可见的画面。",
-        "evidence": "从始至终不展示完整五官，不给清晰正脸，不出现完整眼鼻口同时清晰可见的画面。",
-        "severity": "critical",
-        "detector": "vlm",
-        "auto_checkable": false,
-        "params": {
-          "description": "人物完整五官 / 清晰正脸 / 完整眼鼻口同时清晰可见"
-        },
-        "verification_hint": "逐镜头检查人物面部；任何一帧出现完整清晰五官或正脸即违规。"
-      },
-      {
-        "id": "C06",
-        "kind": "forbid",
-        "type": "negative_scene",
-        "statement": "人物不得直视镜头或正面对镜。",
-        "evidence": "不要看镜头，不要正面对镜。",
+        "type": "extra_character",
+        "statement": "除郑晚棠外不得出现其他角色",
+        "evidence": "一个人正在座位上睡觉",
         "severity": "major",
-        "detector": "vlm",
-        "auto_checkable": false,
+        "detector": "face",
+        "auto_checkable": true,
         "params": {
-          "description": "人物直视镜头 / 正面对镜"
+          "description": "除郑晚棠以外的额外角色/其他人物"
         },
-        "verification_hint": "检查人物视线与身体朝向；出现直视镜头或正面对镜即违规。"
+        "verification_hint": "出现除郑晚棠以外的可辨认人物即违规。"
       },
       {
-        "id": "C07",
+        "id": "C04",
         "kind": "must",
         "type": "prop",
-        "statement": "必须保留红色旧棒球帽作为视觉锚点，且不得丢失或替换颜色。",
-        "evidence": "必须保留红色旧棒球帽作为视觉锚点。",
+        "statement": "画面中必须保留红色旧棒球帽作为视觉锚点",
+        "evidence": "必须保留红色旧棒球帽作为视觉锚点",
         "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "name": "红色旧棒球帽"
         },
-        "verification_hint": "确认红色旧棒球帽在画面中持续可见且为红色；帽子缺失、变色或替换为其他颜色即违规。"
+        "verification_hint": "确认红色旧棒球帽在画面中清晰可辨并作为视觉锚点；缺失或被替换即违规。"
       },
       {
-        "id": "C08",
+        "id": "C05",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "不得丢失红帽子或替换其颜色",
+        "evidence": "不要把红帽子丢失或替换颜色",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "红帽子丢失或颜色被替换"
+        },
+        "verification_hint": "红帽消失、变色或不再是红色旧棒球帽即违规。"
+      },
+      {
+        "id": "C06",
         "kind": "must",
         "type": "scene",
-        "statement": "必须保留烬海星占据舷窗大半视野的构图关系。",
-        "evidence": "必须保留烬海星占据舷窗大半视野的构图关系。",
+        "statement": "舷窗外烬海星占据大半视野",
+        "evidence": "必须保留烬海星占据舷窗大半视野的构图关系",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "烬海星占据舷窗大半视野"
+          "description": "舷窗外烬海星占据大半视野"
         },
-        "verification_hint": "检查舷窗外星球是否占据大半视野；星球过小或构图关系明显不符即违规。"
+        "verification_hint": "确认舷窗外巨大星球占据大半视野；明显缺失或比例过小即违规。"
       },
       {
-        "id": "C09",
+        "id": "C07",
         "kind": "must",
         "type": "scene",
-        "statement": "必须保留两颗卫星，一大一小，银白与淡蓝气质清晰。",
-        "evidence": "必须保留两颗卫星，一大一小，银白与淡蓝气质清晰。",
+        "statement": "必须保留两颗卫星，一大一小，银白与淡蓝气质清晰",
+        "evidence": "必须保留两颗卫星，一大一小，银白与淡蓝气质清晰",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "description": "两颗卫星，一大一小，银白与淡蓝"
         },
-        "verification_hint": "检查舷窗外是否可见两颗卫星且大小有差异、色调银白与淡蓝；缺失或数量不符即违规。"
+        "verification_hint": "确认两颗卫星同时可见且大小有差异、色调为银白与淡蓝；缺失或数量不符即违规。"
       },
       {
-        "id": "C10",
+        "id": "C08",
         "kind": "must",
         "type": "scene",
-        "statement": "驾驶舱必须有旧化磨损感，不得过于崭新洁白。",
-        "evidence": "驾驶舱必须有旧化磨损感，不要过于崭新洁白。",
+        "statement": "驾驶舱必须有旧化磨损感",
+        "evidence": "驾驶舱必须有旧化磨损感",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "description": "驾驶舱旧化磨损质感"
         },
-        "verification_hint": "检查驾驶舱金属表面是否有旧化磨损；若呈现崭新洁白无磨损则违规。"
+        "verification_hint": "确认驾驶舱金属与内饰呈现旧化磨损；过于崭新洁白即违规。"
       },
       {
-        "id": "C11",
-        "kind": "must",
-        "type": "action",
-        "statement": "郑晚棠在驾驶舱中缓慢苏醒，动作自然松弛，不慌乱不急促。",
-        "evidence": "表现郑晚棠在安静驾驶舱中缓慢苏醒的瞬间：环境静止，人物松弛，动作自然",
+        "id": "C09",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "驾驶舱不得过于崭新洁白",
+        "evidence": "不要过于崭新洁白",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "subject": "郑晚棠",
-          "description": "缓慢苏醒，动作自然松弛"
+          "description": "驾驶舱过于崭新洁白"
         },
-        "verification_hint": "检查苏醒过程是否缓慢自然；若出现急促或夸张动作则违规。"
+        "verification_hint": "驾驶舱呈现崭新洁白无磨损即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现人物完整五官",
+        "evidence": "不要出现人物完整五官",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "人物完整五官"
+        },
+        "verification_hint": "任何镜头出现完整眼鼻口同时清晰可见即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现清晰正脸",
+        "evidence": "不要出现清晰正脸",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "清晰正脸"
+        },
+        "verification_hint": "出现可辨认的清晰正面脸部即违规。"
       },
       {
         "id": "C12",
         "kind": "forbid",
         "type": "negative_scene",
-        "statement": "不得突然惊醒或猛地起身，不得过度表演化或夸张醒来动作。",
-        "evidence": "不要突然惊醒，不要猛地起身。",
+        "statement": "人物不得直视镜头",
+        "evidence": "不要人物直视镜头",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "突然惊醒 / 猛地起身 / 夸张醒来动作"
+          "description": "人物直视镜头"
         },
-        "verification_hint": "检查人物动作幅度与节奏；出现突然惊醒、猛地起身或夸张表演即违规。"
+        "verification_hint": "人物视线正对镜头即违规。"
       },
       {
         "id": "C13",
-        "kind": "must",
-        "type": "action",
-        "statement": "郑晚棠将红色棒球帽从脸上取下并高举伸懒腰。",
-        "evidence": "郑晚棠把红色棒球帽从脸上取下，顺势高举帽子伸了个懒腰。",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现突然惊醒或猛地起身",
+        "evidence": "不要突然惊醒，不要猛地起身",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "subject": "郑晚棠",
-          "description": "取下红帽并高举伸懒腰"
+          "description": "突然惊醒或猛地起身"
         },
-        "verification_hint": "检查8-11秒镜头是否出现取帽并高举伸懒腰动作；缺失即违规。"
+        "verification_hint": "人物出现急促惊醒、猛坐起等夸张动作即违规。"
       },
       {
         "id": "C14",
-        "kind": "must",
-        "type": "action",
-        "statement": "郑晚棠将红色棒球帽挂在左侧副驾驶座位的靠背上。",
-        "evidence": "郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上",
-        "severity": "major",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现警报、战斗、爆炸、武器、灾难感",
+        "evidence": "不要出现警报、战斗、爆炸、武器、灾难感",
+        "severity": "critical",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "subject": "郑晚棠",
-          "description": "将红帽挂在左侧副驾驶靠背"
+          "description": "警报、战斗、爆炸、武器、灾难感"
         },
-        "verification_hint": "检查13-15秒镜头帽子是否挂在左侧副驾驶靠背；位置错误或未挂上即违规。"
+        "verification_hint": "画面或声音出现上述任一元素即违规。"
       },
       {
         "id": "C15",
-        "kind": "must",
-        "type": "camera",
-        "statement": "运镜以稳定缓推、固定机位、轻微侧拍、局部长焦观察为主，整体克制。",
-        "evidence": "运镜以稳定缓推、固定机位、轻微侧拍、局部长焦观察为主。",
-        "severity": "major",
-        "detector": "vlm",
-        "auto_checkable": false,
-        "params": {
-          "description": "稳定缓推、固定机位、轻微侧拍、局部长焦"
-        },
-        "verification_hint": "检查镜头运动是否克制稳定；若出现明显晃动或快速运动则违规。"
-      },
-      {
-        "id": "C16",
-        "kind": "forbid",
-        "type": "other",
-        "statement": "不得出现夸张甩镜、强烈推拉、高速旋转或MV式卡点。",
-        "evidence": "不要夸张甩镜，不要强烈推拉，不要MV式卡点。",
-        "severity": "major",
-        "detector": "vlm",
-        "auto_checkable": false,
-        "params": {
-          "description": "夸张甩镜 / 强烈推拉 / 高速旋转 / MV式卡点"
-        },
-        "verification_hint": "检查镜头运动；出现甩镜、强烈推拉、高速旋转或卡点剪辑即违规。"
-      },
-      {
-        "id": "C17",
-        "kind": "must",
-        "type": "audio",
-        "statement": "出现一声轻柔、克制、不刺耳的系统提示音。",
-        "evidence": "提示音：一声轻柔、克制、不刺耳的系统提示音。",
-        "severity": "major",
-        "detector": "audio",
-        "auto_checkable": true,
-        "params": {
-          "description": "轻柔系统提示音"
-        },
-        "verification_hint": "检查2-4秒附近是否有一声轻柔提示音；缺失或刺耳即违规。"
-      },
-      {
-        "id": "C18",
-        "kind": "must",
-        "type": "audio",
-        "statement": "保留非常轻的飞船低频运行声、空气循环声、舱内稳定环境音作为环境底噪。",
-        "evidence": "环境底噪：非常轻的飞船低频运行声、空气循环声、舱内稳定环境音。",
-        "severity": "minor",
-        "detector": "audio",
-        "auto_checkable": true,
-        "params": {
-          "description": "飞船低频运行声、空气循环声、舱内环境音"
-        },
-        "verification_hint": "检查音频是否有轻微环境底噪；完全静音或底噪过响即违规。"
-      },
-      {
-        "id": "C19",
-        "kind": "must",
-        "type": "audio",
-        "statement": "保留人物动作音效：放腿时衣料与战甲轻微摩擦声、靴底落地轻响、挠头时布料与发丝声、肩甲机械摩擦声、帽子取下和挂回时轻微布料摩擦声。",
-        "evidence": "人物动作音效：手指轻晃时几乎无声，放腿时衣料与战甲轻微摩擦声，靴底落地轻响，挠头时的轻微布料与发丝声、肩甲伸展时的细小机械摩擦声，伸懒腰时肩甲轻微机械摩擦声，帽子取下和挂回时有轻微布料摩擦声。",
-        "severity": "minor",
-        "detector": "audio",
-        "auto_checkable": true,
-        "params": {
-          "description": "动作音效：衣料摩擦、靴底轻响、挠头声、肩甲机械摩擦、帽子布料摩擦"
-        },
-        "verification_hint": "检查对应动作处是否有相应轻微音效；关键动作音效完全缺失可判违规。"
-      },
-      {
-        "id": "C20",
-        "kind": "forbid",
-        "type": "bgm",
-        "statement": "不需要背景音乐，仅保留同期声。",
-        "evidence": "背景音乐：不需要背景音乐，仅保留同期声。",
-        "severity": "critical",
-        "detector": "audio",
-        "auto_checkable": true,
-        "params": {},
-        "verification_hint": "检测音频中是否出现配乐/背景音乐；出现即违规。"
-      },
-      {
-        "id": "C21",
         "kind": "forbid",
         "type": "subtitle",
-        "statement": "画面不得出现字幕。",
-        "evidence": "不要出现字幕、水印、logo。",
+        "statement": "画面不得出现字幕",
+        "evidence": "不要出现字幕、水印、logo",
         "severity": "critical",
         "detector": "ocr",
         "auto_checkable": true,
@@ -380,111 +294,279 @@
         "verification_hint": "画面出现可读字幕即违规。"
       },
       {
-        "id": "C22",
+        "id": "C16",
         "kind": "forbid",
         "type": "text",
-        "statement": "画面不得出现水印或logo。",
-        "evidence": "不要出现字幕、水印、logo。",
+        "statement": "画面不得出现水印或logo",
+        "evidence": "不要出现字幕、水印、logo",
         "severity": "critical",
         "detector": "ocr",
         "auto_checkable": true,
         "params": {
-          "description": "水印 / logo"
+          "description": "水印或logo"
         },
-        "verification_hint": "画面出现水印或logo即违规。"
+        "verification_hint": "画面出现水印、logo或可读标识即违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "不需要背景音乐，仅保留同期声",
+        "evidence": "背景音乐：不需要背景音乐，仅保留同期声",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "出现任何背景音乐或配乐即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "audio",
+        "statement": "出现一声轻柔、克制、不刺耳的系统提示音",
+        "evidence": "提示音：一声轻柔、克制、不刺耳的系统提示音",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "轻柔系统提示音"
+        },
+        "verification_hint": "确认约2-4秒处出现一声轻柔提示音；缺失或刺耳即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "must",
+        "type": "audio",
+        "statement": "保留非常轻的飞船低频运行声、空气循环声、舱内稳定环境音",
+        "evidence": "环境底噪：非常轻的飞船低频运行声、空气循环声、舱内稳定环境音",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "飞船低频运行声、空气循环声、舱内环境音"
+        },
+        "verification_hint": "确认存在轻微环境底噪；完全静音或出现明显非环境音即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "must",
+        "type": "audio",
+        "statement": "靴底落地有很轻的落地声",
+        "evidence": "靴底轻轻落回驾驶位下方，发出很轻的落地声",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "靴底轻落地声"
+        },
+        "verification_hint": "确认7-8秒处有轻微落地声；缺失或过响即违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "must",
+        "type": "audio",
+        "statement": "挠头时出现轻微布料与发丝声、肩甲细小机械摩擦声",
+        "evidence": "挠头时的轻微布料与发丝声、肩甲伸展时的细小机械摩擦声",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "挠头布料发丝声与肩甲机械摩擦声"
+        },
+        "verification_hint": "确认11-13秒处有轻微摩擦声；缺失即违规。"
+      },
+      {
+        "id": "C22",
+        "kind": "must",
+        "type": "audio",
+        "statement": "帽子取下和挂回时有轻微布料摩擦声",
+        "evidence": "帽子取下和挂回时有轻微布料摩擦声",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "帽子布料摩擦声"
+        },
+        "verification_hint": "确认8-11秒与13-15秒帽子动作处有轻微布料声；缺失即违规。"
       },
       {
         "id": "C23",
-        "kind": "forbid",
-        "type": "negative_scene",
-        "statement": "不得出现警报、战斗、爆炸、武器、灾难感。",
-        "evidence": "不要出现警报、战斗、爆炸、武器、灾难感。",
-        "severity": "critical",
-        "detector": "vlm",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体为35mm电影胶片质感、科幻史诗写实风格，真实天体尺度感，光影克制，质感厚重",
+        "evidence": "风格核心：35mm电影胶片质感，科幻史诗写实风格",
+        "severity": "major",
+        "detector": "manual",
         "auto_checkable": false,
         "params": {
-          "description": "警报 / 战斗 / 爆炸 / 武器 / 灾难感"
+          "description": "35mm电影胶片质感、科幻史诗写实、真实天体尺度、光影克制、质感厚重"
         },
-        "verification_hint": "检查画面与音效；出现警报、战斗、爆炸、武器或灾难氛围即违规。"
+        "verification_hint": "人工复核整体是否呈现胶片质感与写实科幻史诗风格；明显偏离即违规。"
       },
       {
         "id": "C24",
-        "kind": "forbid",
-        "type": "negative_scene",
-        "statement": "不得把氛围做成惊悚、悬疑、恐怖。",
-        "evidence": "不要把氛围做成惊悚、悬疑、恐怖。",
+        "kind": "style",
+        "type": "lighting",
+        "statement": "整体低照度，以舷窗外冷青色天体光为主，逆光、侧逆光、轮廓光为主",
+        "evidence": "整体低照度、逆光、侧逆光、轮廓光为主",
         "severity": "major",
-        "detector": "vlm",
+        "detector": "manual",
         "auto_checkable": false,
         "params": {
-          "description": "惊悚 / 悬疑 / 恐怖氛围"
+          "description": "低照度、冷青色天体光、逆光侧逆光轮廓光"
         },
-        "verification_hint": "检查整体氛围是否安静松弛；若呈现惊悚悬疑恐怖感即违规。"
+        "verification_hint": "人工复核光线是否低照度且以冷青色逆光轮廓光为主；明显偏亮或暖光即违规。"
       },
       {
         "id": "C25",
         "kind": "forbid",
-        "type": "negative_scene",
-        "statement": "驾驶舱不得突然变亮。",
-        "evidence": "不要让驾驶舱突然变亮。",
+        "type": "other",
+        "statement": "驾驶舱不得突然变亮",
+        "evidence": "不要让驾驶舱突然变亮",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
           "description": "驾驶舱突然变亮"
         },
-        "verification_hint": "检查亮度变化；出现突然变亮或整体明亮即违规。"
+        "verification_hint": "画面亮度突然大幅提升即违规。"
       },
       {
         "id": "C26",
-        "kind": "must",
-        "type": "other",
-        "statement": "红色旧棒球帽作为唯一醒目的暖色视觉锚点。",
-        "evidence": "红色旧棒球帽作为唯一醒目的暖色视觉锚点。",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "不得做成惊悚、悬疑、恐怖氛围",
+        "evidence": "不要把氛围做成惊悚、悬疑、恐怖",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "红帽为唯一醒目暖色锚点"
+          "description": "惊悚、悬疑、恐怖氛围"
         },
-        "verification_hint": "检查画面中是否出现其他醒目暖色元素；若红帽不是唯一暖色锚点则违规。"
+        "verification_hint": "画面或声音呈现惊悚恐怖悬疑氛围即违规。"
       },
       {
         "id": "C27",
-        "kind": "must",
+        "kind": "forbid",
         "type": "other",
-        "statement": "整体节奏松弛，不要快剪到紧张，镜头之间顺滑自然。",
-        "evidence": "整体节奏松弛，不要快剪到紧张。可以轻微跳切，但镜头之间要顺滑自然。",
+        "statement": "不得过度表演化或夸张醒来动作",
+        "evidence": "不要过度表演化，不要夸张醒来动作",
         "severity": "major",
         "detector": "vlm",
         "auto_checkable": false,
         "params": {
-          "description": "节奏松弛、镜头顺滑"
+          "description": "过度表演化或夸张醒来动作"
         },
-        "verification_hint": "检查剪辑节奏；出现快剪紧张感或生硬跳切即违规。"
+        "verification_hint": "人物动作夸张、表演化即违规。"
+      },
+      {
+        "id": "C28",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "不得夸张甩镜、强烈推拉或MV式卡点",
+        "evidence": "不要夸张甩镜，不要强烈推拉，不要MV式卡点",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "夸张甩镜、强烈推拉、MV式卡点"
+        },
+        "verification_hint": "出现甩镜、强烈推拉或卡点剪辑即违规。"
+      },
+      {
+        "id": "C29",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头运动整体克制，以稳定缓推、固定机位、轻微侧拍、局部长焦观察为主",
+        "evidence": "运镜以稳定缓推、固定机位、轻微侧拍、局部长焦观察为主",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "稳定缓推、固定机位、轻微侧拍、局部长焦"
+        },
+        "verification_hint": "确认运镜克制稳定；出现快速运动或剧烈切换即违规。"
+      },
+      {
+        "id": "C30",
+        "kind": "must",
+        "type": "action",
+        "statement": "郑晚棠把红色棒球帽从脸上取下并高举伸懒腰",
+        "evidence": "郑晚棠把红色棒球帽从脸上取下，顺势高举帽子伸了个懒腰",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "郑晚棠",
+          "description": "取下红帽并高举伸懒腰"
+        },
+        "verification_hint": "确认8-11秒处完成取帽与伸懒腰动作；缺失即违规。"
+      },
+      {
+        "id": "C31",
+        "kind": "must",
+        "type": "action",
+        "statement": "郑晚棠转身将红色棒球帽挂在左侧副驾驶座靠背上",
+        "evidence": "郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "郑晚棠",
+          "description": "将红帽挂在左侧副驾驶座靠背"
+        },
+        "verification_hint": "确认13-15秒处帽子挂在左侧副座靠背；未挂或挂错位置即违规。"
+      },
+      {
+        "id": "C32",
+        "kind": "must",
+        "type": "camera",
+        "statement": "结尾固定机位，红帽作为前景遮挡，同框红帽、副座靠背、主驾驶背影与舷窗外烬海星",
+        "evidence": "结尾停在红帽子、副座后背、主驾驶背遮挡的的人物、舷窗外烬海星同框的画面上",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "固定机位前景遮挡同框构图"
+        },
+        "verification_hint": "确认结尾画面包含红帽前景、副座靠背、主驾驶背影与舷窗外烬海星；缺失即违规。"
+      },
+      {
+        "id": "C33",
+        "kind": "must",
+        "type": "duration",
+        "statement": "成片时长约15秒",
+        "evidence": "13–15秒",
+        "severity": "major",
+        "detector": "rule",
+        "auto_checkable": true,
+        "params": {
+          "seconds": 15
+        },
+        "verification_hint": "时长应在约15秒附近，允许±1秒误差；明显偏离即违规。"
       }
     ],
     "ambiguities": [
       {
-        "question": "提示词中“@图片3”与“@图片生成-1783098766218”等素材引用是否需要在成片中严格复刻？",
-        "assumption": "按提示词要求作为场景与角色元素参考，不要求逐像素复刻。",
-        "evidence": "@图片生成-1783098766218作为驾驶舱场景参考。"
+        "question": "提示词中“@图片3”与“@图片生成-1783098766218”等素材引用是否必须在成片中严格对应同一参考图？",
+        "assumption": "按提示词要求作为场景与战甲参考，验收时以参考图相似度判断，不额外要求出现素材标签文字。",
+        "evidence": "战甲参考 @图片3 的灰白色科幻战甲"
       },
       {
         "question": "“全程不展示人物完整五官”与“只拍局部轮廓、下颌、嘴角、脖颈、发梢、背影、手部、靴子、耳环、帽子等局部”是否允许出现侧脸轮廓？",
-        "assumption": "允许侧面轮廓与局部，但不得出现完整清晰五官或正脸。",
-        "evidence": "只能拍局部轮廓、下颌、嘴角、脖颈、发梢、背影、手部、靴子、耳环、帽子等局部。"
+        "assumption": "允许侧面轮廓与局部，但不得出现完整眼鼻口同时清晰可见或清晰正脸。",
+        "evidence": "只能拍局部轮廓、下颌、嘴角、脖颈、发梢、背影、手部、靴子、耳环、帽子等局部"
       }
     ],
-    "confidence": 0.86
+    "confidence": 0.9
   },
   "derived": {
     "characters": [
       {
         "name": "郑晚棠",
-        "count": 1,
+        "count": null,
         "aliases": [],
-        "constraint_id": "C03",
+        "constraint_id": "C01",
         "severity": "critical"
       }
     ],
@@ -493,7 +575,7 @@
       "black_and_white": false,
       "dialect": null,
       "visual_styles": [
-        "35mm电影胶片质感、科幻史诗写实、真实天体尺度、光影克制、超写实真人实景"
+        "35mm电影胶片质感、科幻史诗写实、真实天体尺度、光影克制、质感厚重"
       ],
       "aspect_ratio": null
     },
@@ -505,14 +587,19 @@
     },
     "negatives": [
       "额外的郑晚棠 / 同主体重复",
-      "人物完整五官 / 清晰正脸 / 完整眼鼻口同时清晰可见",
-      "人物直视镜头 / 正面对镜",
-      "突然惊醒 / 猛地起身 / 夸张醒来动作",
-      "夸张甩镜 / 强烈推拉 / 高速旋转 / MV式卡点",
-      "水印 / logo",
-      "警报 / 战斗 / 爆炸 / 武器 / 灾难感",
-      "惊悚 / 悬疑 / 恐怖氛围",
-      "驾驶舱突然变亮"
+      "除郑晚棠以外的额外角色/其他人物",
+      "红帽子丢失或颜色被替换",
+      "驾驶舱过于崭新洁白",
+      "人物完整五官",
+      "清晰正脸",
+      "人物直视镜头",
+      "突然惊醒或猛地起身",
+      "警报、战斗、爆炸、武器、灾难感",
+      "水印或logo",
+      "驾驶舱突然变亮",
+      "惊悚、悬疑、恐怖氛围",
+      "过度表演化或夸张醒来动作",
+      "夸张甩镜、强烈推拉、MV式卡点"
     ],
     "shots": [
       {
@@ -520,7 +607,7 @@
         "time_range": "0-1s",
         "start": 0.0,
         "end": 1.0,
-        "description": "驾驶舱全景，仪表灯未全亮，弧面舷窗外烬海星与两颗卫星，右侧主驾驶位有人睡觉，镜头缓慢推进。",
+        "description": "驾驶舱全景，仪表灯未全亮，弧面舷窗外烬海星与两颗卫星，右侧主驾驶位一人睡觉，镜头缓慢推进。",
         "evidence": "0–1秒\n驾驶舱全景。驾驶舱里很安静，仪表灯还没有完全亮起"
       },
       {
@@ -528,7 +615,7 @@
         "time_range": "1-2s",
         "start": 1.0,
         "end": 2.0,
-        "description": "人物左侧面中景，郑晚棠斜靠座椅，红色旧棒球帽盖脸，只露短发和下颌轮廓。",
+        "description": "人物左侧面中景，郑晚棠斜靠座椅，红帽盖脸，只露短发与下颌轮廓。",
         "evidence": "1–2秒\n人物左侧面中景。郑晚棠斜靠在座椅里"
       },
       {
@@ -544,7 +631,7 @@
         "time_range": "4-6s",
         "start": 4.0,
         "end": 6.0,
-        "description": "帽檐下嘴角与下颌局部特写，嘴角不耐烦抿一下，不露眼睛和完整五官。",
+        "description": "帽檐下嘴角与下颌局部特写，嘴角不耐烦抿一下，不露眼睛与完整五官。",
         "evidence": "4–6秒\n特写。帽檐下方，只拍到嘴角与下颌局部"
       },
       {
@@ -576,7 +663,7 @@
         "time_range": "11-13s",
         "start": 11.0,
         "end": 13.0,
-        "description": "人物左侧背面中景，坐起挠头，肩甲机械摩擦声，脸隐在逆光里。",
+        "description": "人物左侧背面中景，坐起身挠头，肩甲机械摩擦声，脸隐在逆光里。",
         "evidence": "11–13秒\n人物左侧背面中景。她坐起身，随手挠了挠头"
       },
       {
@@ -584,7 +671,7 @@
         "time_range": "13-15s",
         "start": 13.0,
         "end": 15.0,
-        "description": "固定机位帽子停留位置特写作前景遮挡，郑晚棠将红帽挂在左侧副驾驶靠背上，结尾红帽、副座、主驾驶背影与舷窗外烬海星同框。",
+        "description": "固定机位，郑晚棠转身将红帽挂在左侧副驾驶座靠背上，帽子作为前景遮挡，结尾同框红帽、副座、主驾驶背影与舷窗外烬海星。",
         "evidence": "13–15秒\n固定机位帽子停留位置特写作为前景遮挡。郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上"
       }
     ],
@@ -603,14 +690,19 @@
       },
       "negatives": [
         "额外的郑晚棠 / 同主体重复",
-        "人物完整五官 / 清晰正脸 / 完整眼鼻口同时清晰可见",
-        "人物直视镜头 / 正面对镜",
-        "突然惊醒 / 猛地起身 / 夸张醒来动作",
-        "夸张甩镜 / 强烈推拉 / 高速旋转 / MV式卡点",
-        "水印 / logo",
-        "警报 / 战斗 / 爆炸 / 武器 / 灾难感",
-        "惊悚 / 悬疑 / 恐怖氛围",
-        "驾驶舱突然变亮"
+        "除郑晚棠以外的额外角色/其他人物",
+        "红帽子丢失或颜色被替换",
+        "驾驶舱过于崭新洁白",
+        "人物完整五官",
+        "清晰正脸",
+        "人物直视镜头",
+        "突然惊醒或猛地起身",
+        "警报、战斗、爆炸、武器、灾难感",
+        "水印或logo",
+        "驾驶舱突然变亮",
+        "惊悚、悬疑、恐怖氛围",
+        "过度表演化或夸张醒来动作",
+        "夸张甩镜、强烈推拉、MV式卡点"
       ],
       "shots": [
         {
@@ -673,14 +765,14 @@
     "service_version": "0.1.0",
     "model": "deepseek-flash",
     "usage": {
-      "prompt_tokens": 4763,
-      "completion_tokens": 5357,
-      "total_tokens": 10120,
-      "prompt_cache_hit_tokens": 2688,
-      "prompt_cache_miss_tokens": 2075
+      "prompt_tokens": 4927,
+      "completion_tokens": 5562,
+      "total_tokens": 10489,
+      "prompt_cache_hit_tokens": 2816,
+      "prompt_cache_miss_tokens": 2111
     },
     "attempts": 1,
     "repair_attempts": 2,
-    "created_at": "2026-12-17T07:31:25.145300+00:00"
+    "created_at": "2026-12-17T09:07:10.119878+00:00"
   }
 }

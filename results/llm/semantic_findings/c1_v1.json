@@ -1,0 +1,13 @@
+{
+  "case": "c1",
+  "video": "v1",
+  "key": "c1_v1",
+  "generated_at": "2026-12-17T09:57:34.532275+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "skipped": true,
+    "reason": "no_asr",
+    "findings": []
+  }
+}

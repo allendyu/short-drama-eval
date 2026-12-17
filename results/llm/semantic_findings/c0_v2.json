@@ -1,0 +1,34 @@
+{
+  "case": "c0",
+  "video": "v2",
+  "key": "c0_v2",
+  "generated_at": "2026-12-17T09:57:25.886004+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "seconds": 7.2,
+    "usage": {
+      "prompt_tokens": 490,
+      "completion_tokens": 930,
+      "total_tokens": 1420,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 699
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 234
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.78,
+    "evidence": "ASR 内容与【要求台词】基本对应：2.1-5.4s 和 6.7-9.8s 是“臣妾要的是整颗蓝莓酸奶”的转写，只是把“臣妾”“整颗”“蓝莓”错写成“运输”“敬克”“兰米”；13.4-15.0s 是“这可如何是好”。没有成段念出场景设定、参考图说明、镜头1/镜头2的分镜描述或负面提示词（没有出现“没有配乐、没有字幕”“中景、近景、龙椅”等提示词内容）。",
+    "time_ranges": [
+      "9.8-11.1"
+    ],
+    "extra_speech": "yes",
+    "extra_evidence": "9.8-11.1s 的“与其大解”不属于【要求台词】，语义不明，疑似把提示词括号内的舞台提示（如“语气加重”）或口水音误转，属于额外说话内容。",
+    "findings": []
+  }
+}

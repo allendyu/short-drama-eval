@@ -13,7 +13,7 @@
 >
 > 数据说明：本仓库不包含 10 个案例的原始视频（私有批次）；代码、提示词解析结果、判定逻辑、分数与校准结果全部在仓库内。
 >
-> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 20 个测试。
+> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 26 个测试。
 
 ---
 
@@ -111,12 +111,12 @@
 | 同脸重复 | YuNet + SFace，同帧余弦 >0.55 | 自动 | 重复帧 >5% critical（人群豁免） |
 | 黑白分区 | 人脸区 vs 背景区饱和度 | 自动 | 人脸彩色/背景黑白 ≥2 帧 critical |
 | 参考一致 | CLIP 相似度（预计算） | 自动 | <0.45 critical / <0.55 major |
-| 负向画面 | CLIP 初筛 + 人工 | 半自动 | 命中 → critical |
-| 必需特效 | 人工/VLM | 人工 | 缺失 → critical |
-| 方言 | 人工抽听 | 人工 | 不符 → major |
-| 同主体重复（宠物/物） | 人工复核 | 人工 | 两只黑猫 → critical |
+| 负向画面 | VLM 约束级判定（`negative_event`）+ 人工兜底 | 自动/VLM | 命中 → critical |
+| 必需特效 | VLM 约束级判定（`effect_end` 等） | 自动/VLM | 缺失 → critical |
+| 方言 | 人工抽听（待接语音方言模型） | 人工 | 不符 → major |
+| 同主体重复（宠物/物/额外角色） | VLM 约束级判定（`extra_person_late` / `generic`） | 自动/VLM | 多出 → critical |
 
-自动项输出证据（时间码、帧、转写片段）；人工复核项记录在 `code/assets/manual_findings.json`。
+自动项输出证据（时间码、帧、转写片段）；原人工复核项记录在 `code/assets/manual_findings.json`，语义版残留项在 `code/assets/manual_findings_residual.json`；重点约束与核验策略在 `data/semantic_focus.json`。VLM/LLM 语义判定见 §6.2。
 
 ### 2.3 评分与结论
 
@@ -182,13 +182,13 @@ docs/
 results/
   colab/                   # v4 Colab 结果（权威）
   local/                   # v4 本地复核结果（确定性 ASR 版本）
-  llm/                     # v4 + LLM 约束复跑：约束模型/分数/报告/无人工对照
+  llm/                     # v4 + LLM 约束 + VLM/LLM 语义判定：约束/分数/报告/findings/无人工对照
   history/v1,v2,v3/        # 历史版本结果
 data/README.md             # 数据布局（视频不随仓库）
 data/prompts/c0..c9/       # 10 条原始提示词（约束服务直接可用）
 constraint_service/        # LLM 约束模型服务（OpenAI 协议 / API Key）
   api.py / cli.py / ...    # 约束服务 API、CLI、schema、builder
-  tests/                   # mock OpenAI 服务与 20 个自动化测试
+  tests/                   # mock OpenAI 服务与 26 个自动化测试
 models/README.md           # 模型来源与哈希
 requirements.txt
 ```
@@ -239,6 +239,8 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 | `ONLY_CASES` | 空（全部） | 单案例调试，如 `c5,c6` |
 | `V4_CONSTRAINTS_DIR` | 空（用规则解析） | 指向 `constraints/`，用 LLM 约束模型的 `derived.v4_spec` 评分 |
 | `V4_NO_MANUAL` | 空 | 设为 `1` 时不加载 `manual_findings.json`（用于观察自动覆盖） |
+| `V4_FINDINGS_DIR` | 空 | 指向 `results/llm/semantic_findings/`，加载 VLM/LLM 约束级判定 findings |
+| `V4_MANUAL_FILE` | `code/assets/manual_findings.json` | 覆盖人工清单路径；语义版使用 `manual_findings_residual.json` |
 
 `v4_score.py` 的 ASR 固定 `temperature=0`、`condition_on_previous_text=False`，并把转写缓存为 `wav/*.asr.json`；同一视频重跑不会因 Whisper 温度回退产生分数漂移。
 
@@ -261,7 +263,7 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 - 通过 `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL` 连接任意 OpenAI 兼容服务；`response_format=json_object` 不支持时自动降级；
 - Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查；失败自动让模型修复（默认 2 轮）；
 - 确定性派生 `derived.v4_spec`，为后续替换 `v4_score.py` 的正则解析做准备；
-- 已用 DeepSeek（`deepseek-chat`）真实跑通 10 条提示词；同时自带本地 mock OpenAI 服务与 20 个测试，无真实 Key 也能跑通全链路。
+- 已用 DeepSeek（`deepseek-chat`）真实跑通 10 条提示词；同时自带本地 mock OpenAI 服务与 26 个测试，无真实 Key 也能跑通全链路。
 
 ```powershell
 pip install -r constraint_service/requirements.txt
@@ -274,13 +276,26 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 
 ### 6.1 首轮 LLM 约束接入复跑（2026-12-17）
 
-- 10 条提示词 → 10 份独立约束模型（10/10 成功，schema + 证据校验通过，共 87,699 tokens）；
+- 10 条提示词 → 10 份独立约束模型（10/10 成功，schema + 证据校验通过，共 88,420 tokens）；
 - **规则基线 16/16，LLM 约束 + 同一份人工复核项 16/16**；
 - 21 条中只有 **c0_v2** 分数变化：58.7 → 39.1（LLM 补出了“没有字幕”和第三镜台词，c0_v2 新增 `subtitle` critical；结论仍为需重做）；其余 20 条完全一致；
 - 若**不使用人工复核项**、只看“LLM 约束 + 自动检测器”，校准掉到 **10/16**：未覆盖的 6 条都是语义/隐含项（c2v2 两个马夫、c3v2 额外角色、c4v2 烟雾/背景、c6v1 车撞人、c7v2 念提示词、c8v2 两只黑猫）。LLM 已经抽出了其中多数约束，但 v4 自动评分还没有执行 `vlm/manual` 约束的判定器；
 - 还发现并修复了 LLM 的 c6 `crowd_allowed` 误判（背景“小伙伴们/大人们”被当人群），以及 Whisper 温度回退造成的 c9_v2 分数漂移（固定 `temperature=0` 后本地稳定 42.0，与 Colab 一致）。
 
 完整记录：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)；LLM 结果：[results/llm/](results/llm/)；约束模型：[results/llm/constraints/](results/llm/constraints/)。
+
+### 6.2 VLM/LLM 约束级判定（2026-12-17）
+
+用 `constraint_service judge` 把原人工复核项交给 `deepseek-flash`（支持 image + text）做约束级取证：
+
+- **人工复核项 10 条 → 2 条**（残留：c5_v2 主观质量、c6_v2 方言，均不影响结论）；
+- 16 条校准：保留残留项 **16/16**；**完全不用人工项也是 16/16**；
+- 保留残留项时 c5_v2=59.2、c6_v2=26.6；去掉后分别为 61.0、33.2，结论不变（建议修改 / 需重做）；
+- 21 条结论与规则基线 **21/21 一致**；分数变化仍只有 c0_v2（58.7→39.1）与 c4_v2（47.1→29.0，VLM 复现烟雾/背景问题并新增“念镜头描述”prompt_read）；
+- 自动替代的 8 条：c2_v2 马夫重复 + 念提示词、c3_v2 额外人物、c4_v2 烟雾缺失 + 背景不符、c6_v1 车撞人、c7_v2 念提示词、c8_v2 两只黑猫；
+- 关键工程点：VLM 不是“一次性判全部”，而是按策略取证——`reference_scene_opening`（场景参考对比）、`effect_end`（结尾特效）、`extra_person_late`（结尾额外人物）、`negative_event`（禁止画面）、`prompt_read`（LLM 文本）；低置信度不进入评分，严重级别由代码策略统一。
+
+完整记录：[docs/VLM约束级判定记录.md](docs/VLM约束级判定记录.md)；findings：[results/llm/semantic_findings/](results/llm/semantic_findings/)；语义版评分与报告：[results/llm/scores_v4_semantic.json](results/llm/scores_v4_semantic.json)、[results/llm/semantic/汇总_v4.md](results/llm/semantic/汇总_v4.md)。
 
 关于“大模型只解析提示词，还是也参与打分/汇总/修改意见”的分析，见 [docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)：
 
@@ -293,13 +308,13 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 ## 7. 已知局限
 
 1. **说话人身份未验证**：能核对“这句台词是否在该镜头出现、内容对不对”，但无法判断是角色说的还是旁白/别人配的；需要声纹分离。
-2. **同主体重复（宠物/物体）依赖人工**：两只黑猫这类目前没有自动检测。
-3. **负向画面、必需特效、方言**仍依赖人工/VLM，纯自动只能给“疑似”。
+2. **同主体重复（宠物/物体）**：两只黑猫、两个马夫、额外人物等已由 VLM 约束级判定覆盖；但依赖参考图/提示词约束与重点配置，不是通用物体跟踪。
+3. **负向画面、必需特效、场景参考**已可由 VLM 约束级判定覆盖（c4/c6 等）；**方言/口音仍依赖人耳或语音方言模型**，**主观质量**（如 c5_v2 结尾处理）仍建议人工抽检。
 4. **T/S/I/A 不是完整 VBench 六维**：本次 VBench 在 21 条上单维超时，只完成 subject/imaging；画质分代表性有限。
 5. **字幕 OCR 对场景文字仍有误报**：阈值收紧到 3 帧后好转，但招牌、字幕贴纸仍可能误判。
 6. **完整剧集未验证**：21 条都是 5–15 秒单条片段，不是多集多镜头成片；自动拆分分镜、跨镜头角色一致性都还没有数据。
 7. **无提示词视频**：v4 的合规系数依赖提示词；没有提示词时只能出质量参考分，不能验收。
-8. **LLM 约束只完成了“解析”，尚未做语义判定**：10 条真实约束模型已跑出，但负向画面/特效/方言/两只黑猫等仍靠人工复核项；要让 LLM 约束真正自动监督，需下一步接 VLM/LLM 做约束级取证（输出 verdict + 时间码 + 证据），再由代码汇总。
+8. **VLM 语义判定仍有限**：本轮覆盖 c2/c3/c4/c6/c8 的高风险约束 + 全部念稿检测；`must/action`、`must/camera` 等未系统覆盖；VLM 存在波动（关键 critical 建议多次投票）；方言/主观质量仍需人工或专门模型。
 
 这些也是我们希望继续讨论/改进的方向。
 
@@ -315,6 +330,7 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 - 约束模型服务：[constraint_service/README.md](constraint_service/README.md)
 - LLM 参与边界分析：[docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)
 - LLM 接入复跑记录（DeepSeek / 21 条 / 三组对照）：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)
+- VLM/LLM 约束级判定记录（人工复核 10→2，0 人工仍 16/16）：[docs/VLM约束级判定记录.md](docs/VLM约束级判定记录.md)
 
 ---
 

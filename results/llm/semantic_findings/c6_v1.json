@@ -1,0 +1,121 @@
+{
+  "case": "c6",
+  "video": "v1",
+  "key": "c6_v1",
+  "generated_at": "2026-12-17T09:58:41.990243+00:00",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "negative_scene",
+      "desc": "VLM：不得展示大货车撞到小菊洪的碰撞镜头",
+      "time": "8.0-8.5s",
+      "source": "vlm",
+      "constraint_id": "C29",
+      "confidence": 0.96,
+      "evidence": "t=8.0s帧中，大货车正撞上站在路中间的小菊洪，小女孩身体位于车头前/车底，明确可见卡车撞击小女孩的碰撞画面；t=7.5s时卡车尚在小女孩身后逼近，t=8.5s转为黑屏。"
+    }
+  ],
+  "vlm": {
+    "constraints": [
+      "C29"
+    ],
+    "frames": 24,
+    "refs": 3,
+    "seconds": 4.2,
+    "usage": {
+      "prompt_tokens": 5033,
+      "completion_tokens": 340,
+      "total_tokens": 5373,
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 169
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C29"
+        ],
+        "strategy": "negative_event",
+        "usage": {
+          "prompt_tokens": 5033,
+          "completion_tokens": 340,
+          "total_tokens": 5373,
+          "prompt_tokens_details": {
+            "cached_tokens": 4864
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 246
+          },
+          "prompt_cache_hit_tokens": 4864,
+          "prompt_cache_miss_tokens": 169
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C29",
+        "verdict": "violated",
+        "confidence": 0.96,
+        "time_ranges": [
+          "8.0-8.5"
+        ],
+        "evidence": "t=8.0s帧中，大货车正撞上站在路中间的小菊洪，小女孩身体位于车头前/车底，明确可见卡车撞击小女孩的碰撞画面；t=7.5s时卡车尚在小女孩身后逼近，t=8.5s转为黑屏。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 5033,
+          "completion_tokens": 340,
+          "total_tokens": 5373,
+          "prompt_tokens_details": {
+            "cached_tokens": 4864
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 246
+          },
+          "prompt_cache_hit_tokens": 4864,
+          "prompt_cache_miss_tokens": 169
+        },
+        "strategy": "negative_event"
+      }
+    ],
+    "findings": [
+      {
+        "level": "critical",
+        "type": "negative_scene",
+        "desc": "VLM：不得展示大货车撞到小菊洪的碰撞镜头",
+        "time": "8.0-8.5s",
+        "source": "vlm",
+        "constraint_id": "C29",
+        "confidence": 0.96,
+        "evidence": "t=8.0s帧中，大货车正撞上站在路中间的小菊洪，小女孩身体位于车头前/车底，明确可见卡车撞击小女孩的碰撞画面；t=7.5s时卡车尚在小女孩身后逼近，t=8.5s转为黑屏。"
+      }
+    ]
+  },
+  "text": {
+    "seconds": 2.1,
+    "usage": {
+      "prompt_tokens": 1019,
+      "completion_tokens": 460,
+      "total_tokens": 1479,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 331
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 251
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.96,
+    "evidence": "ASR 仅转出“Look how they're doing it!”，既非提示词说明、角色设定、分镜描述，也非负面提示词正文；没有成段念出提示词内容的迹象。",
+    "time_ranges": [
+      "4.1-6.1"
+    ],
+    "extra_speech": "uncertain",
+    "extra_evidence": "该转写出现在要求台词“我跳得最远！”的对应时段，内容与台词不符，可能是 ASR 误识别或语种识别错误，无法据此确认存在额外台词。",
+    "findings": []
+  }
+}

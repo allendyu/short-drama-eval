@@ -1,6 +1,6 @@
 # LLM 约束接入复跑记录（DeepSeek）
 
-> 2026-12-17 ｜ 模型：`deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议）｜ 10 条提示词 → 10 份独立约束模型 → 21 条重新评分
+> 2026-12-17 ｜ 模型：`deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议；服务端实际返回 `deepseek-flash` / DeepSeek-V4.1-Flash）｜ 10 条提示词 → 10 份独立约束模型 → 21 条重新评分
 >
 > API Key 仅写入本地 `.env`（已 gitignore），未进入仓库。
 
@@ -18,10 +18,12 @@
 ## 2. 约束模型生成结果
 
 - **10/10 成功**，全部通过 schema + 证据逐字校验；
-- 生成 token 合计 **87,699**（含 c6、c9 各 1 次自动修复，总尝试 12 次）；
+- 生成 token 合计 **88,420**（含 c6、c9 各 1 次自动修复，总尝试 12 次）；
 - 最终 warnings **0**；
 - 约束数 12–36 条/条提示词（c6 36 条、c5 30 条、c2 30 条；c9 12 条）；
 - 全量产物：[results/llm/constraints/](../results/llm/constraints/)；每个文件含 `prompt`、`constraint_model`、`derived`、`validation`、`meta`（模型/token/尝试次数）。
+
+> 说明：首轮生成合计 87,699 tokens；后续为语义判定重生成 c1/c3（新增“单角色排他性”/“除主角外的额外角色”约束），当前产物合计 88,420 tokens。
 
 生成过程中的两次修复：
 
@@ -93,9 +95,9 @@
 | 用例 | 规则解析 | LLM 约束 | 变化 |
 |---|---|---|---|
 | c0 | 字幕禁止=false，台词 1 句 | 字幕禁止=true（“没有字幕”），台词 2 句，bgm 禁止，extra 运输使 | **修正漏抽** |
-| c1 | 1 shot，无 extra | 4 shots，extra 班尼 | 补全 |
+| c1 | 1 shot，无 extra | 4 shots，extra 班尼、除班尼外额外角色 | 补全（后半句为排他性规则重生成） |
 | c2 | 6 台词，2 角色 | 6 台词，bgm 禁止，extra 女骗子/马夫 | 补全 |
-| c3 | chars=`郑晚棠-不戴帽子`，字幕禁止=false，1 shot，无 extra | chars=`郑晚棠`，字幕禁止=true（“不要出现字幕”），9 shots，extra 郑晚棠，6 条负向约束 | **修正名称/漏抽** |
+| c3 | chars=`郑晚棠-不戴帽子`，字幕禁止=false，1 shot，无 extra | chars=`郑晚棠`，字幕禁止=true（“不要出现字幕”），9 shots，extra 郑晚棠 + 除郑晚棠外额外角色，负向约束 | **修正名称/漏抽**（额外角色约束为语义判定重生成） |
 | c4 | chars=`马冬梅`，6 台词，无方言 | chars=`马冬梅`+`中年女人`，6 台词（2 对白 + 4 旁白），方言=东北话，extra 马冬梅，must effect 烟雾 | **补全** |
 | c5 | chars=[]，1 shot | chars=怪物/道士，2 shots，角色复制/同脸约束，血腥负向约束 | 补全 |
 | c6 | chars=[]，字幕禁止=false，1 shot | chars=小菊洪，7 shots，字幕禁止=true，负向“车撞小菊洪”，旁白/额外对白/音效禁止，重庆话 | **补全（含 c6v1 负向）** |
@@ -164,3 +166,7 @@ python code/v4_report.py --scores results/llm/scores_v4_llm.json --out results/l
 - 报告：`results/llm/汇总_v4.md`、`results/llm/c0..c9/评分报告_v4.md`
 - 确定性基线：`results/local/scores_v4_local.json`、`results/local/汇总_v4_local.md`
 - 代码：`code/v4_score.py`（新增 `V4_CONSTRAINTS_DIR` / `V4_NO_MANUAL` / 确定性 ASR 缓存）、`constraint_service/`
+
+---
+
+> 后续（第二轮）：VLM/LLM 约束级判定已把人工复核项从 10 条降到 2 条，保留残留项 16/16、完全不用人工项也 16/16；见 [VLM约束级判定记录.md](VLM约束级判定记录.md)。

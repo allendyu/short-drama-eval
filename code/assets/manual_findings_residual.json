@@ -1,0 +1,19 @@
+{
+  "_comment": "接入 VLM/LLM 约束级判定后仍需人工复核的残留项：主观质量（c5_v2）与音色/方言（c6_v2，需人耳或语音方言模型）。其余 6 条人工项已由 semantic_judge 自动替代。",
+  "c5_v2": [
+    {
+      "level": "minor",
+      "type": "quality",
+      "desc": "结尾围着怪物的处理不佳",
+      "time": "结尾"
+    }
+  ],
+  "c6_v2": [
+    {
+      "level": "major",
+      "type": "dialect",
+      "desc": "要求重庆话，未落实",
+      "time": ""
+    }
+  ]
+}

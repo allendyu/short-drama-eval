@@ -1,0 +1,34 @@
+{
+  "case": "c5",
+  "video": "v1",
+  "key": "c5_v1",
+  "generated_at": "2026-12-17T09:58:39.419739+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "seconds": 0.7,
+    "usage": {
+      "prompt_tokens": 686,
+      "completion_tokens": 113,
+      "total_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 13
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 174
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.95,
+    "evidence": "ASR 仅包含正常台词「快把他綁起來」，与要求台词一致，未成段念出风格限制、画面分镜或负面提示词等提示词正文。",
+    "time_ranges": [
+      "3.3-5.3"
+    ],
+    "extra_speech": "no",
+    "extra_evidence": "除该句台词外无其他语音内容，无额外念出的提示词或镜头描述。",
+    "findings": []
+  }
+}

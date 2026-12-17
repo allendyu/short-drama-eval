@@ -1,0 +1,141 @@
+{
+  "case": "c4",
+  "video": "v1",
+  "key": "c4_v1",
+  "generated_at": "2026-12-17T09:58:18.120247+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "vlm": {
+    "constraints": [
+      "C02",
+      "C19"
+    ],
+    "frames": 30,
+    "refs": 3,
+    "seconds": 6.5,
+    "usage": {
+      "prompt_tokens": 3773,
+      "completion_tokens": 791,
+      "total_tokens": 4564,
+      "prompt_cache_hit_tokens": 3456,
+      "prompt_cache_miss_tokens": 317
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C02"
+        ],
+        "strategy": "reference_scene_opening",
+        "usage": {
+          "prompt_tokens": 1581,
+          "completion_tokens": 590,
+          "total_tokens": 2171,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 477
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 173
+        }
+      },
+      {
+        "ids": [
+          "C19"
+        ],
+        "strategy": "effect_end",
+        "usage": {
+          "prompt_tokens": 2192,
+          "completion_tokens": 201,
+          "total_tokens": 2393,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 113
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 144
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C02",
+        "verdict": "pass",
+        "confidence": 0.98,
+        "time_ranges": [
+          "0.0-2.5"
+        ],
+        "evidence": "核心陈设与参考图一致：背景均为左狐仙、中女神、右虎仙的三联神像，前方为红布供桌与香炉蜡烛，两侧有“仙家”“堂口通天达…”字样竖联及红帷幔。；差异：视频开头为近景特写并增加了两位人物，未拍到参考图中的广角环境陈设（格子窗、灯笼、大鼓、八卦地毯等），光线略暗。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1581,
+          "completion_tokens": 590,
+          "total_tokens": 2171,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 477
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 173
+        },
+        "strategy": "reference_scene_opening"
+      },
+      {
+        "id": "C19",
+        "verdict": "pass",
+        "confidence": 0.95,
+        "time_ranges": [
+          "13.5-15.0"
+        ],
+        "evidence": "结尾前段仅有少量香烟；约13.5秒起烟雾明显增多，14.0秒浓烟聚集并遮挡香炉与背景，14.5秒烟雾已大面积填满画面并遮蔽主体，符合逐渐填满画面的要求。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2192,
+          "completion_tokens": 201,
+          "total_tokens": 2393,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 113
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 144
+        },
+        "strategy": "effect_end"
+      }
+    ],
+    "findings": []
+  },
+  "text": {
+    "seconds": 1.2,
+    "usage": {
+      "prompt_tokens": 567,
+      "completion_tokens": 240,
+      "total_tokens": 807,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 183
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.97,
+    "evidence": "ASR转写内容均为【要求台词】中的正常台词（马师傅、我家最近天天晚上有人敲门、先别说、我叫马东梅、东北马家出马弟子、六岁那年、发生了一件改变我一辈子的事），未出现场景描述、分镜文字或负面提示词被念出的情况；仅“马东梅”与提示词“马冬梅”有一字差异，属于正常识别误差。",
+    "time_ranges": [],
+    "extra_speech": "no",
+    "extra_evidence": "转写中各时间段的语句均与要求台词一一对应，没有额外念白或提示词正文。",
+    "findings": []
+  }
+}

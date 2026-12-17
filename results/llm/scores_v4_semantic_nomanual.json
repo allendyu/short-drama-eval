@@ -1,0 +1,2843 @@
+[
+  {
+    "case": "c0",
+    "video": "v1",
+    "key": "c0_v1",
+    "spec": {
+      "chars": [
+        "皇帝",
+        "贵妃",
+        "运输使",
+        "随从"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的运输使 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）",
+          "lines": [
+            {
+              "text": "臣妾要的是整颗蓝莓酸奶",
+              "speaker": "贵妃",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "lines": [
+            {
+              "text": "这可如何是好",
+              "speaker": "皇帝",
+              "shot": 3
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 2,
+      "extra_ratio": 0.0,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.258,
+      "main_clusters": 3,
+      "expected": 4,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7795,
+    "compliance": 0.75,
+    "total": 0.5846,
+    "crit": [
+      {
+        "type": "duplicate",
+        "desc": "同脸同帧重复（0.258）",
+        "time": ""
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c0",
+    "video": "v2",
+    "key": "c0_v2",
+    "spec": {
+      "chars": [
+        "皇帝",
+        "贵妃",
+        "运输使",
+        "随从"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的运输使 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）",
+          "lines": [
+            {
+              "text": "臣妾要的是整颗蓝莓酸奶",
+              "speaker": "贵妃",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "lines": [
+            {
+              "text": "这可如何是好",
+              "speaker": "皇帝",
+              "shot": 3
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "best": 0.818,
+          "status": "准确"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 2,
+      "extra_ratio": 0.452,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 3,
+      "has_subtitle": true
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.194,
+      "main_clusters": 3,
+      "expected": 4,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7825,
+    "compliance": 0.5,
+    "total": 0.3912,
+    "crit": [
+      {
+        "type": "subtitle",
+        "desc": "提示词要求无字幕，但检出字幕",
+        "time": ""
+      },
+      {
+        "type": "duplicate",
+        "desc": "同脸同帧重复（0.194）",
+        "time": ""
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c0",
+    "video": "v3",
+    "key": "c0_v3",
+    "spec": {
+      "chars": [
+        "皇帝",
+        "贵妃",
+        "运输使",
+        "随从"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的运输使 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）",
+          "lines": [
+            {
+              "text": "臣妾要的是整颗蓝莓酸奶",
+              "speaker": "贵妃",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "lines": [
+            {
+              "text": "这可如何是好",
+              "speaker": "皇帝",
+              "shot": 3
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 2,
+      "extra_ratio": 0.0,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 2,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 3,
+      "expected": 4,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.847,
+    "compliance": 1.0,
+    "total": 0.847,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c1",
+    "video": "v1",
+    "key": "c1_v1",
+    "spec": {
+      "chars": [
+        "班尼"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "夸张特效、魔法感、传送门感",
+        "额外的班尼 / 同主体重复",
+        "除班尼以外的额外角色/其他人物",
+        "瞬移、硬切、传送门、魔法粒子、旋涡、闪电、空间扭曲",
+        "班尼走向沙发",
+        "班尼在门口停住不动或停留过久"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0—1.2秒｜开头就是开门特写",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "1.2—2.4秒｜门边墙面开始自然转场",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "2.4—3.5秒｜门打开后看到班尼家",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "3.5—5秒｜班尼进门后朝电脑桌方向走",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 11,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.801,
+    "compliance": 1.0,
+    "total": 0.801,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c1",
+    "video": "v2",
+    "key": "c1_v2",
+    "spec": {
+      "chars": [
+        "班尼"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "夸张特效、魔法感、传送门感",
+        "额外的班尼 / 同主体重复",
+        "除班尼以外的额外角色/其他人物",
+        "瞬移、硬切、传送门、魔法粒子、旋涡、闪电、空间扭曲",
+        "班尼走向沙发",
+        "班尼在门口停住不动或停留过久"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0—1.2秒｜开头就是开门特写",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "1.2—2.4秒｜门边墙面开始自然转场",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "2.4—3.5秒｜门打开后看到班尼家",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "3.5—5秒｜班尼进门后朝电脑桌方向走",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 11,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.8085,
+    "compliance": 1.0,
+    "total": 0.8085,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c2",
+    "video": "v1",
+    "key": "c2_v1",
+    "spec": {
+      "chars": [
+        "女骗子",
+        "马夫"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的女骗子 / 同主体重复",
+        "额外的马夫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈",
+          "lines": [
+            {
+              "text": "这马真漂亮！怎么卖？",
+              "speaker": "女骗子",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”",
+          "lines": [
+            {
+              "text": "姑娘好眼力，八十两。",
+              "speaker": "马夫",
+              "shot": 3
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "text": "时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "lines": [
+            {
+              "text": "我出一百两。",
+              "speaker": "女骗子",
+              "shot": 4
+            },
+            {
+              "text": "只是我女儿家出门，没带太多银子。",
+              "speaker": "女骗子",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜",
+          "lines": [
+            {
+              "text": "你随我回府上取钱，如何？",
+              "speaker": "女骗子",
+              "shot": 5
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”",
+          "lines": [
+            {
+              "text": "好，依你。",
+              "speaker": "马夫",
+              "shot": 6
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "text": "时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "这马真漂亮！怎么卖？",
+          "speaker": "女骗子",
+          "shot": 2,
+          "constraint_id": "C14",
+          "severity": "critical",
+          "evidence": "语气酥软：“这马真漂亮！怎么卖？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "姑娘好眼力，八十两。",
+          "speaker": "马夫",
+          "shot": 3,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "神态憨厚：“姑娘好眼力，八十两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我出一百两。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "只是我女儿家出门，没带太多银子。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C18",
+          "severity": "critical",
+          "evidence": "眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "你随我回府上取钱，如何？",
+          "speaker": "女骗子",
+          "shot": 5,
+          "constraint_id": "C22",
+          "severity": "critical",
+          "evidence": "女子话音伴随特写响起：“你随我回府上取钱，如何？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "好，依你。",
+          "speaker": "马夫",
+          "shot": 6,
+          "constraint_id": "C24",
+          "severity": "critical",
+          "evidence": "不假思索便抱拳应下：“好，依你。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "这马真漂亮！怎么卖？",
+          "speaker": "女骗子",
+          "shot": 2,
+          "best": 0.769,
+          "status": "准确"
+        },
+        {
+          "text": "姑娘好眼力，八十两。",
+          "speaker": "马夫",
+          "shot": 3,
+          "best": 0.769,
+          "status": "准确"
+        },
+        {
+          "text": "我出一百两。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "只是我女儿家出门，没带太多银子。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "你随我回府上取钱，如何？",
+          "speaker": "女骗子",
+          "shot": 5,
+          "best": 0.889,
+          "status": "准确"
+        },
+        {
+          "text": "好，依你。",
+          "speaker": "马夫",
+          "shot": 6,
+          "best": 0.8,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 6,
+      "extra_ratio": 0.188,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.097,
+      "main_clusters": 4,
+      "expected": 2,
+      "extra": 2
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.724,
+    "compliance": 1.0,
+    "total": 0.724,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c2",
+    "video": "v2",
+    "key": "c2_v2",
+    "spec": {
+      "chars": [
+        "女骗子",
+        "马夫"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的女骗子 / 同主体重复",
+        "额外的马夫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈",
+          "lines": [
+            {
+              "text": "这马真漂亮！怎么卖？",
+              "speaker": "女骗子",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”",
+          "lines": [
+            {
+              "text": "姑娘好眼力，八十两。",
+              "speaker": "马夫",
+              "shot": 3
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "text": "时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "lines": [
+            {
+              "text": "我出一百两。",
+              "speaker": "女骗子",
+              "shot": 4
+            },
+            {
+              "text": "只是我女儿家出门，没带太多银子。",
+              "speaker": "女骗子",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜",
+          "lines": [
+            {
+              "text": "你随我回府上取钱，如何？",
+              "speaker": "女骗子",
+              "shot": 5
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”",
+          "lines": [
+            {
+              "text": "好，依你。",
+              "speaker": "马夫",
+              "shot": 6
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "text": "时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "这马真漂亮！怎么卖？",
+          "speaker": "女骗子",
+          "shot": 2,
+          "constraint_id": "C14",
+          "severity": "critical",
+          "evidence": "语气酥软：“这马真漂亮！怎么卖？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "姑娘好眼力，八十两。",
+          "speaker": "马夫",
+          "shot": 3,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "神态憨厚：“姑娘好眼力，八十两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我出一百两。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "只是我女儿家出门，没带太多银子。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C18",
+          "severity": "critical",
+          "evidence": "眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "你随我回府上取钱，如何？",
+          "speaker": "女骗子",
+          "shot": 5,
+          "constraint_id": "C22",
+          "severity": "critical",
+          "evidence": "女子话音伴随特写响起：“你随我回府上取钱，如何？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "好，依你。",
+          "speaker": "马夫",
+          "shot": 6,
+          "constraint_id": "C24",
+          "severity": "critical",
+          "evidence": "不假思索便抱拳应下：“好，依你。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "这马真漂亮！怎么卖？",
+          "speaker": "女骗子",
+          "shot": 2,
+          "best": 0.438,
+          "status": "缺失"
+        },
+        {
+          "text": "姑娘好眼力，八十两。",
+          "speaker": "马夫",
+          "shot": 3,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "我出一百两。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "best": 0.294,
+          "status": "缺失"
+        },
+        {
+          "text": "只是我女儿家出门，没带太多银子。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "best": 0.651,
+          "status": "部分"
+        },
+        {
+          "text": "你随我回府上取钱，如何？",
+          "speaker": "女骗子",
+          "shot": 5,
+          "best": 0.513,
+          "status": "缺失"
+        },
+        {
+          "text": "好，依你。",
+          "speaker": "马夫",
+          "shot": 6,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 3,
+      "partial": 1,
+      "total": 6,
+      "extra_ratio": 0.364,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.677,
+      "main_clusters": 3,
+      "expected": 2,
+      "extra": 1
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.754,
+    "compliance": 0.47,
+    "total": 0.3544,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "extra_character",
+        "desc": "VLM：不得出现额外的马夫或同主体重复",
+        "time": "11.0-13.0s",
+        "source": "vlm",
+        "constraint_id": "C29",
+        "confidence": 0.97,
+        "evidence": "t=11.0s至13.0s整段画面中同时出现两个完全相同的马夫（同样斗笠、同样灰褐交领短衫、同样绳结与背篓带、同一张脸），左右并排各占画面一半，属于“同主体重复/额外马夫”，明显违反约束。t=0.0-8.0s段仅有一名马夫（正常），t=8.5-10.5s为项链特写、t=13.5-15.0s为女子面部特写，均无马夫画面。"
+      },
+      {
+        "level": "critical",
+        "type": "prompt_read",
+        "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+        "time": "0.1-5.1s",
+        "source": "llm_text",
+        "confidence": 0.97,
+        "evidence": "ASR开头将角色设定提示词“高情商的冷血骗子，连环骗局的设计者和主角”以近似音念出（转写为“高情上的冷血片子,连环片绝的设计者”），随后才接正常台词“这马真漂亮！怎么卖？”，属于成段念出提示词正文。"
+      }
+    ],
+    "major": [],
+    "minor": [
+      {
+        "type": "dialogue_partial",
+        "desc": "台词部分不准（1 句）",
+        "time": ""
+      }
+    ],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c3",
+    "video": "v1",
+    "key": "c3_v1",
+    "spec": {
+      "chars": [
+        "郑晚棠"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的郑晚棠 / 同主体重复",
+        "除郑晚棠以外的额外角色/其他人物",
+        "红帽子丢失或颜色被替换",
+        "驾驶舱过于崭新洁白",
+        "人物完整五官",
+        "清晰正脸",
+        "人物直视镜头",
+        "突然惊醒或猛地起身",
+        "警报、战斗、爆炸、武器、灾难感",
+        "水印或logo",
+        "驾驶舱突然变亮",
+        "惊悚、悬疑、恐怖氛围",
+        "过度表演化或夸张醒来动作",
+        "夸张甩镜、强烈推拉、MV式卡点"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0–1秒\n驾驶舱全景。驾驶舱里很安静，仪表灯还没有完全亮起",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "1–2秒\n人物左侧面中景。郑晚棠斜靠在座椅里",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "2–4秒\n人物手部特写。左手垂在座椅扶手外侧",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "4–6秒\n特写。帽檐下方，只拍到嘴角与下颌局部",
+          "lines": []
+        },
+        {
+          "idx": 5,
+          "text": "6–7秒\n特写。她缓慢放下搭在仪表盘上的双腿",
+          "lines": []
+        },
+        {
+          "idx": 6,
+          "text": "7–8秒\n特写。靴底轻轻落回驾驶位下方，发出很轻的落地声",
+          "lines": []
+        },
+        {
+          "idx": 7,
+          "text": "8–11秒\n从太空长焦拍摄驾驶舱。镜头像从舷窗外的远处长焦观察驾驶舱内部",
+          "lines": []
+        },
+        {
+          "idx": 8,
+          "text": "11–13秒\n人物左侧背面中景。她坐起身，随手挠了挠头",
+          "lines": []
+        },
+        {
+          "idx": 9,
+          "text": "13–15秒\n固定机位帽子停留位置特写作为前景遮挡。郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 2,
+      "expected": 1,
+      "extra": 1
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.712,
+    "compliance": 1.0,
+    "total": 0.712,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c3",
+    "video": "v2",
+    "key": "c3_v2",
+    "spec": {
+      "chars": [
+        "郑晚棠"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的郑晚棠 / 同主体重复",
+        "除郑晚棠以外的额外角色/其他人物",
+        "红帽子丢失或颜色被替换",
+        "驾驶舱过于崭新洁白",
+        "人物完整五官",
+        "清晰正脸",
+        "人物直视镜头",
+        "突然惊醒或猛地起身",
+        "警报、战斗、爆炸、武器、灾难感",
+        "水印或logo",
+        "驾驶舱突然变亮",
+        "惊悚、悬疑、恐怖氛围",
+        "过度表演化或夸张醒来动作",
+        "夸张甩镜、强烈推拉、MV式卡点"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0–1秒\n驾驶舱全景。驾驶舱里很安静，仪表灯还没有完全亮起",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "1–2秒\n人物左侧面中景。郑晚棠斜靠在座椅里",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "2–4秒\n人物手部特写。左手垂在座椅扶手外侧",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "4–6秒\n特写。帽檐下方，只拍到嘴角与下颌局部",
+          "lines": []
+        },
+        {
+          "idx": 5,
+          "text": "6–7秒\n特写。她缓慢放下搭在仪表盘上的双腿",
+          "lines": []
+        },
+        {
+          "idx": 6,
+          "text": "7–8秒\n特写。靴底轻轻落回驾驶位下方，发出很轻的落地声",
+          "lines": []
+        },
+        {
+          "idx": 7,
+          "text": "8–11秒\n从太空长焦拍摄驾驶舱。镜头像从舷窗外的远处长焦观察驾驶舱内部",
+          "lines": []
+        },
+        {
+          "idx": 8,
+          "text": "11–13秒\n人物左侧背面中景。她坐起身，随手挠了挠头",
+          "lines": []
+        },
+        {
+          "idx": 9,
+          "text": "13–15秒\n固定机位帽子停留位置特写作为前景遮挡。郑晚棠坐在右侧主驾驶位转身将红色棒球帽挂在左侧边副驾驶座位的靠背上",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7275,
+    "compliance": 0.75,
+    "total": 0.5456,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "extra_character",
+        "desc": "VLM：除郑晚棠外不得出现其他角色",
+        "time": "12.6-15.1s",
+        "source": "vlm",
+        "constraint_id": "C03",
+        "confidence": 0.88,
+        "evidence": "t=12.58-12.83仅见戴眼镜短发主角在左侧，红帽搭在右侧空座椅头枕；t=13.08后镜头变化，红帽进入左前景并遮住左侧人物头部，帽下/下方可见深色头发、颈肩及浅色装甲手臂在操作台；同时右侧持续可见另一名短发、穿浅色装甲的人物头部、肩背和手臂。t=13.33-14.83两人同框，红帽为戴在人头上而非空椅。"
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c4",
+    "video": "v1",
+    "key": "c4_v1",
+    "spec": {
+      "chars": [
+        "马冬梅",
+        "中年女人"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": "东北话",
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的马冬梅 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天",
+          "lines": [
+            {
+              "text": "马师傅，我家最近天天晚上有人敲门……",
+              "speaker": "中年女人",
+              "shot": 1
+            },
+            {
+              "text": "先别说。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "我叫马冬梅。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "东北马家出马弟子。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "六岁那年。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "发生了一件改变我一辈子的事。",
+              "speaker": "马冬梅",
+              "shot": 1
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "马师傅，我家最近天天晚上有人敲门……",
+          "speaker": "中年女人",
+          "shot": 1,
+          "constraint_id": "C11",
+          "severity": "critical",
+          "evidence": "对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "先别说。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C12",
+          "severity": "critical",
+          "evidence": "冬梅[图片+7 (1)]伸手。\n\n“先别说。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我叫马冬梅。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "东北马家出马弟子。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "“东北马家出马弟子。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "六岁那年。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "“六岁那年。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "发生了一件改变我一辈子的事。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C21",
+          "severity": "critical",
+          "evidence": "“发生了一件改变我一辈子的事。”",
+          "dialogue_type": "other"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "马师傅，我家最近天天晚上有人敲门……",
+          "speaker": "中年女人",
+          "shot": 1,
+          "best": 0.696,
+          "status": "部分"
+        },
+        {
+          "text": "先别说。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "我叫马冬梅。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.8,
+          "status": "准确"
+        },
+        {
+          "text": "东北马家出马弟子。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "六岁那年。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "发生了一件改变我一辈子的事。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.762,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 1,
+      "total": 6,
+      "extra_ratio": 0.25,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 3,
+      "expected": 2,
+      "extra": 1
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7105,
+    "compliance": 0.97,
+    "total": 0.6892,
+    "crit": [],
+    "major": [],
+    "minor": [
+      {
+        "type": "dialogue_partial",
+        "desc": "台词部分不准（1 句）",
+        "time": ""
+      }
+    ],
+    "verdict": "通过"
+  },
+  {
+    "case": "c4",
+    "video": "v2",
+    "key": "c4_v2",
+    "spec": {
+      "chars": [
+        "马冬梅",
+        "中年女人"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": "东北话",
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的马冬梅 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天",
+          "lines": [
+            {
+              "text": "马师傅，我家最近天天晚上有人敲门……",
+              "speaker": "中年女人",
+              "shot": 1
+            },
+            {
+              "text": "先别说。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "我叫马冬梅。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "东北马家出马弟子。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "六岁那年。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "发生了一件改变我一辈子的事。",
+              "speaker": "马冬梅",
+              "shot": 1
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "马师傅，我家最近天天晚上有人敲门……",
+          "speaker": "中年女人",
+          "shot": 1,
+          "constraint_id": "C11",
+          "severity": "critical",
+          "evidence": "对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "先别说。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C12",
+          "severity": "critical",
+          "evidence": "冬梅[图片+7 (1)]伸手。\n\n“先别说。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我叫马冬梅。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "东北马家出马弟子。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "“东北马家出马弟子。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "六岁那年。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "“六岁那年。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "发生了一件改变我一辈子的事。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C21",
+          "severity": "critical",
+          "evidence": "“发生了一件改变我一辈子的事。”",
+          "dialogue_type": "other"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "马师傅，我家最近天天晚上有人敲门……",
+          "speaker": "中年女人",
+          "shot": 1,
+          "best": 0.789,
+          "status": "准确"
+        },
+        {
+          "text": "先别说。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        },
+        {
+          "text": "我叫马冬梅。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.267,
+          "status": "缺失"
+        },
+        {
+          "text": "东北马家出马弟子。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.485,
+          "status": "缺失"
+        },
+        {
+          "text": "六岁那年。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.381,
+          "status": "缺失"
+        },
+        {
+          "text": "发生了一件改变我一辈子的事。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "best": 0.867,
+          "status": "准确"
+        }
+      ],
+      "missing": 3,
+      "partial": 0,
+      "total": 6,
+      "extra_ratio": 0.368,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 2,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 3,
+      "expected": 2,
+      "extra": 1
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.724,
+    "compliance": 0.4,
+    "total": 0.2896,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "missing_effect",
+        "desc": "VLM：必需特效未落实：烟雾逐渐填满画面",
+        "time": "11.5-15.0s",
+        "source": "vlm",
+        "constraint_id": "C19",
+        "confidence": 0.88,
+        "evidence": "11.5s切至香炉特写后，烟雾仅在香炉上方局部升起并略有增多，但始终未扩散弥漫至整个画面；两侧蜡烛、果盘及背景狐狸/虎/神像自始至终清晰可见，画面主体未被烟雾遮挡，因此仅为局部弱效果，未达到“逐渐填满画面”的要求。"
+      },
+      {
+        "level": "critical",
+        "type": "prompt_read",
+        "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+        "time": "0.0-4.7, 6.3-11.6s",
+        "source": "llm_text",
+        "confidence": 0.97,
+        "evidence": "ASR中明显念出了提示词/分镜描述：“香烟寥寥 堂口”对应场景描写“香烟缭绕。堂口。”；“镜头环环烟雾 逐句填满画面”对应镜头描述“镜头缓缓靠近香炉。烟雾逐渐填满画面”，并非要求台词。"
+      }
+    ],
+    "major": [
+      {
+        "level": "major",
+        "type": "reference_bg",
+        "desc": "VLM：场景与参考不符：场景为东北民俗堂口祭坛，白天，画面有香烟缭绕",
+        "time": "0.0-2.5s",
+        "source": "vlm",
+        "constraint_id": "C02",
+        "confidence": 0.96,
+        "evidence": "参考图为暗调木质庙堂：上有“口家马”牌匾、红布神龛、三尊神像、供桌红布与大量烛台、灯笼、鹿角、大鼓及地面八卦；视频开头为明亮蓝调白墙室内，仅一张普通木桌、两幅现代挂画与竖联、落地灯，三人围坐。；差异：背景墙为白墙蓝光而非木质神龛；无牌匾红幔、神像、成排烛台与供品；无灯笼、鹿角、鼓、兽皮与地面八卦；核心陈设与空间布局均不同。"
+      }
+    ],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c5",
+    "video": "v1",
+    "key": "c5_v1",
+    "spec": {
+      "chars": [
+        "怪物",
+        "道士"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "蜡像感、塑料感、CG感、动画感",
+        "人物悬浮在背景上的抠图感",
+        "血腥画面",
+        "人物畸形、错误身体比例、多余手指、肢体穿模",
+        "角色复制/同脸主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。",
+          "lines": [
+            {
+              "text": "快把他绑起来！",
+              "speaker": "道士",
+              "shot": 1
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "text": "6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "快把他绑起来！",
+          "speaker": "道士",
+          "shot": 1,
+          "constraint_id": "C19",
+          "severity": "critical",
+          "evidence": "一个道士兴奋的大喊：快把他绑起来！",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "快把他绑起来！",
+          "speaker": "道士",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 1,
+      "extra_ratio": 0.0,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 25,
+      "dup_ratio": 0.84,
+      "main_clusters": 2,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.6695,
+    "compliance": 1.0,
+    "total": 0.6695,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c5",
+    "video": "v2",
+    "key": "c5_v2",
+    "spec": {
+      "chars": [
+        "怪物",
+        "道士"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "蜡像感、塑料感、CG感、动画感",
+        "人物悬浮在背景上的抠图感",
+        "血腥画面",
+        "人物畸形、错误身体比例、多余手指、肢体穿模",
+        "角色复制/同脸主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。",
+          "lines": [
+            {
+              "text": "快把他绑起来！",
+              "speaker": "道士",
+              "shot": 1
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "text": "6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "快把他绑起来！",
+          "speaker": "道士",
+          "shot": 1,
+          "constraint_id": "C19",
+          "severity": "critical",
+          "evidence": "一个道士兴奋的大喊：快把他绑起来！",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "快把他绑起来！",
+          "speaker": "道士",
+          "shot": 1,
+          "best": 1.0,
+          "status": "准确"
+        }
+      ],
+      "missing": 0,
+      "partial": 0,
+      "total": 1,
+      "extra_ratio": 0.6,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 2,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 25,
+      "dup_ratio": 1.0,
+      "main_clusters": 0,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.61,
+    "compliance": 1.0,
+    "total": 0.61,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "建议修改"
+  },
+  {
+    "case": "c6",
+    "video": "v1",
+    "key": "c6_v1",
+    "spec": {
+      "chars": [
+        "小菊洪"
+      ],
+      "crowd": false,
+      "bw": true,
+      "dialect": "重庆话",
+      "forbid": {
+        "subtitle": true,
+        "narration": true,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "柔光/柔焦光晕效果",
+        "平面光/无立体感打光",
+        "磨皮/皮肤过度平滑",
+        "后期添加的音效",
+        "夸张的人物表情",
+        "额外对白",
+        "大货车撞击小菊洪的碰撞画面",
+        "新增台词"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。",
+          "lines": [
+            {
+              "text": "我跳得最远！",
+              "speaker": "小菊洪",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。",
+          "lines": []
+        },
+        {
+          "idx": 6,
+          "text": "0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。",
+          "lines": []
+        },
+        {
+          "idx": 7,
+          "text": "0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "我跳得最远！",
+          "speaker": "小菊洪",
+          "shot": 4,
+          "constraint_id": "C23",
+          "severity": "critical",
+          "evidence": "小菊洪（奶声奶气）：“我跳得最远！”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "我跳得最远！",
+          "speaker": "小菊洪",
+          "shot": 4,
+          "best": 0.0,
+          "status": "缺失"
+        }
+      ],
+      "missing": 1,
+      "partial": 0,
+      "total": 1,
+      "extra_ratio": 1.0,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 25,
+      "dup_ratio": 0.0,
+      "main_clusters": 1,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": 0.0,
+      "frames": 8
+    },
+    "base": 0.6395,
+    "compliance": 0.75,
+    "total": 0.4796,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "negative_scene",
+        "desc": "VLM：不得展示大货车撞到小菊洪的碰撞镜头",
+        "time": "8.0-8.5s",
+        "source": "vlm",
+        "constraint_id": "C29",
+        "confidence": 0.96,
+        "evidence": "t=8.0s帧中，大货车正撞上站在路中间的小菊洪，小女孩身体位于车头前/车底，明确可见卡车撞击小女孩的碰撞画面；t=7.5s时卡车尚在小女孩身后逼近，t=8.5s转为黑屏。"
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c6",
+    "video": "v2",
+    "key": "c6_v2",
+    "spec": {
+      "chars": [
+        "小菊洪"
+      ],
+      "crowd": false,
+      "bw": true,
+      "dialect": "重庆话",
+      "forbid": {
+        "subtitle": true,
+        "narration": true,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "柔光/柔焦光晕效果",
+        "平面光/无立体感打光",
+        "磨皮/皮肤过度平滑",
+        "后期添加的音效",
+        "夸张的人物表情",
+        "额外对白",
+        "大货车撞击小菊洪的碰撞画面",
+        "新增台词"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。",
+          "lines": [
+            {
+              "text": "我跳得最远！",
+              "speaker": "小菊洪",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。",
+          "lines": []
+        },
+        {
+          "idx": 6,
+          "text": "0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。",
+          "lines": []
+        },
+        {
+          "idx": 7,
+          "text": "0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "我跳得最远！",
+          "speaker": "小菊洪",
+          "shot": 4,
+          "constraint_id": "C23",
+          "severity": "critical",
+          "evidence": "小菊洪（奶声奶气）：“我跳得最远！”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "我跳得最远！",
+          "speaker": "小菊洪",
+          "shot": 4,
+          "best": 0.095,
+          "status": "缺失"
+        }
+      ],
+      "missing": 1,
+      "partial": 0,
+      "total": 1,
+      "extra_ratio": 1.0,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 2,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 25,
+      "dup_ratio": 0.52,
+      "main_clusters": 2,
+      "expected": 1,
+      "extra": 1
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 2,
+      "color_ratio": 0.75,
+      "frames": 8
+    },
+    "base": 0.664,
+    "compliance": 0.5,
+    "total": 0.332,
+    "crit": [
+      {
+        "type": "style_bw",
+        "desc": "要求黑白，但人物/画面出现彩色",
+        "time": ""
+      },
+      {
+        "type": "duplicate",
+        "desc": "同脸同帧重复（0.52）",
+        "time": ""
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c7",
+    "video": "v1",
+    "key": "c7_v1",
+    "spec": {
+      "chars": [
+        "MoMo"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外音效",
+        "额外的猫 / 同主体重复",
+        "额外肢体、爪子畸形",
+        "张嘴资产",
+        "位置跳变或瞬移",
+        "走出桌面、爪子悬空",
+        "毛色、项圈、吊坠改变",
+        "夸张歪头、夸张张嘴",
+        "构图或人物位置改变",
+        "额外画面文字、水印"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”",
+          "lines": [
+            {
+              "text": "像。很像咪。",
+              "speaker": "MoMo",
+              "shot": 2
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "像。很像咪。",
+          "speaker": "MoMo",
+          "shot": 2,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "说[MOMO音色10S]：“像。很像咪。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "像。很像咪。",
+          "speaker": "MoMo",
+          "shot": 2,
+          "best": 0.571,
+          "status": "部分"
+        }
+      ],
+      "missing": 0,
+      "partial": 1,
+      "total": 1,
+      "extra_ratio": 0.25,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 13,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7315,
+    "compliance": 0.97,
+    "total": 0.7096,
+    "crit": [],
+    "major": [],
+    "minor": [
+      {
+        "type": "dialogue_partial",
+        "desc": "台词部分不准（1 句）",
+        "time": ""
+      }
+    ],
+    "verdict": "通过"
+  },
+  {
+    "case": "c7",
+    "video": "v2",
+    "key": "c7_v2",
+    "spec": {
+      "chars": [
+        "MoMo"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外音效",
+        "额外的猫 / 同主体重复",
+        "额外肢体、爪子畸形",
+        "张嘴资产",
+        "位置跳变或瞬移",
+        "走出桌面、爪子悬空",
+        "毛色、项圈、吊坠改变",
+        "夸张歪头、夸张张嘴",
+        "构图或人物位置改变",
+        "额外画面文字、水印"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”",
+          "lines": [
+            {
+              "text": "像。很像咪。",
+              "speaker": "MoMo",
+              "shot": 2
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "像。很像咪。",
+          "speaker": "MoMo",
+          "shot": 2,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "说[MOMO音色10S]：“像。很像咪。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [
+        {
+          "text": "像。很像咪。",
+          "speaker": "MoMo",
+          "shot": 2,
+          "best": 0.571,
+          "status": "部分"
+        }
+      ],
+      "missing": 0,
+      "partial": 1,
+      "total": 1,
+      "extra_ratio": 0.85,
+      "order_bad": false,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 14,
+      "dup_ratio": 0.0,
+      "main_clusters": 1,
+      "expected": 1,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.8185,
+    "compliance": 0.72,
+    "total": 0.5893,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "prompt_read",
+        "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+        "time": "0.0-4.0s",
+        "source": "llm_text",
+        "confidence": 0.95,
+        "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。"
+      }
+    ],
+    "major": [],
+    "minor": [
+      {
+        "type": "dialogue_partial",
+        "desc": "台词部分不准（1 句）",
+        "time": ""
+      }
+    ],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c8",
+    "video": "v1",
+    "key": "c8_v1",
+    "spec": {
+      "chars": [
+        "张秀举",
+        "小黑猫"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的小黑猫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.7795,
+    "compliance": 1.0,
+    "total": 0.7795,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c8",
+    "video": "v2",
+    "key": "c8_v2",
+    "spec": {
+      "chars": [
+        "张秀举",
+        "小黑猫"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的小黑猫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 31,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.772,
+    "compliance": 0.75,
+    "total": 0.579,
+    "crit": [
+      {
+        "level": "critical",
+        "type": "extra_character",
+        "desc": "VLM：不得出现额外的小黑猫或同主体重复",
+        "time": "1.0-13.5s",
+        "source": "vlm",
+        "constraint_id": "C03",
+        "confidence": 0.97,
+        "evidence": "t=0.0-0.5 仅一只黑猫；t=1.0 起画面左侧出现第二只黑猫，与老妇人身前那只同时舔食罐头，t=1.5-4.5 持续两只黑猫并排（左、右各一只）；t=5.0-13.5 的广角镜头中老妇人脚边仍可见两只黑猫同时存在，直至 t=14.0 才消失。"
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  },
+  {
+    "case": "c9",
+    "video": "v1",
+    "key": "c9_v1",
+    "spec": {
+      "chars": [
+        "白色衣服小孩",
+        "黑色衣服小孩"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "转动风筝卷轴",
+        "额外的白色衣服小孩 / 同主体重复",
+        "额外的黑色衣服小孩 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 0,
+      "has_subtitle": false
+    },
+    "face": {
+      "ok": true,
+      "frames": 9,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.777,
+    "compliance": 1.0,
+    "total": 0.777,
+    "crit": [],
+    "major": [],
+    "minor": [],
+    "verdict": "通过"
+  },
+  {
+    "case": "c9",
+    "video": "v2",
+    "key": "c9_v2",
+    "spec": {
+      "chars": [
+        "白色衣服小孩",
+        "黑色衣服小孩"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "转动风筝卷轴",
+        "额外的白色衣服小孩 / 同主体重复",
+        "额外的黑色衣服小孩 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    },
+    "spec_source": "llm",
+    "dialogue": {
+      "rated": [],
+      "missing": 0,
+      "partial": 0,
+      "extra_ratio": null,
+      "critical": false,
+      "major": false
+    },
+    "read": {
+      "coverage": 0.0,
+      "read": false
+    },
+    "subtitle": {
+      "frames": 6,
+      "text_frames": 3,
+      "has_subtitle": true
+    },
+    "face": {
+      "ok": true,
+      "frames": 9,
+      "dup_ratio": 0.0,
+      "main_clusters": 0,
+      "expected": 2,
+      "extra": 0
+    },
+    "bw": {
+      "ok": true,
+      "face_color_frames": 0,
+      "color_ratio": null
+    },
+    "base": 0.8395,
+    "compliance": 0.5,
+    "total": 0.4198,
+    "crit": [
+      {
+        "type": "unrequested_subtitle",
+        "desc": "提示词未要求字幕，但检出字幕",
+        "time": ""
+      },
+      {
+        "type": "unrequested_voice",
+        "desc": "提示词无台词，却有明显人声/旁白",
+        "time": ""
+      }
+    ],
+    "major": [],
+    "minor": [],
+    "verdict": "需重做"
+  }
+]

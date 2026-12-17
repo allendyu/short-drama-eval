@@ -1,0 +1,34 @@
+{
+  "case": "c5",
+  "video": "v2",
+  "key": "c5_v2",
+  "generated_at": "2026-12-17T09:58:40.085509+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "seconds": 1.9,
+    "usage": {
+      "prompt_tokens": 729,
+      "completion_tokens": 418,
+      "total_tokens": 1147,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 229
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 217
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.93,
+    "evidence": "ASR内容为[3.2-4.3s]“快把他绑起来”、[4.3-6.1s]重复“快把(他)绑起来/绑起来”，均属于要求台词及其重复，语义句式与要求台词一致；未出现STYLE LOCK、素材锚定、画面内容描述或负面提示词（如“不磨皮”“禁止畸形”等）成段被念出的迹象。",
+    "time_ranges": [
+      "3.2-6.1"
+    ],
+    "extra_speech": "uncertain",
+    "extra_evidence": "[6.1-6.9s]出现单个字“不”，与提示词中的“不磨皮/不能出现”仅有极短同字重合，不足以认定为念提示词正文，也可能是感叹或ASR噪声/误转。",
+    "findings": []
+  }
+}

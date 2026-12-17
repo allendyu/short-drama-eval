@@ -1,0 +1,85 @@
+{
+  "case": "c8",
+  "video": "v2",
+  "key": "c8_v2",
+  "generated_at": "2026-12-17T09:59:12.154413+00:00",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "extra_character",
+      "desc": "VLM：不得出现额外的小黑猫或同主体重复",
+      "time": "1.0-13.5s",
+      "source": "vlm",
+      "constraint_id": "C03",
+      "confidence": 0.97,
+      "evidence": "t=0.0-0.5 仅一只黑猫；t=1.0 起画面左侧出现第二只黑猫，与老妇人身前那只同时舔食罐头，t=1.5-4.5 持续两只黑猫并排（左、右各一只）；t=5.0-13.5 的广角镜头中老妇人脚边仍可见两只黑猫同时存在，直至 t=14.0 才消失。"
+    }
+  ],
+  "vlm": {
+    "constraints": [
+      "C03"
+    ],
+    "frames": 31,
+    "refs": 3,
+    "seconds": 2.8,
+    "usage": {
+      "prompt_tokens": 7320,
+      "completion_tokens": 347,
+      "total_tokens": 7667,
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 152
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C03"
+        ],
+        "usage": {
+          "prompt_tokens": 7320,
+          "completion_tokens": 347,
+          "total_tokens": 7667,
+          "prompt_tokens_details": {
+            "cached_tokens": 7168
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 204
+          },
+          "prompt_cache_hit_tokens": 7168,
+          "prompt_cache_miss_tokens": 152
+        },
+        "model": "deepseek-flash"
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C03",
+        "verdict": "violated",
+        "confidence": 0.97,
+        "time_ranges": [
+          "1.0-13.5"
+        ],
+        "evidence": "t=0.0-0.5 仅一只黑猫；t=1.0 起画面左侧出现第二只黑猫，与老妇人身前那只同时舔食罐头，t=1.5-4.5 持续两只黑猫并排（左、右各一只）；t=5.0-13.5 的广角镜头中老妇人脚边仍可见两只黑猫同时存在，直至 t=14.0 才消失。"
+      }
+    ],
+    "findings": [
+      {
+        "level": "critical",
+        "type": "extra_character",
+        "desc": "VLM：不得出现额外的小黑猫或同主体重复",
+        "time": "1.0-13.5s",
+        "source": "vlm",
+        "constraint_id": "C03",
+        "confidence": 0.97,
+        "evidence": "t=0.0-0.5 仅一只黑猫；t=1.0 起画面左侧出现第二只黑猫，与老妇人身前那只同时舔食罐头，t=1.5-4.5 持续两只黑猫并排（左、右各一只）；t=5.0-13.5 的广角镜头中老妇人脚边仍可见两只黑猫同时存在，直至 t=14.0 才消失。"
+      }
+    ]
+  },
+  "text": {
+    "skipped": true,
+    "reason": "no_asr",
+    "findings": []
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "case": "c2",
+  "video": "v1",
+  "key": "c2_v1",
+  "generated_at": "2026-12-17T09:57:34.534787+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "vlm": {
+    "constraints": [
+      "C28",
+      "C29"
+    ],
+    "frames": 31,
+    "refs": 2,
+    "seconds": 6.5,
+    "usage": {
+      "prompt_tokens": 14318,
+      "completion_tokens": 679,
+      "total_tokens": 14997,
+      "prompt_cache_hit_tokens": 13824,
+      "prompt_cache_miss_tokens": 494
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C28"
+        ],
+        "usage": {
+          "prompt_tokens": 7159,
+          "completion_tokens": 460,
+          "total_tokens": 7619,
+          "prompt_tokens_details": {
+            "cached_tokens": 6912
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 292
+          },
+          "prompt_cache_hit_tokens": 6912,
+          "prompt_cache_miss_tokens": 247
+        },
+        "model": "deepseek-flash"
+      },
+      {
+        "ids": [
+          "C29"
+        ],
+        "usage": {
+          "prompt_tokens": 7159,
+          "completion_tokens": 219,
+          "total_tokens": 7378,
+          "prompt_tokens_details": {
+            "cached_tokens": 6912
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 138
+          },
+          "prompt_cache_hit_tokens": 6912,
+          "prompt_cache_miss_tokens": 247
+        },
+        "model": "deepseek-flash"
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C28",
+        "verdict": "pass",
+        "confidence": 0.93,
+        "time_ranges": [
+          "1.5-15.0"
+        ],
+        "evidence": "全片仅出现一名穿粉色唐装、额间红色花钿的女骗子：t=1.5-3.5 牵马旁微笑，t=3.5-9.0 与戴斗笠男子对话（背影/正面），t=9.5-11.5 颈部项链特写，t=12.0-15.0 背影及正面特写，始终为同一人。背景中的灰衣、红衣、蓝衣路人女子为提示词已描述的围观群众，发型服饰与女骗子不同、无同脸复制或第二个同主体出现。"
+      },
+      {
+        "id": "C29",
+        "verdict": "pass",
+        "confidence": 0.97,
+        "time_ranges": [
+          "0.0-15.0"
+        ],
+        "evidence": "全片仅见一名戴斗笠、背竹篓的马夫（青年男子）牵马并与女子交谈；其余为背景围观路人，未见同脸重复或第二个马夫。"
+      }
+    ],
+    "findings": []
+  },
+  "text": {
+    "seconds": 1.2,
+    "usage": {
+      "prompt_tokens": 1222,
+      "completion_tokens": 179,
+      "total_tokens": 1401,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 49
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 198
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.97,
+    "evidence": "ASR转写全部为剧本要求台词（这马真漂亮/怎么卖/姑娘好眼力，八十两/我出一百两/只是我女儿家出门没带太多银子/你随我回府上取钱，如何/好，依你），未见成段念出角色设定、分镜描述或负面提示词。",
+    "time_ranges": [],
+    "extra_speech": "no",
+    "extra_evidence": "转写内容逐句对应要求台词，没有额外旁白、镜头描述或提示词文本被读出。",
+    "findings": []
+  }
+}

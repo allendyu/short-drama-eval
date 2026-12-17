@@ -1,0 +1,79 @@
+{
+  "case": "c3",
+  "video": "v1",
+  "key": "c3_v1",
+  "generated_at": "2026-12-17T09:57:55.074988+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "vlm": {
+    "constraints": [
+      "C03"
+    ],
+    "frames": 31,
+    "refs": 2,
+    "seconds": 4.4,
+    "usage": {
+      "prompt_tokens": 2507,
+      "completion_tokens": 1004,
+      "total_tokens": 3511,
+      "prompt_cache_hit_tokens": 2304,
+      "prompt_cache_miss_tokens": 203
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C03"
+        ],
+        "strategy": "extra_person_late",
+        "usage": {
+          "prompt_tokens": 2507,
+          "completion_tokens": 1004,
+          "total_tokens": 3511,
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 859
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 203
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C03",
+        "verdict": "pass",
+        "confidence": 0.99,
+        "time_ranges": [
+          "12.6-15.1"
+        ],
+        "evidence": "逐帧可见：12.6s仅主角（棕色卷短发、戴眼镜、白灰色机甲服）背侧入画；12.85s–13.6s主角坐在右侧驾驶座，伸出机械手臂将红色棒球帽拿起并移向左侧空座椅；13.85s–14.85s红色棒球帽被挂在/放在左侧空座椅靠背顶端，帽下无头发或头部，周围无人，主角独自坐在右侧座椅并收回手臂转头。全程仅主角一人，无第二个可辨认人物。",
+        "person_count": 1,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2507,
+          "completion_tokens": 1004,
+          "total_tokens": 3511,
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 859
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 203
+        },
+        "strategy": "extra_person_late"
+      }
+    ],
+    "findings": []
+  },
+  "text": {
+    "skipped": true,
+    "reason": "no_asr",
+    "findings": []
+  }
+}

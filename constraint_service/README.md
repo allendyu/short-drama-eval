@@ -6,7 +6,8 @@
 - 兼容 OpenAI / DeepSeek / OpenRouter / vLLM 等兼容服务（默认带 `response_format={"type":"json_object"}`，服务不支持时自动降级）；
 - 输出经过 **Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查**，失败自动让模型修复（默认 2 次）；
 - 确定性代码派生 `derived.v4_spec`，可后续接现有 v4 评分器；
-- 附本地 mock OpenAI 服务与 20 个自动化测试，**无需真实 API Key 即可跑通全链路**。
+- **VLM/LLM 约束级判定**（`judge` 子命令）：把负向画面、额外角色、特效、场景参考等高风险约束交给 `deepseek-flash`（image+text）取证，输出结构化 findings 供 v4 评分；
+- 附本地 mock OpenAI 服务与 26 个自动化测试，**无需真实 API Key 即可跑通全链路**。
 
 > 关于“LLM 只解析，还是也参与打分/汇总/修改意见”的取舍，见 [docs/LLM参与边界分析.md](../docs/LLM参与边界分析.md)。
 
@@ -294,14 +295,15 @@ python -m constraint_service schema --out constraint_service/schema/constraint_m
 ## 6. 测试
 
 ```powershell
-python -m unittest constraint_service.tests.test_constraint_service -v
+python -m unittest discover -s constraint_service/tests -p "test_*.py" -v
 ```
 
-当前 **20 / 20 通过**，覆盖：
+当前 **26 / 26 通过**，覆盖：
 
 - schema / 派生 / 证据校验 / kind-type 校验 / 台词镜头引用；
 - 正常构建与落盘、证据修复、非法 JSON 修复、非法 schema 修复、修复耗尽后报错、`response_format` 自动降级；
 - FastAPI 的 health / build / build-case / validate / schema、缺 Key 503、校验失败 422、404。
+- VLM/LLM 语义判定：严重级别策略、置信度阈值、verdict 归一化、缺失约束处理、类型映射。
 
 mock OpenAI 服务也可单独启动：
 
@@ -314,12 +316,40 @@ mock 场景（通过请求 `model` 切换）：`mock-ok`、`mock-repair`、`mock
 
 ### 真实 API 复跑（2026-12-17）
 
-已用 `deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议）跑通 10 条提示词：
+已用 `deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议；服务端实际返回 `deepseek-flash`）跑通 10 条提示词：
 
-- 10/10 成功，schema + 证据逐字校验通过；合计 87,699 tokens；c6、c9 各触发 1 次自动修复；
+- 10/10 成功，schema + 证据逐字校验通过；合计 88,420 tokens；c6、c9 各触发 1 次自动修复；
 - 产物在 [results/llm/constraints/](../results/llm/constraints/)；
 - 接入评分后的结果与差异见 [docs/LLM接入复跑记录.md](../docs/LLM接入复跑记录.md)；
 - 本轮根据真实输出做了两处提示词/校验收紧：背景同伴不再算 `crowd_allowed`（c6 修复）；单数主体补 `forbid/extra_character`（c2/c3/c4/c7/c8/c9 等生效）。
+
+### 约束级判定（VLM/LLM，`judge` 子命令）
+
+把“自动规则不好判、原先靠人工复核”的约束交给模型取证：
+
+```powershell
+python -m constraint_service judge `
+  --data-root "C:\Users\Allen_work\duanju_v4_run\duanju" `
+  --constraints constraints `
+  --asr-dir "C:\Users\Allen_work\duanju_v4_run\wav" `
+  --reference-dir "C:\Users\Allen_work\duanju_v4_run\refs" `
+  --focus-file data\semantic_focus.json `
+  --out results\llm\semantic_findings
+```
+
+- **VLM**：`deepseek-flash`（OpenAI 协议，支持 image 输入）；0.5s 抽帧 + 参考图；输出 `verdict / confidence / time_ranges / evidence`；
+- **文本 LLM**：提示词 + 要求台词 + ASR 转写，判断是否把提示词/镜头/负面提示词当台词念出（`prompt_read`）；
+- **核验策略**（由 `data/semantic_focus.json` 指定约束与策略）：
+  - `reference_scene_opening`：参考图 vs 开头 0-2.5s，判断开头场景是否与参考一致；
+  - `effect_end`：结尾 5s 判断“烟雾填满”等必需特效是否到位；
+  - `extra_person_late`：结尾 2.5s 密集帧，区分“帽子放空椅”与“多出第二个人”；
+  - `negative_event`：整段帧判断禁止画面（如车撞人）；
+  - `generic`：逐条 VLM 判断额外角色/同主体重复；
+- **严重级别策略**：`forbid/negative_scene`、`forbid/extra_character`、`must/effect` 违规 → critical；`must/scene` 按约束 severity；
+- **置信度**：负向画面 ≥0.70、额外角色 ≥0.80、特效/场景 ≥0.85；低置信度不进入评分；
+- **输出**：`<case>_<video>.json`（含原始 verdict/evidence/usage，可审计）+ `findings.json`；`code/v4_score.py` 用 `V4_FINDINGS_DIR` 加载；
+- **`--all-risk`**：不按 focus、自动选全部 `negative_scene/extra_character/effect/scene` 约束；本轮主结果使用 focus（一次性全量判定噪声更大）；
+- 实际结果：人工复核项 10→2（残留 c5_v2 主观质量、c6_v2 方言），16/16 校准在 **0 人工项** 下仍成立；完整记录见 [docs/VLM约束级判定记录.md](../docs/VLM约束级判定记录.md)。
 
 ---
 
@@ -329,5 +359,5 @@ mock 场景（通过请求 `model` 切换）：`mock-ok`、`mock-repair`、`mock
 - **证据校验防的是“编造原文”，不是“理解错误”**：LLM 仍可能漏约束、错分 kind/severity、把动作当台词；需要人工确认或二次评审。
 - **对每条提示词独立生成**：不做跨提示词模板复用；如果提示词风格高度同质，可按需缓存/共享，但本版未做。
 - **长提示词**：默认 `OPENAI_MAX_TOKENS=8192`；c1/c3 这类 1500–2700 字提示词输出较长，调小可能被截断报错。
-- **v4 已接入但只消费 v4_spec 子集**：`code/v4_score.py` 支持 `V4_CONSTRAINTS_DIR` 读取 `derived.v4_spec`；但 v4 自动判定器仍只执行台词/字幕/人脸/黑白等，`vlm/manual` 约束（负向画面、特效、方言、同主体重复）尚未自动执行，仍需人工复核项或下一步的 VLM/LLM 语义判定器。规则解析仍保留为兜底与基线对照。
+- **v4 已接入约束 + 语义 findings**：`V4_CONSTRAINTS_DIR` 读 `derived.v4_spec`，`V4_FINDINGS_DIR` 读 VLM/LLM findings；但语义判定目前只覆盖重点高风险约束（`data/semantic_focus.json`）+ 念稿，`must/action`/`must/camera` 等未系统覆盖；方言/主观质量仍建议人工。
 - **服务鉴权**：无内置鉴权，仅用于本机/内网；对外部署请加网关。

@@ -109,7 +109,13 @@ class OpenAIChatClient:
             "Accept": "application/json",
         }
 
-    def _payload(self, messages: list[dict[str, str]], model: str | None) -> dict[str, Any]:
+    def _payload(
+        self,
+        messages: list[dict[str, Any]],
+        model: str | None,
+        extra_body: dict[str, Any] | None = None,
+        json_mode: bool = True,
+    ) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "model": model or self.settings.model,
             "messages": messages,
@@ -119,11 +125,19 @@ class OpenAIChatClient:
             payload["temperature"] = self.settings.temperature
         if self.settings.max_tokens is not None:
             payload["max_tokens"] = self.settings.max_tokens
-        if self._use_json_mode:
+        if self._use_json_mode and json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if extra_body:
+            payload.update(extra_body)
         return payload
 
-    def chat_json(self, messages: list[dict[str, str]], model: str | None = None) -> ChatResult:
+    def chat_json(
+        self,
+        messages: list[dict[str, Any]],
+        model: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+        json_mode: bool = True,
+    ) -> ChatResult:
         if not self.settings.configured:
             raise LLMConfigError(
                 "LLM 未配置：请设置 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL（可写入 .env）"
@@ -133,7 +147,7 @@ class OpenAIChatClient:
         fallback_used = False
         while True:
             attempt += 1
-            payload = self._payload(messages, model)
+            payload = self._payload(messages, model, extra_body=extra_body, json_mode=json_mode)
             try:
                 with httpx.Client(timeout=self.settings.timeout) as client:
                     resp = client.post(url, headers=self._headers(), json=payload)

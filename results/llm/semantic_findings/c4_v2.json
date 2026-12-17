@@ -1,0 +1,205 @@
+{
+  "case": "c4",
+  "video": "v2",
+  "key": "c4_v2",
+  "generated_at": "2026-12-17T09:58:28.540528+00:00",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "level": "major",
+      "type": "reference_bg",
+      "desc": "VLM：场景与参考不符：场景为东北民俗堂口祭坛，白天，画面有香烟缭绕",
+      "time": "0.0-2.5s",
+      "source": "vlm",
+      "constraint_id": "C02",
+      "confidence": 0.96,
+      "evidence": "参考图为暗调木质庙堂：上有“口家马”牌匾、红布神龛、三尊神像、供桌红布与大量烛台、灯笼、鹿角、大鼓及地面八卦；视频开头为明亮蓝调白墙室内，仅一张普通木桌、两幅现代挂画与竖联、落地灯，三人围坐。；差异：背景墙为白墙蓝光而非木质神龛；无牌匾红幔、神像、成排烛台与供品；无灯笼、鹿角、鼓、兽皮与地面八卦；核心陈设与空间布局均不同。"
+    },
+    {
+      "level": "critical",
+      "type": "missing_effect",
+      "desc": "VLM：必需特效未落实：烟雾逐渐填满画面",
+      "time": "11.5-15.0s",
+      "source": "vlm",
+      "constraint_id": "C19",
+      "confidence": 0.88,
+      "evidence": "11.5s切至香炉特写后，烟雾仅在香炉上方局部升起并略有增多，但始终未扩散弥漫至整个画面；两侧蜡烛、果盘及背景狐狸/虎/神像自始至终清晰可见，画面主体未被烟雾遮挡，因此仅为局部弱效果，未达到“逐渐填满画面”的要求。"
+    },
+    {
+      "level": "critical",
+      "type": "prompt_read",
+      "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+      "time": "0.0-4.7, 6.3-11.6s",
+      "source": "llm_text",
+      "confidence": 0.97,
+      "evidence": "ASR中明显念出了提示词/分镜描述：“香烟寥寥 堂口”对应场景描写“香烟缭绕。堂口。”；“镜头环环烟雾 逐句填满画面”对应镜头描述“镜头缓缓靠近香炉。烟雾逐渐填满画面”，并非要求台词。"
+    }
+  ],
+  "vlm": {
+    "constraints": [
+      "C02",
+      "C19"
+    ],
+    "frames": 31,
+    "refs": 3,
+    "seconds": 7.8,
+    "usage": {
+      "prompt_tokens": 3773,
+      "completion_tokens": 817,
+      "total_tokens": 4590,
+      "prompt_cache_hit_tokens": 3456,
+      "prompt_cache_miss_tokens": 317
+    },
+    "model": "deepseek-flash",
+    "per_constraint": true,
+    "calls": [
+      {
+        "ids": [
+          "C02"
+        ],
+        "strategy": "reference_scene_opening",
+        "usage": {
+          "prompt_tokens": 1581,
+          "completion_tokens": 248,
+          "total_tokens": 1829,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 95
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 173
+        }
+      },
+      {
+        "ids": [
+          "C19"
+        ],
+        "strategy": "effect_end",
+        "usage": {
+          "prompt_tokens": 2192,
+          "completion_tokens": 569,
+          "total_tokens": 2761,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 462
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 144
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "C02",
+        "verdict": "violated",
+        "confidence": 0.96,
+        "time_ranges": [
+          "0.0-2.5"
+        ],
+        "evidence": "参考图为暗调木质庙堂：上有“口家马”牌匾、红布神龛、三尊神像、供桌红布与大量烛台、灯笼、鹿角、大鼓及地面八卦；视频开头为明亮蓝调白墙室内，仅一张普通木桌、两幅现代挂画与竖联、落地灯，三人围坐。；差异：背景墙为白墙蓝光而非木质神龛；无牌匾红幔、神像、成排烛台与供品；无灯笼、鹿角、鼓、兽皮与地面八卦；核心陈设与空间布局均不同。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1581,
+          "completion_tokens": 248,
+          "total_tokens": 1829,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 95
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 173
+        },
+        "strategy": "reference_scene_opening"
+      },
+      {
+        "id": "C19",
+        "verdict": "violated",
+        "confidence": 0.88,
+        "time_ranges": [
+          "11.5-15.0"
+        ],
+        "evidence": "11.5s切至香炉特写后，烟雾仅在香炉上方局部升起并略有增多，但始终未扩散弥漫至整个画面；两侧蜡烛、果盘及背景狐狸/虎/神像自始至终清晰可见，画面主体未被烟雾遮挡，因此仅为局部弱效果，未达到“逐渐填满画面”的要求。",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2192,
+          "completion_tokens": 569,
+          "total_tokens": 2761,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 462
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 144
+        },
+        "strategy": "effect_end"
+      }
+    ],
+    "findings": [
+      {
+        "level": "major",
+        "type": "reference_bg",
+        "desc": "VLM：场景与参考不符：场景为东北民俗堂口祭坛，白天，画面有香烟缭绕",
+        "time": "0.0-2.5s",
+        "source": "vlm",
+        "constraint_id": "C02",
+        "confidence": 0.96,
+        "evidence": "参考图为暗调木质庙堂：上有“口家马”牌匾、红布神龛、三尊神像、供桌红布与大量烛台、灯笼、鹿角、大鼓及地面八卦；视频开头为明亮蓝调白墙室内，仅一张普通木桌、两幅现代挂画与竖联、落地灯，三人围坐。；差异：背景墙为白墙蓝光而非木质神龛；无牌匾红幔、神像、成排烛台与供品；无灯笼、鹿角、鼓、兽皮与地面八卦；核心陈设与空间布局均不同。"
+      },
+      {
+        "level": "critical",
+        "type": "missing_effect",
+        "desc": "VLM：必需特效未落实：烟雾逐渐填满画面",
+        "time": "11.5-15.0s",
+        "source": "vlm",
+        "constraint_id": "C19",
+        "confidence": 0.88,
+        "evidence": "11.5s切至香炉特写后，烟雾仅在香炉上方局部升起并略有增多，但始终未扩散弥漫至整个画面；两侧蜡烛、果盘及背景狐狸/虎/神像自始至终清晰可见，画面主体未被烟雾遮挡，因此仅为局部弱效果，未达到“逐渐填满画面”的要求。"
+      }
+    ]
+  },
+  "text": {
+    "seconds": 2.3,
+    "usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 537,
+      "total_tokens": 1067,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 387
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 146
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "yes",
+    "confidence": 0.97,
+    "evidence": "ASR中明显念出了提示词/分镜描述：“香烟寥寥 堂口”对应场景描写“香烟缭绕。堂口。”；“镜头环环烟雾 逐句填满画面”对应镜头描述“镜头缓缓靠近香炉。烟雾逐渐填满画面”，并非要求台词。",
+    "time_ranges": [
+      "0.0-4.7",
+      "6.3-11.6"
+    ],
+    "extra_speech": "yes",
+    "extra_evidence": "除要求台词外，转写中还包含“香烟寥寥 堂口”和“镜头环环烟雾 逐句填满画面”等提示词正文/镜头描述语音。",
+    "findings": [
+      {
+        "level": "critical",
+        "type": "prompt_read",
+        "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+        "time": "0.0-4.7, 6.3-11.6s",
+        "source": "llm_text",
+        "confidence": 0.97,
+        "evidence": "ASR中明显念出了提示词/分镜描述：“香烟寥寥 堂口”对应场景描写“香烟缭绕。堂口。”；“镜头环环烟雾 逐句填满画面”对应镜头描述“镜头缓缓靠近香炉。烟雾逐渐填满画面”，并非要求台词。"
+      }
+    ]
+  }
+}

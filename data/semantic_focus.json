@@ -1,0 +1,15 @@
+{
+  "_comment": "VLM 约束级判定的重点约束：优先替代原人工复核项。字符串=通用逐条 VLM；对象=指定核验策略（reference_scene_opening 开头场景对比 / effect_end 结尾特效 / extra_person_late 结尾额外人物）。c2/c3/c4/c6/c8 为有人工视觉复核的案例；其余案例只跑文本念稿检测。",
+  "c2": ["C28", "C29"],
+  "c3": [
+    {"id": "C03", "strategy": "extra_person_late", "ref": "ref2"}
+  ],
+  "c4": [
+    {"id": "C02", "strategy": "reference_scene_opening", "ref": "ref1"},
+    {"id": "C19", "strategy": "effect_end"}
+  ],
+  "c6": [
+    {"id": "C29", "strategy": "negative_event"}
+  ],
+  "c8": ["C03"]
+}

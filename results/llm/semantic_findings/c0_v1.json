@@ -1,0 +1,35 @@
+{
+  "case": "c0",
+  "video": "v1",
+  "key": "c0_v1",
+  "generated_at": "2026-12-17T09:57:24.328456+00:00",
+  "model": "deepseek-flash",
+  "findings": [],
+  "text": {
+    "seconds": 1.6,
+    "usage": {
+      "prompt_tokens": 457,
+      "completion_tokens": 178,
+      "total_tokens": 635,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 62
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 201
+    },
+    "model": "deepseek-flash",
+    "prompt_read": "no",
+    "confidence": 0.97,
+    "evidence": "ASR转写仅包含要求的两句台词“臣妾要的是整颗蓝莓酸奶”和“这可如何是好”，未见成段念出提示词说明、镜头描述或角色设定等内容。",
+    "time_ranges": [
+      "8.6-11.6",
+      "13.5-14.6"
+    ],
+    "extra_speech": "no",
+    "extra_evidence": "除两句正常台词外，未出现额外念出的提示词正文、分镜描述或负面提示词。",
+    "findings": []
+  }
+}
