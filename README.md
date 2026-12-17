@@ -13,7 +13,7 @@
 >
 > 数据说明：本仓库不包含 10 个案例的原始视频（私有批次）；代码、提示词解析结果、判定逻辑、分数与校准结果全部在仓库内。
 >
-> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 18 个测试。
+> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 20 个测试。
 
 ---
 
@@ -63,7 +63,7 @@
 
 - 结果：通过 10 / 建议修改 1 / 需重做 10；
 - 16 条校准仍 **16/16**；
-- 与 Colab 结论 **21/21 一致**，其中 16 条总分完全一致，5 条因“原始视频 vs 压缩版”导致 ASR 差异而分数不同（结论不变）。
+- 与 Colab 结论 **21/21 一致**，其中 17 条总分完全一致，4 条因“原始视频 vs 压缩版”导致 ASR 差异而分数不同（结论不变）。
 
 详见 [docs/本地运行记录.md](docs/本地运行记录.md) 和 [results/local/](results/local/)。
 
@@ -73,7 +73,8 @@
 | c4_v2 | 47.1 | 8.7 | 本地原始音频只缺 3/6 句，Colab 压缩音频缺 5/6 句 |
 | c7_v1 | 71.0 | 73.2 | 本地一句台词判“部分”扣 minor |
 | c7_v2 | 58.9 | 61.4 | 同上 |
-| c9_v2 | 63.0 | 42.0 | 本地原始音频未检出人声，仅字幕 critical |
+
+> 说明：本地 ASR 固定 `temperature=0` 并缓存转写，避免 Whisper 温度回退造成分数漂移；早先本地跑的 c9_v2 曾为 63.0，确定性版本稳定为 42.0，与 Colab 一致。
 
 ---
 
@@ -180,13 +181,14 @@ docs/
   校准基准-业务反馈.txt    # 16 条人工预期（原始反馈）
 results/
   colab/                   # v4 Colab 结果（权威）
-  local/                   # v4 本地复核结果
+  local/                   # v4 本地复核结果（确定性 ASR 版本）
+  llm/                     # v4 + LLM 约束复跑：约束模型/分数/报告/无人工对照
   history/v1,v2,v3/        # 历史版本结果
 data/README.md             # 数据布局（视频不随仓库）
 data/prompts/c0..c9/       # 10 条原始提示词（约束服务直接可用）
 constraint_service/        # LLM 约束模型服务（OpenAI 协议 / API Key）
   api.py / cli.py / ...    # 约束服务 API、CLI、schema、builder
-  tests/                   # mock OpenAI 服务与 18 个自动化测试
+  tests/                   # mock OpenAI 服务与 20 个自动化测试
 models/README.md           # 模型来源与哈希
 requirements.txt
 ```
@@ -235,6 +237,10 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 | `V4_OUT` | `$V4_BASE/scores_v4.json` | 输出 JSON |
 | `V4_ASSETS` | 自动查找 `code/assets` | 三个 JSON 资产所在目录 |
 | `ONLY_CASES` | 空（全部） | 单案例调试，如 `c5,c6` |
+| `V4_CONSTRAINTS_DIR` | 空（用规则解析） | 指向 `constraints/`，用 LLM 约束模型的 `derived.v4_spec` 评分 |
+| `V4_NO_MANUAL` | 空 | 设为 `1` 时不加载 `manual_findings.json`（用于观察自动覆盖） |
+
+`v4_score.py` 的 ASR 固定 `temperature=0`、`condition_on_previous_text=False`，并把转写缓存为 `wav/*.asr.json`；同一视频重跑不会因 Whisper 温度回退产生分数漂移。
 
 在 Colab 上复现原始环境：先运行 `code/colab/setup_v4.py`，再把资产放到 `/content/`（`correct_scores.json` 等）和 `/content/duanju`、`/content/models`；原始 `v4_score_colab.py` 使用 `/content` 硬编码路径。
 
@@ -255,7 +261,7 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 - 通过 `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL` 连接任意 OpenAI 兼容服务；`response_format=json_object` 不支持时自动降级；
 - Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查；失败自动让模型修复（默认 2 轮）；
 - 确定性派生 `derived.v4_spec`，为后续替换 `v4_score.py` 的正则解析做准备；
-- 自带本地 mock OpenAI 服务与 18 个测试，无真实 Key 也能跑通全链路。
+- 已用 DeepSeek（`deepseek-chat`）真实跑通 10 条提示词；同时自带本地 mock OpenAI 服务与 20 个测试，无真实 Key 也能跑通全链路。
 
 ```powershell
 pip install -r constraint_service/requirements.txt
@@ -265,6 +271,16 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 ```
 
 详细用法、API、schema 与测试见 [constraint_service/README.md](constraint_service/README.md)。
+
+### 6.1 首轮 LLM 约束接入复跑（2026-12-17）
+
+- 10 条提示词 → 10 份独立约束模型（10/10 成功，schema + 证据校验通过，共 87,699 tokens）；
+- **规则基线 16/16，LLM 约束 + 同一份人工复核项 16/16**；
+- 21 条中只有 **c0_v2** 分数变化：58.7 → 39.1（LLM 补出了“没有字幕”和第三镜台词，c0_v2 新增 `subtitle` critical；结论仍为需重做）；其余 20 条完全一致；
+- 若**不使用人工复核项**、只看“LLM 约束 + 自动检测器”，校准掉到 **10/16**：未覆盖的 6 条都是语义/隐含项（c2v2 两个马夫、c3v2 额外角色、c4v2 烟雾/背景、c6v1 车撞人、c7v2 念提示词、c8v2 两只黑猫）。LLM 已经抽出了其中多数约束，但 v4 自动评分还没有执行 `vlm/manual` 约束的判定器；
+- 还发现并修复了 LLM 的 c6 `crowd_allowed` 误判（背景“小伙伴们/大人们”被当人群），以及 Whisper 温度回退造成的 c9_v2 分数漂移（固定 `temperature=0` 后本地稳定 42.0，与 Colab 一致）。
+
+完整记录：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)；LLM 结果：[results/llm/](results/llm/)；约束模型：[results/llm/constraints/](results/llm/constraints/)。
 
 关于“大模型只解析提示词，还是也参与打分/汇总/修改意见”的分析，见 [docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)：
 
@@ -283,7 +299,7 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 5. **字幕 OCR 对场景文字仍有误报**：阈值收紧到 3 帧后好转，但招牌、字幕贴纸仍可能误判。
 6. **完整剧集未验证**：21 条都是 5–15 秒单条片段，不是多集多镜头成片；自动拆分分镜、跨镜头角色一致性都还没有数据。
 7. **无提示词视频**：v4 的合规系数依赖提示词；没有提示词时只能出质量参考分，不能验收。
-8. **LLM 约束服务尚无真实 Key 跑出的 10 条结果**：当前用 mock 服务验证了完整链路（18 个测试）；填入 API Key 后建议先跑 `build-all` 并人工抽检 2–3 条约束模型。
+8. **LLM 约束只完成了“解析”，尚未做语义判定**：10 条真实约束模型已跑出，但负向画面/特效/方言/两只黑猫等仍靠人工复核项；要让 LLM 约束真正自动监督，需下一步接 VLM/LLM 做约束级取证（输出 verdict + 时间码 + 证据），再由代码汇总。
 
 这些也是我们希望继续讨论/改进的方向。
 
@@ -298,6 +314,7 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 - 总体设计：[docs/AI视频评分系统设计方案_v2.md](docs/AI视频评分系统设计方案_v2.md)
 - 约束模型服务：[constraint_service/README.md](constraint_service/README.md)
 - LLM 参与边界分析：[docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)
+- LLM 接入复跑记录（DeepSeek / 21 条 / 三组对照）：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)
 
 ---
 

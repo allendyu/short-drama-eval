@@ -1,0 +1,627 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c5",
+  "prompt_sha256": "317a618fb75b2a805aa4f7b1337af6033fad747543c99b905295caff3d1e6b13",
+  "prompt": "[STYLE LOCK]\n\nIMAX写实电影风格+ real live-action photography + 真实画面 + 真实质感 + 真实空气透视 + 真实摄影机物理运动，真实光影，35mm Kodak Vision3电影胶片颗粒。可见度低，夜晚，冷色调，明暗变化跟随光源运动，不能出现人物悬浮在背景上的抠图感。人物具有好莱坞电影实拍级皮肤质感，保留真实毛孔、细纹、肤色差异与自然粗糙度，皮肤不过度油亮，不磨皮。\n\n声音与限制：禁止蜡像感、塑料感、CG感、动画感。无字幕，无bgm，无配乐，无血腥，禁止人物畸形、错误身体比例、多余手指、肢体穿模、角色复制。\n\n素材锚定：[素材_2026-08-11_0705]作为道士的形象参考，每个道士长相都不一样，皮肤保留真实毛孔，细纹，自然粗糙度，不磨皮，不油亮。[图片 2]作为场景的空间锚定，禁止当分镜图用。[素材_2026-08-20_0548]作为旗子。[图片 3]作为怪物，高大。\n\n画面内容：0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。\n\n6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c5",
+    "prompt_sha256": "317a618fb75b2a805aa4f7b1337af6033fad747543c99b905295caff3d1e6b13",
+    "summary": "IMAX写实实拍风格的夜晚冷色调短剧片段：0-6秒高大怪物从地板钻出，上万个道士从画外涌入并喊出指定台词；6-12秒切镜，怪物被绑在巨大木棍上、被旗子钉住并被烈火焚烧，道士持燃烧符围火堆跳舞并发出吼叫。无字幕、无配乐、无血腥，禁止CG感与角色复制等。",
+    "content_type": "short_drama",
+    "crowd_allowed": true,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-6s",
+        "start": 0.0,
+        "end": 6.0,
+        "description": "侧前方俯视全景：高大怪物从地板钻出（地面无破坏），上万个渺小道兴奋地从左下角画外涌入冲向怪物；随后侧前方近景，一个道士兴奋大喊台词，周围道士冲向右侧画外的怪物。",
+        "evidence": "0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。"
+      },
+      {
+        "index": 2,
+        "time_range": "6-12s",
+        "start": 6.0,
+        "end": 12.0,
+        "description": "切镜，正面平视全景：高大怪物被绑在巨大木棍上，身上插满小旗子，触角被旗子钉在木棍上，周围一圈燃起大火的木柴，怪物痛苦扭动挣扎；上万个道士手持燃烧的符围火堆跳舞，发出吼吼吼叫声。",
+        "evidence": "6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体为IMAX写实电影风格、真实实拍质感：真实光影、真实空气透视、真实摄影机物理运动，35mm Kodak Vision3胶片颗粒，夜晚低可见度冷色调，明暗变化跟随光源运动。",
+        "evidence": "IMAX写实电影风格+ real live-action photography + 真实画面 + 真实质感 + 真实空气透视 + 真实摄影机物理运动，真实光影，35mm Kodak Vision3电影胶片颗粒。可见度低，夜晚，冷色调，明暗变化跟随光源运动",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "IMAX写实实拍电影风格，夜晚冷色调，胶片颗粒，真实光影与空气透视"
+        },
+        "verification_hint": "人工/视觉复核：画面应呈写实实拍质感、夜晚冷色调、可见胶片颗粒；若明显卡通化、CG化或白天暖色调则违规。"
+      },
+      {
+        "id": "C02",
+        "kind": "style",
+        "type": "lighting",
+        "statement": "画面为夜晚低可见度、冷色调，明暗变化随光源运动。",
+        "evidence": "可见度低，夜晚，冷色调，明暗变化跟随光源运动",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "夜晚低可见度冷色调，明暗随光源运动"
+        },
+        "verification_hint": "人工复核：整体应为夜晚暗调冷色；若画面明亮如白天或暖色调明显则违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "must",
+        "type": "other",
+        "statement": "人物皮肤具有好莱坞电影实拍级质感，保留真实毛孔、细纹、肤色差异与自然粗糙度，皮肤不过度油亮、不磨皮。",
+        "evidence": "人物具有好莱坞电影实拍级皮肤质感，保留真实毛孔、细纹、肤色差异与自然粗糙度，皮肤不过度油亮，不磨皮。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "真实皮肤质感，保留毛孔细纹，不磨皮不油亮"
+        },
+        "verification_hint": "近景检查皮肤：若明显磨皮、蜡像感或过度油亮则违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止出现蜡像感、塑料感、CG感、动画感。",
+        "evidence": "禁止蜡像感、塑料感、CG感、动画感。",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "蜡像感、塑料感、CG感、动画感"
+        },
+        "verification_hint": "画面若呈明显CG/动画/塑料蜡像质感即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止出现人物悬浮在背景上的抠图感。",
+        "evidence": "不能出现人物悬浮在背景上的抠图感",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "人物悬浮在背景上的抠图感"
+        },
+        "verification_hint": "检查人物与地面/背景的接触与光影融合；若人物像贴图悬浮则违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "forbid",
+        "type": "subtitle",
+        "statement": "画面不得出现字幕。",
+        "evidence": "无字幕",
+        "severity": "critical",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "画面任何位置出现可读字幕即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "不得出现背景音乐/配乐。",
+        "evidence": "无bgm，无配乐",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "音频中检测到持续音乐/配乐即违规；仅保留环境声、火焰声、人声吼叫。"
+      },
+      {
+        "id": "C08",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "禁止出现血腥画面。",
+        "evidence": "无血腥",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "血腥画面"
+        },
+        "verification_hint": "出现明显血液、伤口、残肢等血腥内容即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "禁止人物畸形、错误身体比例、多余手指、肢体穿模。",
+        "evidence": "禁止人物畸形、错误身体比例、多余手指、肢体穿模",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "人物畸形、错误身体比例、多余手指、肢体穿模"
+        },
+        "verification_hint": "逐帧检查人物手部与肢体；出现多余手指、畸形、穿模即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "禁止角色复制（同一角色/同脸主体重复出现）。",
+        "evidence": "角色复制",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "角色复制/同脸主体重复"
+        },
+        "verification_hint": "检测同一角色面孔在画面中重复出现即违规；道士群体为不同长相，不视为复制。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现高大的怪物，其形象参考[图片 3]。",
+        "evidence": "[图片 3]作为怪物，高大。",
+        "severity": "critical",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "name": "怪物",
+          "aliases": [
+            "高大的怪物"
+          ]
+        },
+        "verification_hint": "确认怪物出现且体型高大、与[图片 3]形象一致；缺失或明显不符即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现上万个渺小的道士，每个道士长相都不一样，形象参考[素材_2026-08-11_0705]。",
+        "evidence": "[素材_2026-08-11_0705]作为道士的形象参考，每个道士长相都不一样",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "name": "道士",
+          "aliases": [
+            "渺小的道士"
+          ]
+        },
+        "verification_hint": "确认道士群体出现且数量众多、长相各异、与素材参考一致；若只有零星几个或长相完全一致则违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面中出现旗子，旗子参考[素材_2026-08-20_0548]。",
+        "evidence": "[素材_2026-08-20_0548]作为旗子。",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "name": "旗子"
+        },
+        "verification_hint": "确认旗子出现且与素材参考一致；缺失或明显不符即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景空间以[图片 2]作为空间锚定，不得把[图片 2]当作分镜图使用。",
+        "evidence": "[图片 2]作为场景的空间锚定，禁止当分镜图用。",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "场景空间锚定[图片 2]"
+        },
+        "verification_hint": "确认场景空间与[图片 2]一致；若画面直接照搬[图片 2]构图作为分镜则违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "camera",
+        "statement": "0-6秒开头为侧前方俯视全景。",
+        "evidence": "侧前方俯视全景",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "侧前方俯视全景"
+        },
+        "verification_hint": "检查0-6秒起始镜头景别与机位；若为平视或特写则违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "must",
+        "type": "action",
+        "statement": "高大的怪物从地板里钻出来，地面没有破坏，是直接穿墙出来。",
+        "evidence": "高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来）",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "怪物",
+          "description": "从地板钻出，地面无破坏"
+        },
+        "verification_hint": "确认怪物从地板钻出且地面无碎裂破坏；若地面被破坏或怪物未钻出则违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "must",
+        "type": "action",
+        "statement": "上万个渺小的道士兴奋地从左下角画外涌进画面，冲向高大的怪物。",
+        "evidence": "上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "道士",
+          "description": "从左下角画外涌入并冲向怪物"
+        },
+        "verification_hint": "确认道士群体从画面左下角方向涌入并朝怪物冲去；方向或动作缺失则违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "camera",
+        "statement": "0-6秒后段为侧前方近景。",
+        "evidence": "侧前方近景",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "侧前方近景"
+        },
+        "verification_hint": "检查喊话镜头是否为侧前方近景；景别明显不符则违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "一个道士兴奋地大喊“快把他绑起来！”。",
+        "evidence": "一个道士兴奋的大喊：快把他绑起来！",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "道士",
+          "text": "快把他绑起来！"
+        },
+        "verification_hint": "ASR确认该句台词被说出且内容一致；缺失、改词或顺序错即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "must",
+        "type": "action",
+        "statement": "喊话后周围所有道士兴奋地冲向右侧画外的怪物。",
+        "evidence": "周围所有的道士兴奋的冲向右侧画外的怪物。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "道士",
+          "description": "兴奋冲向右侧画外的怪物"
+        },
+        "verification_hint": "确认道士群体朝画面右侧画外方向冲去；方向错误或未冲则违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "must",
+        "type": "camera",
+        "statement": "6-12秒切镜，为正面平视全景。",
+        "evidence": "6-12秒：切镜，正面平视全景",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "切镜，正面平视全景"
+        },
+        "verification_hint": "确认6秒处发生切镜且新镜头为正面平视全景；未切镜或机位明显不符则违规。"
+      },
+      {
+        "id": "C22",
+        "kind": "must",
+        "type": "action",
+        "statement": "高大的怪物被绑在一根巨大的木棍上。",
+        "evidence": "高大的怪物被绑在一根巨大的木棍上",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "怪物",
+          "description": "被绑在巨大木棍上"
+        },
+        "verification_hint": "确认怪物被绑在巨大木棍上；未绑或木棍缺失则违规。"
+      },
+      {
+        "id": "C23",
+        "kind": "must",
+        "type": "prop",
+        "statement": "怪物身上插满了渺小的旗子，旗子用来钉住怪物。",
+        "evidence": "身上插满了渺小的旗子（旗子是用来钉住怪物的）",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "旗子"
+        },
+        "verification_hint": "确认怪物身上插有多面小旗子；缺失或数量极少则违规。"
+      },
+      {
+        "id": "C24",
+        "kind": "must",
+        "type": "action",
+        "statement": "怪物的几只触角被旗子钉在木棍上。",
+        "evidence": "怪物的几只触角被旗子钉在木棍上",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "怪物",
+          "description": "触角被旗子钉在木棍上"
+        },
+        "verification_hint": "确认怪物触角被旗子钉在木棍上；缺失则违规。"
+      },
+      {
+        "id": "C25",
+        "kind": "must",
+        "type": "scene",
+        "statement": "怪物底下周围一圈放满已经燃起大火的木柴。",
+        "evidence": "怪物底下周围一圈放满了已经燃起大火的木柴",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "怪物周围一圈燃起大火的木柴"
+        },
+        "verification_hint": "确认怪物周围有环形燃烧木柴；无火或未成圈则违规。"
+      },
+      {
+        "id": "C26",
+        "kind": "must",
+        "type": "action",
+        "statement": "怪物被烈火烧得痛苦地扭动身体挣扎。",
+        "evidence": "怪物被烈火烧的痛苦的扭动着身体挣扎",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "怪物",
+          "description": "被烈火焚烧痛苦扭动挣扎"
+        },
+        "verification_hint": "确认怪物有被烧灼并扭动挣扎的动作；静止无反应则违规。"
+      },
+      {
+        "id": "C27",
+        "kind": "must",
+        "type": "action",
+        "statement": "上万个道士手上拿着燃烧着的符，兴奋地围着中间的火堆跳舞。",
+        "evidence": "周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "道士",
+          "description": "手持燃烧的符围火堆跳舞"
+        },
+        "verification_hint": "确认道士群体手持燃烧符并围火堆跳舞；缺符或未围跳则违规。"
+      },
+      {
+        "id": "C28",
+        "kind": "must",
+        "type": "audio",
+        "statement": "道士们嘴里发出“吼吼吼”的叫声。",
+        "evidence": "嘴里发出：吼吼吼的叫声",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "道士群体发出吼吼吼的叫声"
+        },
+        "verification_hint": "音频中应能听到群体吼叫；完全无吼叫声则违规。"
+      },
+      {
+        "id": "C29",
+        "kind": "must",
+        "type": "other",
+        "statement": "整体呈现原始人围着篝火转圈祭祀的氛围。",
+        "evidence": "像是原始人围着篝火转圈祭祀",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "原始人围篝火转圈祭祀氛围"
+        },
+        "verification_hint": "检查道士是否围火堆转圈、呈祭祀式集体动作；明显不符则违规。"
+      },
+      {
+        "id": "C30",
+        "kind": "must",
+        "type": "duration",
+        "statement": "成片总时长约12秒，包含0-6秒与6-12秒两段。",
+        "evidence": "0-6秒",
+        "severity": "major",
+        "detector": "rule",
+        "auto_checkable": true,
+        "params": {
+          "seconds": 12
+        },
+        "verification_hint": "程序检测总时长，容忍±1秒；明显偏离则违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "“上万个渺小的道士”是夸张修辞还是精确数量？",
+        "assumption": "按群体处理，crowd_allowed=true，不设精确人数，只要求数量众多、声势浩荡。",
+        "evidence": "上万个渺小的道士兴奋的从左下角画外涌进画面"
+      },
+      {
+        "question": "“地面没有破坏，是直接穿墙出来”中“穿墙”与“从地板钻出”表述略有冲突。",
+        "assumption": "理解为怪物从地板直接穿出、地面不出现碎裂破坏。",
+        "evidence": "高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来）"
+      },
+      {
+        "question": "“嘴里发出：吼吼吼的叫声”是群体吼叫还是拟声效果？",
+        "assumption": "按道士群体发出的吼叫声处理，作为音频要求而非台词。",
+        "evidence": "嘴里发出：吼吼吼的叫声"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "怪物",
+        "count": null,
+        "aliases": [
+          "高大的怪物"
+        ],
+        "constraint_id": "C11",
+        "severity": "critical"
+      },
+      {
+        "name": "道士",
+        "count": null,
+        "aliases": [
+          "渺小的道士"
+        ],
+        "constraint_id": "C12",
+        "severity": "major"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "快把他绑起来！",
+        "speaker": "道士",
+        "shot": 1,
+        "constraint_id": "C19",
+        "severity": "critical",
+        "evidence": "一个道士兴奋的大喊：快把他绑起来！",
+        "dialogue_type": "line"
+      }
+    ],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [
+        "IMAX写实实拍电影风格，夜晚冷色调，胶片颗粒，真实光影与空气透视"
+      ],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": true,
+      "narration": false,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "蜡像感、塑料感、CG感、动画感",
+      "人物悬浮在背景上的抠图感",
+      "血腥画面",
+      "人物畸形、错误身体比例、多余手指、肢体穿模",
+      "角色复制/同脸主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-6s",
+        "start": 0.0,
+        "end": 6.0,
+        "description": "侧前方俯视全景：高大怪物从地板钻出（地面无破坏），上万个渺小道兴奋地从左下角画外涌入冲向怪物；随后侧前方近景，一个道士兴奋大喊台词，周围道士冲向右侧画外的怪物。",
+        "evidence": "0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。"
+      },
+      {
+        "index": 2,
+        "time_range": "6-12s",
+        "start": 6.0,
+        "end": 12.0,
+        "description": "切镜，正面平视全景：高大怪物被绑在巨大木棍上，身上插满小旗子，触角被旗子钉在木棍上，周围一圈燃起大火的木柴，怪物痛苦扭动挣扎；上万个道士手持燃烧的符围火堆跳舞，发出吼吼吼叫声。",
+        "evidence": "6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "怪物",
+        "道士"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "蜡像感、塑料感、CG感、动画感",
+        "人物悬浮在背景上的抠图感",
+        "血腥画面",
+        "人物畸形、错误身体比例、多余手指、肢体穿模",
+        "角色复制/同脸主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0-6秒：侧前方俯视全景，高大的怪物从地板里钻出来（地面没有破坏，是直接穿墙出来），上万个渺小的道士兴奋的从左下角画外涌进画面，冲向高大的怪物，声势浩荡。侧前方近景，一个道士兴奋的大喊：快把他绑起来！周围所有的道士兴奋的冲向右侧画外的怪物。",
+          "lines": [
+            {
+              "text": "快把他绑起来！",
+              "speaker": "道士",
+              "shot": 1
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "text": "6-12秒：切镜，正面平视全景，高大的怪物被绑在一根巨大的木棍上，身上插满了渺小的旗子（旗子是用来钉住怪物的），怪物的几只触角被旗子钉在木棍上，怪物底下周围一圈放满了已经燃起大火的木柴，怪物被烈火烧的痛苦的扭动着身体挣扎，周围上万个道士手上拿着燃烧着的符，兴奋的围着中间的火堆跳舞，嘴里发出：吼吼吼的叫声，像是原始人围着篝火转圈祭祀。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "快把他绑起来！",
+          "speaker": "道士",
+          "shot": 1,
+          "constraint_id": "C19",
+          "severity": "critical",
+          "evidence": "一个道士兴奋的大喊：快把他绑起来！",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3392,
+      "completion_tokens": 3922,
+      "total_tokens": 7314,
+      "prompt_cache_hit_tokens": 2688,
+      "prompt_cache_miss_tokens": 704
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:31:49.578085+00:00"
+  }
+}

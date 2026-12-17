@@ -42,11 +42,11 @@ def derive_all(model: ConstraintModel, prompt: str) -> dict[str, Any]:
             "constraint_id": c.id,
             "severity": c.severity,
             "evidence": c.evidence,
+            "dialogue_type": c.type,
         }
         for c in constraints
-        if c.kind == "dialogue" and c.type == "line"
+        if c.kind == "dialogue" and str(c.params.get("text", "")).strip()
     ]
-    dialogue = [d for d in dialogue if d["text"]]
 
     style_constraints = [c for c in constraints if c.kind == "style"]
     bw_true = any(

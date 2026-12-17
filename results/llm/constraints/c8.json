@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c8",
+  "prompt_sha256": "971b8df8312afe06798e2fae3182ac1877b9e1c07414cc9e8d1d0a1000f28cde",
+  "prompt": "（线条柔和简洁，面部表情刻画细腻，色彩饱和度适中，肤色和头发的着色带有自然的明暗过渡，色彩偏柔和的莫兰迪色调，绿色植被和灰瓦白墙的搭配充满宁静的乡村氛围感。整体光线偏柔和的漫射光，暗部处理保留细节但不生硬，画面带有温暖怀旧的滤镜感，符合治愈系动画常用的光）\n\n张秀举人物参考[张秀举三视图] 。小黑猫参考[小黑猫.jpg] ：场景，阴天的 \n\n镜头1\n\n中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。\n\n \n\n远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。\n\n \n\n镜头3\n\n延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c8",
+    "prompt_sha256": "971b8df8312afe06798e2fae3182ac1877b9e1c07414cc9e8d1d0a1000f28cde",
+    "summary": "治愈系动画风格：张秀举在阴天院子里树下放罐头，小黑猫上前吃；远景从背后拍摄；随后同一画面随春夏秋冬变换，人物换季装、猫不变，最后秋天树枯、人物与猫消失，只剩空罐头和小板凳。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "中景：张秀举坐在院子里的树下，将罐头放在地上，小黑猫上前吃。",
+        "evidence": "中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。"
+      },
+      {
+        "index": 2,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "远景：从张秀举背后拍摄，人物坐在树下小板凳上，看着小黑猫在面前吃罐头，猫在人物斜对角。",
+        "evidence": "远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。"
+      },
+      {
+        "index": 3,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "延续上一画面，远景微侧，场景依次变换为春、夏、秋、冬，人物衣服随季节变换，小猫不变并继续在人物面前吃罐头；最后秋天树已枯，人物和小猫消失，只剩空罐头和小板凳。",
+        "evidence": "延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现张秀举，形象与参考图[张秀举三视图]一致",
+        "evidence": "张秀举人物参考[张秀举三视图]",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "张秀举",
+          "aliases": [
+            "张秀举三视图"
+          ]
+        },
+        "verification_hint": "确认张秀举作为主要角色出现且与参考图一致；未出现或明显换脸即违规。"
+      },
+      {
+        "id": "C02",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现小黑猫，形象与参考图[小黑猫.jpg]一致",
+        "evidence": "小黑猫参考[小黑猫.jpg]",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "小黑猫",
+          "aliases": [
+            "小黑猫.jpg"
+          ]
+        },
+        "verification_hint": "确认小黑猫出现且与参考图一致；未出现或明显不符即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的小黑猫或同主体重复",
+        "evidence": "小黑猫参考[小黑猫.jpg]",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的小黑猫 / 同主体重复"
+        },
+        "verification_hint": "画面中同时出现两只及以上小黑猫即违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景为阴天的院子",
+        "evidence": "场景，阴天的",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "阴天的院子"
+        },
+        "verification_hint": "确认画面为院子且呈阴天光线；明显晴天或非院子即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头1为中景",
+        "evidence": "中景，张秀举坐在院子里的树下",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中景"
+        },
+        "verification_hint": "确认镜头1景别为中景；明显远景或特写即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "action",
+        "statement": "张秀举坐在院子里的树下",
+        "evidence": "张秀举坐在院子里的树下",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "张秀举",
+          "description": "坐在院子里的树下"
+        },
+        "verification_hint": "确认张秀举坐在树下；未坐或不在树下即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "must",
+        "type": "action",
+        "statement": "张秀举将罐头放在地上",
+        "evidence": "将罐头放在地上",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "张秀举",
+          "description": "将罐头放在地上"
+        },
+        "verification_hint": "确认放罐头动作发生；未放或罐头未落地即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "must",
+        "type": "action",
+        "statement": "小黑猫上前吃罐头",
+        "evidence": "猫咪上前吃",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "小黑猫",
+          "description": "上前吃罐头"
+        },
+        "verification_hint": "确认小黑猫靠近并吃罐头；未吃或未上前即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头2为远景，从张秀举背后拍摄",
+        "evidence": "远景，从张秀举的背后拍摄",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "远景，从张秀举背后拍摄"
+        },
+        "verification_hint": "确认镜头2为远景且机位在人物背后；正面或非远景即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "must",
+        "type": "action",
+        "statement": "张秀举坐在小板凳上看着小黑猫在面前吃罐头",
+        "evidence": "坐着小板凳看着小黑猫在面前吃罐头",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "张秀举",
+          "description": "坐在小板凳上看着小黑猫在面前吃罐头"
+        },
+        "verification_hint": "确认人物坐小板凳并看向猫吃罐头；未坐或未看即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "other",
+        "statement": "小黑猫位于人物的斜对角",
+        "evidence": "（猫在人物的斜对角）",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "猫在人物的斜对角"
+        },
+        "verification_hint": "确认猫与人物呈斜对角位置关系；明显同侧或正对即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头3延续上一画面，为微侧远景",
+        "evidence": "延续上一个画面不变，远景（微侧，）",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "延续上一画面，微侧远景"
+        },
+        "verification_hint": "确认镜头3延续镜头2构图且为微侧远景；明显换景别或换机位即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "other",
+        "statement": "场景依次变换为春、夏、秋、冬",
+        "evidence": "场景分别变换成春、夏、秋、冬",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "场景依次变换为春、夏、秋、冬"
+        },
+        "verification_hint": "确认四季场景按春夏秋冬顺序出现；缺季或顺序错即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "must",
+        "type": "other",
+        "statement": "张秀举的衣服随季节变换",
+        "evidence": "人物的衣服也随着季节变换",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "人物衣服随季节变换"
+        },
+        "verification_hint": "确认人物服装随四季变化；服装始终不变即违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "other",
+        "statement": "小黑猫在四季中一直不变，并在人物面前吃罐头",
+        "evidence": "小猫一直不变，在人物面前吃罐头",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "小猫不变并在人物面前吃罐头"
+        },
+        "verification_hint": "确认猫形象不变且持续在人物面前吃罐头；猫变化或停止吃即违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "must",
+        "type": "other",
+        "statement": "最后秋天院子里的树已经枯了",
+        "evidence": "最后物是人非秋天，院子里的树已经枯了",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "最后秋天树已枯"
+        },
+        "verification_hint": "确认结尾秋天树呈枯树状态；树仍茂盛即违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "must",
+        "type": "other",
+        "statement": "最后人物和小猫都消失",
+        "evidence": "人物和小猫都消失",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "人物和小猫都消失"
+        },
+        "verification_hint": "确认结尾画面中张秀举和小黑猫均不在场；任一仍在即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "prop",
+        "statement": "最后只剩下空罐头和小板凳",
+        "evidence": "只剩下空罐头和小板凳",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "空罐头和小板凳"
+        },
+        "verification_hint": "确认结尾画面保留空罐头和小板凳；缺失或出现其他主体即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体为治愈系动画风格：线条柔和简洁、表情细腻、莫兰迪柔和色调、绿色植被与灰瓦白墙的宁静乡村氛围",
+        "evidence": "线条柔和简洁，面部表情刻画细腻，色彩饱和度适中，肤色和头发的着色带有自然的明暗过渡，色彩偏柔和的莫兰迪色调，绿色植被和灰瓦白墙的搭配充满宁静的乡村氛围感",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "治愈系动画风格，柔和简洁线条、细腻表情、莫兰迪柔和色调、绿色植被与灰瓦白墙的宁静乡村氛围"
+        },
+        "verification_hint": "人工复核整体画风是否明显偏离治愈系动画与莫兰迪柔和色调；明显写实或高饱和即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "style",
+        "type": "lighting",
+        "statement": "整体光线为柔和的漫射光，暗部保留细节但不生硬，带温暖怀旧滤镜感",
+        "evidence": "整体光线偏柔和的漫射光，暗部处理保留细节但不生硬，画面带有温暖怀旧的滤镜感",
+        "severity": "minor",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "柔和漫射光，暗部保留细节，温暖怀旧滤镜感"
+        },
+        "verification_hint": "人工复核光线是否柔和漫射、暗部有细节且带温暖怀旧感；明显硬光或死黑即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "镜头2没有编号，是否与镜头1、镜头3并列构成三个镜头？",
+        "assumption": "按顺序视为镜头2，共三个镜头。",
+        "evidence": "远景，从张秀举的背后拍摄"
+      },
+      {
+        "question": "“最后物是人非秋天”是否指四季变换的最后一季为秋天，而非冬后另加秋天？",
+        "assumption": "理解为四季依次变换，最后停在秋天，树枯、人物与猫消失。",
+        "evidence": "最后物是人非秋天，院子里的树已经枯了"
+      },
+      {
+        "question": "“只剩下空罐头和小板凳”是否意味着结尾画面中除这两件道具外不出现其他主体？",
+        "assumption": "理解为结尾画面仅保留空罐头和小板凳，人物与猫已消失。",
+        "evidence": "只剩下空罐头和小板凳"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "张秀举",
+        "count": null,
+        "aliases": [
+          "张秀举三视图"
+        ],
+        "constraint_id": "C01",
+        "severity": "critical"
+      },
+      {
+        "name": "小黑猫",
+        "count": null,
+        "aliases": [
+          "小黑猫.jpg"
+        ],
+        "constraint_id": "C02",
+        "severity": "critical"
+      }
+    ],
+    "dialogue": [],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [
+        "治愈系动画风格，柔和简洁线条、细腻表情、莫兰迪柔和色调、绿色植被与灰瓦白墙的宁静乡村氛围"
+      ],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": false,
+      "narration": false,
+      "voice": false,
+      "bgm": false
+    },
+    "negatives": [
+      "额外的小黑猫 / 同主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "中景：张秀举坐在院子里的树下，将罐头放在地上，小黑猫上前吃。",
+        "evidence": "中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。"
+      },
+      {
+        "index": 2,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "远景：从张秀举背后拍摄，人物坐在树下小板凳上，看着小黑猫在面前吃罐头，猫在人物斜对角。",
+        "evidence": "远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。"
+      },
+      {
+        "index": 3,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "延续上一画面，远景微侧，场景依次变换为春、夏、秋、冬，人物衣服随季节变换，小猫不变并继续在人物面前吃罐头；最后秋天树已枯，人物和小猫消失，只剩空罐头和小板凳。",
+        "evidence": "延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "张秀举",
+        "小黑猫"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的小黑猫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "中景，张秀举坐在院子里的树下 ，将罐头放在地上，猫咪上前吃。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "远景，从张秀举的背后拍摄，人物坐在院子里的树下，坐着小板凳看着小黑猫在面前吃罐头，（猫在人物的斜对角）。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "延续上一个画面不变，远景（微侧，），场景分别变换成春、夏、秋、冬，人物的衣服也随着季节变换，小猫一直不变，在人物面前吃罐头，注意场景逻辑，最后物是人非秋天，院子里的树已经枯了。人物和小猫都消失，只剩下空罐头和小板凳。",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3184,
+      "completion_tokens": 2507,
+      "total_tokens": 5691,
+      "prompt_cache_hit_tokens": 2688,
+      "prompt_cache_miss_tokens": 496
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:32:47.012121+00:00"
+  }
+}

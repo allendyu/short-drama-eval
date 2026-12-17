@@ -52,7 +52,7 @@ class Settings:
     timeout: float = 120.0
     max_retries: int = 2
     temperature: Optional[float] = 0.1
-    max_tokens: Optional[int] = 4096
+    max_tokens: Optional[int] = 8192
     json_mode: str = "auto"  # auto | json_object | none
     repair_attempts: int = 2
     out_dir: Path = REPO_ROOT / "constraints"
@@ -77,7 +77,7 @@ class Settings:
             timeout=_float_env("OPENAI_TIMEOUT", 120.0) or 120.0,
             max_retries=_int_env("OPENAI_MAX_RETRIES", 2) or 0,
             temperature=_float_env("OPENAI_TEMPERATURE", 0.1),
-            max_tokens=_int_env("OPENAI_MAX_TOKENS", 4096),
+            max_tokens=_int_env("OPENAI_MAX_TOKENS", 8192),
             json_mode=json_mode,
             repair_attempts=_int_env("CONSTRAINT_REPAIR_ATTEMPTS", 2) or 0,
             out_dir=out_dir,

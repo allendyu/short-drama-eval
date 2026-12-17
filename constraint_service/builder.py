@@ -104,11 +104,17 @@ def validate_semantics(model: ConstraintModel, prompt: str) -> tuple[list[str], 
     if has_bw and has_color:
         warnings.append("同时出现黑白与彩色风格约束，请确认是否矛盾")
 
-    group_re = re.compile(r"人群|百姓|众人|围观|很多|一群|道士|侍卫|士兵|宫女")
+    group_re = re.compile(
+        r"人群|百姓|众人|围观|很多|一群|上万个|上万|数千|成千|众多|大量|"
+        r"人山人海|满街|熙攘|侍卫|士兵|宫女|道士|民众|宾客|路人"
+    )
+    if model.crowd_allowed and not group_re.search(prompt):
+        errors.append(
+            "crowd_allowed=true，但提示词中没有明确的群体/人群主体词（如人群/百姓/很多/一群/上万个/侍卫/道士等）；"
+            "背景中顺带出现的同伴/大人/路人请改为 crowd_allowed=false"
+        )
     if not model.crowd_allowed and group_re.search(prompt):
         warnings.append("提示词含人群/群体词，但 crowd_allowed=false；若该群体允许出现请置 true，避免人数误报")
-    if model.crowd_allowed and not group_re.search(prompt):
-        warnings.append("crowd_allowed=true，但提示词未见明显人群/群体词，请确认")
 
     return errors, warnings
 

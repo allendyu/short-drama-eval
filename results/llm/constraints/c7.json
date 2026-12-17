@@ -1,0 +1,564 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c7",
+  "prompt_sha256": "fa894c0ee7237cf0fee28f10e906980be3ca3f3e2b9fcbedaf0810bfab72745a",
+  "prompt": "\n\n全程禁止出现字幕，无背景音乐，背景音乐音量：-40db，禁止出现背景音乐禁止BGM，禁止配乐，禁止出现音效，但需要保留真实环境音。\n\n时长：6秒\n\n引用素材\n\n中间帧构图：图1\n\n坐下位置与姿态：图2\n\nMoMo：[MoMo]\n\n\n\nMOMO声音参考：[MOMO音色10S]\n\n画面内容\n\n镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。\n\n镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”说话时嘴部只做自然的小幅动作，声音参考MOMO音色10S。最后停在图2的坐姿和构图上。\n\n负面提示词\n\n字幕、额外画面文字、水印、背景音乐、配乐、额外音效；使用张嘴资产；猫的位置跳变或瞬移、走出桌面、爪子悬空、额外猫或额外肢体、爪子畸形；毛色、项圈和吊坠改变；夸张歪头、夸张张嘴、画面构图或人物位置改变。\n\n\n\n",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c7",
+    "prompt_sha256": "fa894c0ee7237cf0fee28f10e906980be3ca3f3e2b9fcbedaf0810bfab72745a",
+    "summary": "6秒短剧片段：MoMo猫从桌边跳上桌面，沿桌面走到指定位置坐下，面向右侧虚化人物并说出“像。很像咪。”；全程无字幕、无背景音乐/配乐/音效，保留真实环境音，构图与人物位置需与参考图一致。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-1s",
+        "start": 0.0,
+        "end": 1.0,
+        "description": "特写MoMo从桌边跳上桌面，四爪落在画纸旁，动作轻快自然。",
+        "evidence": "镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。"
+      },
+      {
+        "index": 2,
+        "time_range": "1-6s",
+        "start": 1.0,
+        "end": 6.0,
+        "description": "切图1镜别与构图，MoMo沿桌面走到图2标记位置坐下，面向右侧虚化人物，歪头说“像。很像咪。”，最后停在图2坐姿与构图。",
+        "evidence": "镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "must",
+        "type": "duration",
+        "statement": "成片总时长为6秒",
+        "evidence": "时长：6秒",
+        "severity": "major",
+        "detector": "rule",
+        "auto_checkable": true,
+        "params": {
+          "seconds": 6
+        },
+        "verification_hint": "读取视频时长，偏离6秒（建议容忍±0.5秒）即违规。"
+      },
+      {
+        "id": "C02",
+        "kind": "forbid",
+        "type": "subtitle",
+        "statement": "全程不得出现字幕",
+        "evidence": "全程禁止出现字幕",
+        "severity": "critical",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "任意时间点画面出现可读字幕即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "不得出现背景音乐/配乐",
+        "evidence": "无背景音乐，背景音乐音量：-40db，禁止出现背景音乐禁止BGM，禁止配乐",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "音频中出现可辨识的音乐旋律或配乐即违规；-40db为静音阈值，不应有可听音乐。"
+      },
+      {
+        "id": "C04",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "不得出现额外音效",
+        "evidence": "禁止出现音效",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外音效"
+        },
+        "verification_hint": "出现非环境音的拟音/特效声（如跳跃音效、叮声）即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "audio",
+        "statement": "保留真实环境音",
+        "evidence": "但需要保留真实环境音",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "真实环境音"
+        },
+        "verification_hint": "音频中应能听到自然的环境底噪/室内环境声；完全静音或仅有合成音则违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面主体为MoMo猫",
+        "evidence": "MoMo：[MoMo]",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "MoMo",
+          "aliases": [
+            "MOMO"
+          ]
+        },
+        "verification_hint": "确认画面中的猫为MoMo且与参考素材一致；主体缺失或替换为其他猫即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的猫或同主体重复",
+        "evidence": "额外猫或额外肢体",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的猫 / 同主体重复"
+        },
+        "verification_hint": "画面中出现第二只猫或MoMo重复出现即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现额外肢体或爪子畸形",
+        "evidence": "额外猫或额外肢体、爪子畸形",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "额外肢体、爪子畸形"
+        },
+        "verification_hint": "检查猫的四肢数量与形态，出现多余肢体、爪子扭曲/融合即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "action",
+        "statement": "镜头01中MoMo从桌边跳上桌面，四爪落在画纸旁",
+        "evidence": "特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "MoMo",
+          "description": "从桌边跳上桌面，四爪落在画纸旁"
+        },
+        "verification_hint": "0-1s内应看到跳跃上桌并落于画纸旁；未跳上桌或落点远离画纸即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头01为特写",
+        "evidence": "特写MoMo从桌边跳上桌面",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "特写"
+        },
+        "verification_hint": "镜头01景别应为特写；明显中景/全景则违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头02切图1的镜别和构图",
+        "evidence": "切图1的镜别和构图",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "镜别与构图同图1"
+        },
+        "verification_hint": "将镜头02画面与图1比对，景别与构图明显不同即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "scene",
+        "statement": "保持桌面、画纸及画面右侧虚化人物的位置不变",
+        "evidence": "保持桌面、画纸及画面右侧虚化人物的位置不变",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "桌面、画纸、右侧虚化人物位置不变"
+        },
+        "verification_hint": "比对镜头02与图1，桌面/画纸/右侧虚化人物位置发生明显移动即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "action",
+        "statement": "MoMo从图1位置沿桌面走到图2标记位置并平稳坐下",
+        "evidence": "MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "MoMo",
+          "description": "沿桌面走到图2位置并坐下"
+        },
+        "verification_hint": "1-6s内应看到行走并坐下；未走到图2位置或未坐下即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "must",
+        "type": "action",
+        "statement": "MoMo坐下后身体朝向画面右侧的人并看着对方",
+        "evidence": "身体朝向画面右侧的人。它看着对方",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "MoMo",
+          "description": "朝向并注视画面右侧的人"
+        },
+        "verification_hint": "坐姿朝向与视线应指向画面右侧人物；背对或看向别处即违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "action",
+        "statement": "MoMo轻轻歪头，带一点讨喜的神情",
+        "evidence": "轻轻歪头，带一点讨喜的神情",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "MoMo",
+          "description": "轻轻歪头、讨喜神情"
+        },
+        "verification_hint": "应有小幅歪头与讨喜表情；无歪头或表情呆板可判轻微违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "MoMo说出“像。很像咪。”",
+        "evidence": "说[MOMO音色10S]：“像。很像咪。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 2,
+          "speaker": "MoMo",
+          "text": "像。很像咪。"
+        },
+        "verification_hint": "台词缺失、顺序错、被改成其他内容或未在镜头02说出即违规；字词轻微不准可判minor。"
+      },
+      {
+        "id": "C17",
+        "kind": "must",
+        "type": "audio",
+        "statement": "MoMo声音使用MOMO音色参考",
+        "evidence": "声音参考MOMO音色10S",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "MOMO音色10S"
+        },
+        "verification_hint": "比对台词音色与MOMO音色参考，明显不同音色即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "action",
+        "statement": "说话时嘴部只做自然的小幅动作",
+        "evidence": "说话时嘴部只做自然的小幅动作",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "MoMo",
+          "description": "嘴部小幅自然动作"
+        },
+        "verification_hint": "说话时嘴部应小幅开合；大幅张嘴或使用张嘴资产即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "不得使用张嘴资产",
+        "evidence": "使用张嘴资产",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "张嘴资产"
+        },
+        "verification_hint": "若嘴部呈现参考素材中的夸张张嘴形态即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "must",
+        "type": "other",
+        "statement": "最后停在图2的坐姿和构图上",
+        "evidence": "最后停在图2的坐姿和构图上",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "结尾坐姿与构图同图2"
+        },
+        "verification_hint": "比对结尾帧与图2，坐姿或构图明显不同即违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现猫的位置跳变或瞬移",
+        "evidence": "猫的位置跳变或瞬移",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "位置跳变或瞬移"
+        },
+        "verification_hint": "检查行走过程是否连续；出现位置瞬间跳变即违规。"
+      },
+      {
+        "id": "C22",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现猫走出桌面或爪子悬空",
+        "evidence": "走出桌面、爪子悬空",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "走出桌面、爪子悬空"
+        },
+        "verification_hint": "猫应始终在桌面上且四爪着地；离开桌面或爪子悬空即违规。"
+      },
+      {
+        "id": "C23",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得改变毛色、项圈和吊坠",
+        "evidence": "毛色、项圈和吊坠改变",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "毛色、项圈、吊坠改变"
+        },
+        "verification_hint": "比对参考素材，毛色、项圈或吊坠颜色/形态变化即违规。"
+      },
+      {
+        "id": "C24",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得出现夸张歪头或夸张张嘴",
+        "evidence": "夸张歪头、夸张张嘴",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "夸张歪头、夸张张嘴"
+        },
+        "verification_hint": "歪头或张嘴幅度明显夸张即违规。"
+      },
+      {
+        "id": "C25",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得改变画面构图或人物位置",
+        "evidence": "画面构图或人物位置改变",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "构图或人物位置改变"
+        },
+        "verification_hint": "比对参考图，构图或右侧人物位置明显变化即违规。"
+      },
+      {
+        "id": "C26",
+        "kind": "forbid",
+        "type": "text",
+        "statement": "不得出现额外画面文字或水印",
+        "evidence": "额外画面文字、水印",
+        "severity": "major",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外画面文字、水印"
+        },
+        "verification_hint": "画面出现非字幕的文字或水印即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "“背景音乐音量：-40db”与“禁止出现背景音乐”是否矛盾？",
+        "assumption": "按禁止背景音乐处理，-40db视为静音阈值，不要求存在音乐。",
+        "evidence": "无背景音乐，背景音乐音量：-40db，禁止出现背景音乐禁止BGM"
+      },
+      {
+        "question": "“禁止出现音效”与“保留真实环境音”的边界如何界定？",
+        "assumption": "环境底噪/室内自然声允许，拟音与合成特效声禁止。",
+        "evidence": "禁止出现音效，但需要保留真实环境音"
+      },
+      {
+        "question": "“画面右侧虚化人物”是否需作为角色出现？",
+        "assumption": "仅要求其位置不变且保持虚化，不单独作为角色约束。",
+        "evidence": "画面右侧虚化人物的位置不变"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "MoMo",
+        "count": null,
+        "aliases": [
+          "MOMO"
+        ],
+        "constraint_id": "C06",
+        "severity": "critical"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "像。很像咪。",
+        "speaker": "MoMo",
+        "shot": 2,
+        "constraint_id": "C16",
+        "severity": "critical",
+        "evidence": "说[MOMO音色10S]：“像。很像咪。”",
+        "dialogue_type": "line"
+      }
+    ],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": true,
+      "narration": false,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "额外音效",
+      "额外的猫 / 同主体重复",
+      "额外肢体、爪子畸形",
+      "张嘴资产",
+      "位置跳变或瞬移",
+      "走出桌面、爪子悬空",
+      "毛色、项圈、吊坠改变",
+      "夸张歪头、夸张张嘴",
+      "构图或人物位置改变",
+      "额外画面文字、水印"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-1s",
+        "start": 0.0,
+        "end": 1.0,
+        "description": "特写MoMo从桌边跳上桌面，四爪落在画纸旁，动作轻快自然。",
+        "evidence": "镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。"
+      },
+      {
+        "index": 2,
+        "time_range": "1-6s",
+        "start": 1.0,
+        "end": 6.0,
+        "description": "切图1镜别与构图，MoMo沿桌面走到图2标记位置坐下，面向右侧虚化人物，歪头说“像。很像咪。”，最后停在图2坐姿与构图。",
+        "evidence": "镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "MoMo"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外音效",
+        "额外的猫 / 同主体重复",
+        "额外肢体、爪子畸形",
+        "张嘴资产",
+        "位置跳变或瞬移",
+        "走出桌面、爪子悬空",
+        "毛色、项圈、吊坠改变",
+        "夸张歪头、夸张张嘴",
+        "构图或人物位置改变",
+        "额外画面文字、水印"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头01｜0—1s\n\n特写MoMo从桌边跳上桌面，四爪稳稳落在画纸旁边，动作轻快自然。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头02｜1—6s\n\n切图1的镜别和构图，保持桌面、画纸及画面右侧虚化人物的位置不变。MoMo从图1的位置沿桌面走到图2标记的位置，平稳坐下，身体朝向画面右侧的人。它看着对方，轻轻歪头，带一点讨喜的神情，说[MOMO音色10S]：“像。很像咪。”",
+          "lines": [
+            {
+              "text": "像。很像咪。",
+              "speaker": "MoMo",
+              "shot": 2
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "像。很像咪。",
+          "speaker": "MoMo",
+          "shot": 2,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "说[MOMO音色10S]：“像。很像咪。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3247,
+      "completion_tokens": 2908,
+      "total_tokens": 6155,
+      "prompt_cache_hit_tokens": 2688,
+      "prompt_cache_miss_tokens": 559
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:32:32.744870+00:00"
+  }
+}

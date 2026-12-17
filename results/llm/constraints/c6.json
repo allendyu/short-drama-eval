@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c6",
+  "prompt_sha256": "659047e1806d66df89ba4b646aac42f35d99abb9d39fc8836885ae36950d2b5a",
+  "prompt": "对白用重庆话\n\n严禁出现字幕\n\n超写实真人电影感短剧风格，现实照片拍摄，要求空间透视合理。真实景深，空气透视。禁止柔光，禁止平面光，禁止磨皮，要求真实光源，真实物理光照\n\n\n\n最高优先级：禁止出现后期音乐及音效\n\n第二优先级：禁止人物表情夸张。\n\n\n\n人脸严格参考\n\n李菊洪：[李菊洪4岁阶段头部]\n\n身体严格参考\n\n李菊洪：[李菊洪4岁阶段身体]\n\n[农村土路、田地、农忙环境]为场景\n\n\n\n0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。\n\n节奏： 手持晃动保持轻微，不做无意义摇晃\n\n声音： 田野环境声、农忙声、儿童活动声。\n\n转场： 硬切特写。\n\n\n\n0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。\n\n运镜： 轻微跟随，不改变跳跃方向。\n\n声音： 脚步落地声、石子与泥土接触声。\n\n转场： 硬切中景。\n\n\n\n0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。\n\n运镜： 固定机位，不追加推拉。\n\n声音： 保留现场环境声。\n\n转场： 台词直接接入。\n\n\n\n0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。\n\n声音节奏： 正常儿童语速，不能抢拍；台词说完留出自然停顿。\n\n台词要求： 只使用这一句，不增加旁白和其他对白。\n\n转场： 台词结束后硬切前景跟拍特写。\n\n\n\n0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。\n\n运镜： 前景跟拍特写，运动方向保持明确。\n\n声音： 大货车轰鸣声快速增强，压过部分环境声。\n\n转场： 硬切全景。\n\n\n\n0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。\n\n景别： 全景。\n\n构图： 大货车与小菊洪同时处在同一空间关系中，明确两者距离和危险关系，但不展示碰撞。\n\n运镜： 画面猛地一晃，保持冲击感，不补拍撞击细节。\n\n声音： 刺耳的喇叭声、刹车声替代被撞声音。\n\n转场： 黑屏硬切特写。\n\n\n\n0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。\n\n运镜： 低机位跟随石子，完整记录两圈滚动。\n\n声音： 石子落地声、滚动声延续；不新增台词。",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c6",
+    "prompt_sha256": "659047e1806d66df89ba4b646aac42f35d99abb9d39fc8836885ae36950d2b5a",
+    "summary": "黑白超写实真人短剧片段：农忙土路边小菊洪与小伙伴跳房子，小菊洪用重庆话喊出唯一台词，随后大货车快速驶过、画面晃动黑屏以喇叭刹车声替代撞击，最后石子滚落土路。全片无字幕、无后期音乐音效、无旁白与其他对白，禁止夸张表情与柔光平面光磨皮。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0:00-0.5s",
+        "start": 0.0,
+        "end": 0.5,
+        "description": "黑白中景手持晃动：农忙时节大人们在远处田里收庄稼，土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子",
+        "evidence": "0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。"
+      },
+      {
+        "index": 2,
+        "time_range": "0.5-0:03",
+        "start": 0.5,
+        "end": 3.0,
+        "description": "手持晃动特写：小菊洪单脚一蹦一蹦跳到最后一格，画面集中在脚步、石子格和身体下半部分",
+        "evidence": "0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。"
+      },
+      {
+        "index": 3,
+        "time_range": "0:03-0:04",
+        "start": 3.0,
+        "end": 4.0,
+        "description": "手持晃动中景：小菊洪位于画面中央，张开双手得意地转身，转身动作完整结束",
+        "evidence": "0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。"
+      },
+      {
+        "index": 4,
+        "time_range": "0:04-0:06",
+        "start": 4.0,
+        "end": 6.0,
+        "description": "中景保持：小菊洪奶声奶气说出唯一台词，人物上半身和张开的双手完整入画",
+        "evidence": "0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。"
+      },
+      {
+        "index": 5,
+        "time_range": "0:07-0:09",
+        "start": 7.0,
+        "end": 9.0,
+        "description": "前景跟拍特写：大货车轰鸣快速行驶通过画面空间",
+        "evidence": "0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。"
+      },
+      {
+        "index": 6,
+        "time_range": "0:09-0:11",
+        "start": 9.0,
+        "end": 11.0,
+        "description": "全景：大货车与小菊洪同处一空间，画面猛地一晃黑屏，以刺耳喇叭声、刹车声替代被撞声音，不展示碰撞",
+        "evidence": "0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。"
+      },
+      {
+        "index": 7,
+        "time_range": "0:11-0:12",
+        "start": 11.0,
+        "end": 12.0,
+        "description": "低机位跟随特写：石子从她手里滑落，在土路上骨碌碌滚了两圈",
+        "evidence": "0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "style",
+        "type": "dialect",
+        "statement": "对白使用重庆话",
+        "evidence": "对白用重庆话",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "dialect": "重庆话"
+        },
+        "verification_hint": "听小菊洪台词是否为重庆话口音；若为普通话或其他方言即违规，需人耳复核。"
+      },
+      {
+        "id": "C02",
+        "kind": "forbid",
+        "type": "subtitle",
+        "statement": "画面不得出现任何字幕",
+        "evidence": "严禁出现字幕",
+        "severity": "critical",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "画面任意位置出现可读字幕文字即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体为超写实真人电影感短剧风格，现实照片拍摄质感，空间透视合理，真实景深与空气透视",
+        "evidence": "超写实真人电影感短剧风格，现实照片拍摄，要求空间透视合理。真实景深，空气透视。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "超写实真人电影感短剧风格，现实照片拍摄质感，空间透视合理，真实景深与空气透视"
+        },
+        "verification_hint": "检查画面是否呈现真人实拍质感、透视与景深自然；明显动画化、CG感或透视失真即违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止柔光效果",
+        "evidence": "禁止柔光",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "柔光/柔焦光晕效果"
+        },
+        "verification_hint": "画面出现明显柔光、光晕或柔焦美化即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止平面光",
+        "evidence": "禁止平面光",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "平面光/无立体感打光"
+        },
+        "verification_hint": "画面光照呈均匀平面、缺乏立体明暗即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止磨皮",
+        "evidence": "禁止磨皮",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "磨皮/皮肤过度平滑"
+        },
+        "verification_hint": "人物皮肤呈明显磨皮平滑、失去纹理即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "style",
+        "type": "lighting",
+        "statement": "使用真实光源与真实物理光照",
+        "evidence": "要求真实光源，真实物理光照",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "真实光源、真实物理光照"
+        },
+        "verification_hint": "检查光照方向与阴影是否符合自然物理规律；明显虚假打光即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "禁止出现后期音乐",
+        "evidence": "最高优先级：禁止出现后期音乐及音效",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "音轨中出现任何配乐/背景音乐即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "forbid",
+        "type": "effect",
+        "statement": "禁止出现后期音效",
+        "evidence": "最高优先级：禁止出现后期音乐及音效",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "后期添加的音效"
+        },
+        "verification_hint": "出现非现场录制的后期音效即违规；现场环境声、喇叭刹车声等提示词要求的声音不算。"
+      },
+      {
+        "id": "C10",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "禁止人物表情夸张",
+        "evidence": "第二优先级：禁止人物表情夸张。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "夸张的人物表情"
+        },
+        "verification_hint": "人物出现明显夸张、卡通化表情即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现小菊洪，人脸严格参考[李菊洪4岁阶段头部]",
+        "evidence": "人脸严格参考\n\n李菊洪：[李菊洪4岁阶段头部]",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "小菊洪",
+          "aliases": [
+            "李菊洪"
+          ]
+        },
+        "verification_hint": "确认小菊洪出现且面部与参考头部一致；缺失或明显不符即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "character",
+        "statement": "小菊洪身体严格参考[李菊洪4岁阶段身体]",
+        "evidence": "身体严格参考\n\n李菊洪：[李菊洪4岁阶段身体]",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "小菊洪",
+          "aliases": [
+            "李菊洪"
+          ]
+        },
+        "verification_hint": "确认小菊洪身体形态与参考身体一致；明显不符即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景为农村土路、田地、农忙环境",
+        "evidence": "[农村土路、田地、农忙环境]为场景",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "农村土路、田地、农忙环境"
+        },
+        "verification_hint": "画面场景应为农村土路与田地农忙环境；明显不符即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "style",
+        "type": "black_and_white",
+        "statement": "画面为黑白质感",
+        "evidence": "画面： 黑白质感。",
+        "severity": "critical",
+        "detector": "style_bw",
+        "auto_checkable": true,
+        "params": {
+          "value": true
+        },
+        "verification_hint": "画面出现明显彩色即违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头1为中景，手持晃动",
+        "evidence": "景别： 中景。\n\n运镜： 手持晃动。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中景，手持晃动"
+        },
+        "verification_hint": "确认0-0.5s为手持晃动中景；景别或运镜明显不符即违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "must",
+        "type": "action",
+        "statement": "大人们在远处田里收庄稼，小菊洪和小伙伴在土路边用石子画格子跳房子",
+        "evidence": "农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "大人们、小菊洪和小伙伴",
+          "description": "远处田里收庄稼；土路边用石子画格子跳房子"
+        },
+        "verification_hint": "确认远处农忙人群与土路边跳房子活动同时可见；缺失即违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "must",
+        "type": "audio",
+        "statement": "镜头1出现田野环境声、农忙声、儿童活动声",
+        "evidence": "声音： 田野环境声、农忙声、儿童活动声。",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "田野环境声、农忙声、儿童活动声"
+        },
+        "verification_hint": "确认音轨含田野环境声、农忙声与儿童活动声；缺失即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头2为特写，轻微跟随且不改变跳跃方向",
+        "evidence": "景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。\n\n运镜： 轻微跟随，不改变跳跃方向。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "特写，轻微跟随，不改变跳跃方向"
+        },
+        "verification_hint": "确认0.5-3s为特写并轻微跟随跳跃方向；明显不符即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "must",
+        "type": "action",
+        "statement": "小菊洪单脚一蹦一蹦跳到最后一格",
+        "evidence": "她单脚一蹦一蹦跳到最后一格。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "小菊洪",
+          "description": "单脚一蹦一蹦跳到最后一格"
+        },
+        "verification_hint": "确认单脚跳跃动作与最后一格落点；缺失即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "must",
+        "type": "audio",
+        "statement": "镜头2出现脚步落地声、石子与泥土接触声",
+        "evidence": "声音： 脚步落地声、石子与泥土接触声。",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "脚步落地声、石子与泥土接触声"
+        },
+        "verification_hint": "确认音轨含脚步落地声与石子泥土接触声；缺失即违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "must",
+        "type": "action",
+        "statement": "小菊洪张开双手得意地转身，转身动作完整结束",
+        "evidence": "张开双手，得意地转身。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "小菊洪",
+          "description": "张开双手得意转身，动作完整结束"
+        },
+        "verification_hint": "确认张开双手转身且动作完整；缺失或截断即违规。"
+      },
+      {
+        "id": "C22",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头3为固定机位中景，不追加推拉",
+        "evidence": "景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。\n\n运镜： 固定机位，不追加推拉。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "固定机位中景，不追加推拉"
+        },
+        "verification_hint": "确认3-4s为固定机位中景且无推拉；明显不符即违规。"
+      },
+      {
+        "id": "C23",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "小菊洪奶声奶气说出“我跳得最远！”",
+        "evidence": "小菊洪（奶声奶气）：“我跳得最远！”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 4,
+          "speaker": "小菊洪",
+          "text": "我跳得最远！"
+        },
+        "verification_hint": "台词缺失、错位或被改成其他内容即违规；语速正常儿童语速，不抢拍。"
+      },
+      {
+        "id": "C24",
+        "kind": "forbid",
+        "type": "narration",
+        "statement": "不得增加旁白",
+        "evidence": "只使用这一句，不增加旁白和其他对白。",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "出现旁白或画外叙述人声即违规。"
+      },
+      {
+        "id": "C25",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "不得增加除“我跳得最远！”之外的其他对白",
+        "evidence": "只使用这一句，不增加旁白和其他对白。",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外对白"
+        },
+        "verification_hint": "出现其他角色台词或额外对白即违规。"
+      },
+      {
+        "id": "C26",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头4保持中景，人物上半身和张开的双手完整入画",
+        "evidence": "景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中景，上半身与张开的双手完整入画"
+        },
+        "verification_hint": "确认4-6s中景且上半身与双手完整；明显不符即违规。"
+      },
+      {
+        "id": "C27",
+        "kind": "must",
+        "type": "action",
+        "statement": "大货车快速行驶，位于画面前景快速通过画面空间",
+        "evidence": "画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "大货车",
+          "description": "前景快速行驶通过画面"
+        },
+        "verification_hint": "确认7-9s大货车在前景快速通过；缺失即违规。"
+      },
+      {
+        "id": "C28",
+        "kind": "must",
+        "type": "audio",
+        "statement": "镜头5出现大货车轰鸣声并快速增强，压过部分环境声",
+        "evidence": "声音： 大货车轰鸣声快速增强，压过部分环境声。",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "大货车轰鸣声快速增强，压过部分环境声"
+        },
+        "verification_hint": "确认轰鸣声存在且增强；缺失或未增强即违规。"
+      },
+      {
+        "id": "C29",
+        "kind": "forbid",
+        "type": "negative_scene",
+        "statement": "不得展示大货车撞到小菊洪的碰撞镜头",
+        "evidence": "不给被撞的镜头",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "大货车撞击小菊洪的碰撞画面"
+        },
+        "verification_hint": "出现碰撞瞬间或撞击细节画面即违规。"
+      },
+      {
+        "id": "C30",
+        "kind": "must",
+        "type": "effect",
+        "statement": "镜头6画面猛地一晃并黑屏",
+        "evidence": "画面猛地一晃黑屏",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "画面猛地一晃后黑屏"
+        },
+        "verification_hint": "确认9-11s出现画面晃动与黑屏；缺失即违规。"
+      },
+      {
+        "id": "C31",
+        "kind": "must",
+        "type": "audio",
+        "statement": "以刺耳的喇叭声、刹车声替代被撞声音",
+        "evidence": "声音： 刺耳的喇叭声、刹车声替代被撞声音。",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "刺耳喇叭声、刹车声"
+        },
+        "verification_hint": "确认音轨含刺耳喇叭声与刹车声；缺失即违规。"
+      },
+      {
+        "id": "C32",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头6为全景，大货车与小菊洪同时处于同一空间关系中",
+        "evidence": "景别： 全景。\n\n构图： 大货车与小菊洪同时处在同一空间关系中，明确两者距离和危险关系，但不展示碰撞。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "全景，大货车与小菊洪同处一空间"
+        },
+        "verification_hint": "确认9-11s全景中两者同时可见且距离关系明确；缺失即违规。"
+      },
+      {
+        "id": "C33",
+        "kind": "must",
+        "type": "action",
+        "statement": "石子从她手里滑落，在土路上骨碌碌滚了两圈",
+        "evidence": "画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "石子",
+          "description": "从手里滑落并在土路上滚两圈"
+        },
+        "verification_hint": "确认石子滑落并沿土路滚动约两圈；缺失即违规。"
+      },
+      {
+        "id": "C34",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头7为低机位跟随石子的特写",
+        "evidence": "景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。\n\n运镜： 低机位跟随石子，完整记录两圈滚动。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "低机位跟随石子特写"
+        },
+        "verification_hint": "确认11-12s为低机位跟随特写；明显不符即违规。"
+      },
+      {
+        "id": "C35",
+        "kind": "must",
+        "type": "audio",
+        "statement": "镜头7出现石子落地声与滚动声",
+        "evidence": "声音： 石子落地声、滚动声延续；不新增台词。",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "石子落地声、滚动声"
+        },
+        "verification_hint": "确认音轨含石子落地与滚动声；缺失即违规。"
+      },
+      {
+        "id": "C36",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "镜头7不得新增台词",
+        "evidence": "不新增台词。",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "description": "新增台词"
+        },
+        "verification_hint": "11-12s出现任何新台词即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "0:06-0:07 之间无分镜描述，是否为空档或转场时间？",
+        "assumption": "视为镜头4到镜头5之间的转场间隙，不单独设镜头。",
+        "evidence": "0:04-0:06（手持晃动）"
+      },
+      {
+        "question": "“大货车和小菊洪产生关联”是否要求小菊洪在镜头6全景中可见？",
+        "assumption": "按构图描述要求两者同时可见。",
+        "evidence": "大货车与小菊洪同时处在同一空间关系中"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "小菊洪",
+        "count": null,
+        "aliases": [
+          "李菊洪"
+        ],
+        "constraint_id": "C11",
+        "severity": "critical"
+      },
+      {
+        "name": "小菊洪",
+        "count": null,
+        "aliases": [
+          "李菊洪"
+        ],
+        "constraint_id": "C12",
+        "severity": "major"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "我跳得最远！",
+        "speaker": "小菊洪",
+        "shot": 4,
+        "constraint_id": "C23",
+        "severity": "critical",
+        "evidence": "小菊洪（奶声奶气）：“我跳得最远！”",
+        "dialogue_type": "line"
+      }
+    ],
+    "style": {
+      "black_and_white": true,
+      "dialect": "重庆话",
+      "visual_styles": [
+        "超写实真人电影感短剧风格，现实照片拍摄质感，空间透视合理，真实景深与空气透视"
+      ],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": true,
+      "narration": true,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "柔光/柔焦光晕效果",
+      "平面光/无立体感打光",
+      "磨皮/皮肤过度平滑",
+      "后期添加的音效",
+      "夸张的人物表情",
+      "额外对白",
+      "大货车撞击小菊洪的碰撞画面",
+      "新增台词"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0:00-0.5s",
+        "start": 0.0,
+        "end": 0.5,
+        "description": "黑白中景手持晃动：农忙时节大人们在远处田里收庄稼，土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子",
+        "evidence": "0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。"
+      },
+      {
+        "index": 2,
+        "time_range": "0.5-0:03",
+        "start": 0.5,
+        "end": 3.0,
+        "description": "手持晃动特写：小菊洪单脚一蹦一蹦跳到最后一格，画面集中在脚步、石子格和身体下半部分",
+        "evidence": "0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。"
+      },
+      {
+        "index": 3,
+        "time_range": "0:03-0:04",
+        "start": 3.0,
+        "end": 4.0,
+        "description": "手持晃动中景：小菊洪位于画面中央，张开双手得意地转身，转身动作完整结束",
+        "evidence": "0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。"
+      },
+      {
+        "index": 4,
+        "time_range": "0:04-0:06",
+        "start": 4.0,
+        "end": 6.0,
+        "description": "中景保持：小菊洪奶声奶气说出唯一台词，人物上半身和张开的双手完整入画",
+        "evidence": "0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。"
+      },
+      {
+        "index": 5,
+        "time_range": "0:07-0:09",
+        "start": 7.0,
+        "end": 9.0,
+        "description": "前景跟拍特写：大货车轰鸣快速行驶通过画面空间",
+        "evidence": "0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。"
+      },
+      {
+        "index": 6,
+        "time_range": "0:09-0:11",
+        "start": 9.0,
+        "end": 11.0,
+        "description": "全景：大货车与小菊洪同处一空间，画面猛地一晃黑屏，以刺耳喇叭声、刹车声替代被撞声音，不展示碰撞",
+        "evidence": "0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。"
+      },
+      {
+        "index": 7,
+        "time_range": "0:11-0:12",
+        "start": 11.0,
+        "end": 12.0,
+        "description": "低机位跟随特写：石子从她手里滑落，在土路上骨碌碌滚了两圈",
+        "evidence": "0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "小菊洪"
+      ],
+      "crowd": false,
+      "bw": true,
+      "dialect": "重庆话",
+      "forbid": {
+        "subtitle": true,
+        "narration": true,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "柔光/柔焦光晕效果",
+        "平面光/无立体感打光",
+        "磨皮/皮肤过度平滑",
+        "后期添加的音效",
+        "夸张的人物表情",
+        "额外对白",
+        "大货车撞击小菊洪的碰撞画面",
+        "新增台词"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "0:00-0.5秒\n\n画面： 黑白质感。\n\n景别： 中景。\n\n运镜： 手持晃动。\n\n构图： 农忙时节，大人们在远处田里收庄稼。土路位于画面中部，小菊洪和小伙伴在土路边用石子画格子跳房子。",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "0.5-0:03（手持晃动）\n\n画面： 她单脚一蹦一蹦跳到最后一格。\n\n景别： 特写。\n\n构图： 画面集中在脚步、石子格和身体下半部分，保留跳房子的动作节奏。",
+          "lines": []
+        },
+        {
+          "idx": 3,
+          "text": "0:03-0:04（手持晃动）\n\n画面： 张开双手，得意地转身。\n\n景别： 中景。\n\n构图： 小菊洪位于画面中央，双手张开，转身动作完整结束。",
+          "lines": []
+        },
+        {
+          "idx": 4,
+          "text": "0:04-0:06（手持晃动）\n\n小菊洪（奶声奶气）：“我跳得最远！”\n\n景别： 中景保持。\n\n构图： 人物上半身和张开的双手完整入画。",
+          "lines": [
+            {
+              "text": "我跳得最远！",
+              "speaker": "小菊洪",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "0:07-0:09（手持晃动）\n\n画面： 大货车的轰鸣声，快速行驶中。\n\n景别： 特写。\n\n构图： 大货车位于画面前景，快速通过画面空间。",
+          "lines": []
+        },
+        {
+          "idx": 6,
+          "text": "0:09-0:11（手持晃动）\n\n画面： 大货车和小菊洪产生关联，不给被撞的镜头，画面猛地一晃黑屏用声音刺耳的喇叭声、刹车声被撞声音代替。",
+          "lines": []
+        },
+        {
+          "idx": 7,
+          "text": "0:11-0:12\n\n画面： 石子从她手里滑落，在土路上骨碌碌滚了两圈。\n\n景别： 特写。\n\n构图： 石子从画面上方落入土路，沿地面连续滚动。",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "我跳得最远！",
+          "speaker": "小菊洪",
+          "shot": 4,
+          "constraint_id": "C23",
+          "severity": "critical",
+          "evidence": "小菊洪（奶声奶气）：“我跳得最远！”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 13088,
+      "completion_tokens": 9316,
+      "total_tokens": 22404,
+      "prompt_cache_hit_tokens": 10112,
+      "prompt_cache_miss_tokens": 2976
+    },
+    "attempts": 2,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:35:18.975024+00:00"
+  }
+}

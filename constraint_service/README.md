@@ -6,7 +6,7 @@
 - 兼容 OpenAI / DeepSeek / OpenRouter / vLLM 等兼容服务（默认带 `response_format={"type":"json_object"}`，服务不支持时自动降级）；
 - 输出经过 **Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查**，失败自动让模型修复（默认 2 次）；
 - 确定性代码派生 `derived.v4_spec`，可后续接现有 v4 评分器；
-- 附本地 mock OpenAI 服务与 18 个自动化测试，**无需真实 API Key 即可跑通全链路**。
+- 附本地 mock OpenAI 服务与 20 个自动化测试，**无需真实 API Key 即可跑通全链路**。
 
 > 关于“LLM 只解析，还是也参与打分/汇总/修改意见”的取舍，见 [docs/LLM参与边界分析.md](../docs/LLM参与边界分析.md)。
 
@@ -157,7 +157,7 @@ python -m constraint_service schema --out constraint_service/schema/constraint_m
 | `OPENAI_TIMEOUT` | `120` | 单次 HTTP 超时（秒） |
 | `OPENAI_MAX_RETRIES` | `2` | 429/5xx/网络错误重试次数 |
 | `OPENAI_TEMPERATURE` | `0.1` | 解析约束建议低温；可设 `none` 省略 |
-| `OPENAI_MAX_TOKENS` | `4096` | 输出上限；复杂提示词可调大 |
+| `OPENAI_MAX_TOKENS` | `8192` | 输出上限；复杂提示词可调大，过小可能截断 |
 | `OPENAI_JSON_MODE` | `auto` | `auto`：带 `json_object`，不支持自动降级；`json_object` 强制；`none` 不带 |
 | `CONSTRAINT_OUT_DIR` | `<repo>/constraints` | 输出目录 |
 | `CONSTRAINT_PROMPT_ROOT` | `<repo>/data/prompts` | `build-all` / `build-case` 的提示词根目录 |
@@ -297,7 +297,7 @@ python -m constraint_service schema --out constraint_service/schema/constraint_m
 python -m unittest constraint_service.tests.test_constraint_service -v
 ```
 
-当前 **18 / 18 通过**，覆盖：
+当前 **20 / 20 通过**，覆盖：
 
 - schema / 派生 / 证据校验 / kind-type 校验 / 台词镜头引用；
 - 正常构建与落盘、证据修复、非法 JSON 修复、非法 schema 修复、修复耗尽后报错、`response_format` 自动降级；
@@ -312,13 +312,22 @@ python constraint_service/tests/mock_openai_server.py --port 8765
 
 mock 场景（通过请求 `model` 切换）：`mock-ok`、`mock-repair`、`mock-invalid-json`、`mock-invalid-schema`、`mock-bad`、`mock-format-fallback`。
 
+### 真实 API 复跑（2026-12-17）
+
+已用 `deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议）跑通 10 条提示词：
+
+- 10/10 成功，schema + 证据逐字校验通过；合计 87,699 tokens；c6、c9 各触发 1 次自动修复；
+- 产物在 [results/llm/constraints/](../results/llm/constraints/)；
+- 接入评分后的结果与差异见 [docs/LLM接入复跑记录.md](../docs/LLM接入复跑记录.md)；
+- 本轮根据真实输出做了两处提示词/校验收紧：背景同伴不再算 `crowd_allowed`（c6 修复）；单数主体补 `forbid/extra_character`（c2/c3/c4/c7/c8/c9 等生效）。
+
 ---
 
 ## 7. 已知边界
 
-- **尚无真实模型输出**：本机没有可用的 API Key，当前全链路用 mock 验证；接入真实 Key 后，建议先跑 10 条提示词并人工抽检 2–3 条（特别是 c0/c2/c5/c8 这类长提示词/人群/多镜头）。
+- **真实输出仍需人工抽检**：10 条真实提示词已跑出，但 LLM 仍可能漏约束/错分严重级别（如 c0 只给“运输使”补了唯一性约束；c6 的 `crowd` 首轮判错已通过校验修复）；正式使用前建议人工过一遍约束模型。
 - **证据校验防的是“编造原文”，不是“理解错误”**：LLM 仍可能漏约束、错分 kind/severity、把动作当台词；需要人工确认或二次评审。
 - **对每条提示词独立生成**：不做跨提示词模板复用；如果提示词风格高度同质，可按需缓存/共享，但本版未做。
-- **长提示词**：`OPENAI_MAX_TOKENS=4096` 对 c1/c3 这类 1500–2700 字提示词可能偏紧，截断会报错；可调大到 6000–8192。
-- **v4 主评分尚未接入**：`derived.v4_spec` 已生成，但 `code/v4_score.py` 仍走正则解析；接入时建议保留规则解析作兜底/对照，并重跑 16 条校准。
+- **长提示词**：默认 `OPENAI_MAX_TOKENS=8192`；c1/c3 这类 1500–2700 字提示词输出较长，调小可能被截断报错。
+- **v4 已接入但只消费 v4_spec 子集**：`code/v4_score.py` 支持 `V4_CONSTRAINTS_DIR` 读取 `derived.v4_spec`；但 v4 自动判定器仍只执行台词/字幕/人脸/黑白等，`vlm/manual` 约束（负向画面、特效、方言、同主体重复）尚未自动执行，仍需人工复核项或下一步的 VLM/LLM 语义判定器。规则解析仍保留为兜底与基线对照。
 - **服务鉴权**：无内置鉴权，仅用于本机/内网；对外部署请加网关。

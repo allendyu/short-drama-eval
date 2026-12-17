@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c9",
+  "prompt_sha256": "528f610ec4b1a4128aa2e893f7c62b6d93e2b09ada2f3ec2ab19ad09ee811edd",
+  "prompt": "严格按照图一，固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色，不要生成背景音乐",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c9",
+    "prompt_sha256": "528f610ec4b1a4128aa2e893f7c62b6d93e2b09ada2f3ec2ab19ad09ee811edd",
+    "summary": "固定镜头下，白衣小孩低头看地上的糖果，黑衣小孩身体微动且不转动风筝卷轴，糖果突然变灰，无背景音乐。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "固定镜头：白衣小孩微微低头望向地上的糖果，黑衣小孩身体微微动，风筝卷轴不转动，糖果突然变成灰色。",
+        "evidence": "固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "must",
+        "type": "other",
+        "statement": "画面构图与角色造型需严格参照图一",
+        "evidence": "严格按照图一",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "画面构图与角色造型需严格参照图一"
+        },
+        "verification_hint": "将成片关键帧与图一比对，构图、角色服装颜色与造型明显不符即违规；轻微差异需人工确认。"
+      },
+      {
+        "id": "C02",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头为固定镜头，机位不移动",
+        "evidence": "固定镜头",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "固定镜头，机位不移动"
+        },
+        "verification_hint": "观察全片画面，出现明显推拉摇移或机位变化即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现白色衣服小孩",
+        "evidence": "白色衣服小孩",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "白色衣服小孩"
+        },
+        "verification_hint": "确认白衣小孩作为主要角色出现；未出现即违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "must",
+        "type": "action",
+        "statement": "白色衣服小孩微微低下头望向地上的糖果",
+        "evidence": "白色衣服小孩微微低下头望向地上的糖果",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "白色衣服小孩",
+          "description": "微微低下头望向地上的糖果"
+        },
+        "verification_hint": "确认白衣小孩有低头并朝地上糖果方向看的动作；完全无低头或视线明显不朝糖果即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现黑色衣服小孩",
+        "evidence": "黑色衣服小孩",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "黑色衣服小孩"
+        },
+        "verification_hint": "确认黑衣小孩作为主要角色出现；未出现即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "action",
+        "statement": "黑色衣服小孩身体微微动",
+        "evidence": "黑色衣服小孩身体微微动",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "黑色衣服小孩",
+          "description": "身体微微动"
+        },
+        "verification_hint": "确认黑衣小孩身体有轻微动作；完全静止或动作幅度明显过大需人工确认。"
+      },
+      {
+        "id": "C07",
+        "kind": "forbid",
+        "type": "other",
+        "statement": "不得转动风筝卷轴",
+        "evidence": "不要转动风筝卷轴",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "转动风筝卷轴"
+        },
+        "verification_hint": "观察风筝卷轴，出现明显转动或卷绕动作即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面中出现地上的糖果",
+        "evidence": "地上的糖果",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "地上的糖果"
+        },
+        "verification_hint": "确认地面有糖果道具；未出现即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "effect",
+        "statement": "地上的糖果突然变成灰色",
+        "evidence": "地上的糖果突然变成灰色",
+        "severity": "critical",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "地上的糖果突然变成灰色"
+        },
+        "verification_hint": "确认糖果在镜头内由原色突变为灰色；未变灰或变化不明显即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "不得生成背景音乐",
+        "evidence": "不要生成背景音乐",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "检测音轨，出现背景音乐或配乐即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的白色衣服小孩或同主体重复",
+        "evidence": "白色衣服小孩",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的白色衣服小孩 / 同主体重复"
+        },
+        "verification_hint": "确认画面中只有一个白衣小孩；出现同脸同主体重复即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的黑色衣服小孩或同主体重复",
+        "evidence": "黑色衣服小孩",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的黑色衣服小孩 / 同主体重复"
+        },
+        "verification_hint": "确认画面中只有一个黑衣小孩；出现同脸同主体重复即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "“严格按照图一”中的图一未随提示词提供，无法确定具体构图与角色造型。",
+        "assumption": "按提示词要求，成片需与图一保持一致；验收时需人工提供图一进行比对。",
+        "evidence": "严格按照图一"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "白色衣服小孩",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C03",
+        "severity": "critical"
+      },
+      {
+        "name": "黑色衣服小孩",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C05",
+        "severity": "critical"
+      }
+    ],
+    "dialogue": [],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": false,
+      "narration": false,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "转动风筝卷轴",
+      "额外的白色衣服小孩 / 同主体重复",
+      "额外的黑色衣服小孩 / 同主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "固定镜头：白衣小孩微微低头望向地上的糖果，黑衣小孩身体微微动，风筝卷轴不转动，糖果突然变成灰色。",
+        "evidence": "固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "白色衣服小孩",
+        "黑色衣服小孩"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "转动风筝卷轴",
+        "额外的白色衣服小孩 / 同主体重复",
+        "额外的黑色衣服小孩 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "固定镜头，白色衣服小孩微微低下头望向地上的糖果，黑色衣服小孩身体微微动，不要转动风筝卷轴，地上的糖果突然变成灰色",
+          "lines": []
+        }
+      ],
+      "dialogue": [],
+      "has_dialogue": false
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 7391,
+      "completion_tokens": 2402,
+      "total_tokens": 9793,
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 607
+    },
+    "attempts": 2,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:32:56.619479+00:00"
+  }
+}

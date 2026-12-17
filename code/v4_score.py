@@ -131,9 +131,25 @@ def extract_audio(path):
 def transcribe(path):
     wav = extract_audio(path)
     segs = []
+    # 可选缓存：同一 wav 在同一模型/温度设置下复用转写，保证 baseline 与 LLM 约束两次评分使用同一份 ASR
+    cache = wav.with_suffix(".asr.json")
+    cache_key = "small/t0.0/b1"
+    if cache.exists() and wav.exists() and cache.stat().st_mtime >= wav.stat().st_mtime:
+        try:
+            data = json.loads(cache.read_text(encoding="utf-8"))
+            if data.get("key") == cache_key:
+                return [tuple(x) for x in data.get("segs", [])]
+        except Exception:
+            pass
     if wav.exists() and wav.stat().st_size > 2000:
-        s, info = WM.transcribe(str(wav), vad_filter=True, beam_size=1)
+        # 固定 temperature=0 / 不做条件续写，避免 Whisper 偶发回退导致同一视频重跑结果漂移
+        s, info = WM.transcribe(str(wav), vad_filter=True, beam_size=1,
+                                temperature=0.0, condition_on_previous_text=False)
         segs = [(float(x.start), float(x.end), x.text.strip()) for x in s if x.text.strip()]
+        try:
+            cache.write_text(json.dumps({"key": cache_key, "segs": segs}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
     return segs
 
 def dnorm(s):
@@ -326,13 +342,27 @@ def verdict(b, crit, major, minor):
 
 items = []
 only = sorted(x.strip() for x in os.environ.get("ONLY_CASES", "").split(",") if x.strip())
+constraints_dir = os.environ.get("V4_CONSTRAINTS_DIR") or ""
+no_manual = os.environ.get("V4_NO_MANUAL", "").strip().lower() in ("1", "true", "yes")
 for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(p.name[1:])):
     if only and case.name not in only:
         continue
     prompt = (case / "prompt.txt").read_text(encoding="utf-8", errors="ignore")
-    spec = parse_prompt(prompt, MAN.get(case.name, []))
+    spec_source = "rules"
+    spec = None
+    if constraints_dir:
+        cpath = pathlib.Path(constraints_dir) / f"{case.name}.json"
+        if cpath.exists():
+            artifact = json.loads(cpath.read_text(encoding="utf-8-sig"))
+            spec = artifact["derived"]["v4_spec"]
+            spec_source = "llm"
+        else:
+            print("WARN no constraint file:", cpath, flush=True)
+    if spec is None:
+        spec = parse_prompt(prompt, MAN.get(case.name, []))
     print("SPEC", case.name, spec["chars"], "crowd", spec["crowd"], "bw", spec["bw"],
-          "sub_forbid", spec["forbid"]["subtitle"], "lines", len(spec["dialogue"]), flush=True)
+          "sub_forbid", spec["forbid"]["subtitle"], "lines", len(spec["dialogue"]),
+          "src", spec_source, flush=True)
     for v in sorted(case.glob("v*.mp4")):
         key = f"{case.name}_{v.stem}"
         segs = transcribe(v)
@@ -362,12 +392,13 @@ for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(
             crit.append({"type": "unrequested_voice", "desc": "提示词无台词，却有明显人声/旁白", "time": ""})
         if d.get("partial"):
             minor.append({"type": "dialogue_partial", "desc": f"台词部分不准（{d['partial']} 句）", "time": ""})
-        for mf in MANUAL.get(key, []):
+        for mf in ({} if no_manual else MANUAL.get(key, [])):
             (crit if mf["level"] == "critical" else major if mf["level"] == "major" else minor).append(mf)
         comp = 1 - 0.25 * len(crit) - 0.10 * len(major) - 0.03 * len(minor)
         comp = clamp(comp)
         total = B * comp
         items.append({"case": case.name, "video": v.stem, "key": key, "spec": spec,
+                      "spec_source": spec_source,
                       "dialogue": d, "read": rd, "subtitle": sb, "face": fa, "bw": bw,
                       "base": round(B, 4), "compliance": round(comp, 3),
                       "total": round(total, 4), "crit": crit, "major": major, "minor": minor,

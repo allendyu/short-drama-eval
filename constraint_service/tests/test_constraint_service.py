@@ -76,6 +76,24 @@ class TestDeriveAndValidation(unittest.TestCase):
         with self.assertRaises(ValidationError):
             ConstraintModel.model_validate(data)
 
+    def test_crowd_requires_group_word(self):
+        data = valid_model()
+        data["crowd_allowed"] = True
+        m = ConstraintModel.model_validate(data)
+        errors, _ = validate_semantics(m, TEST_PROMPT)
+        self.assertTrue(any("crowd_allowed" in e for e in errors))
+
+    def test_dialogue_other_with_text_included(self):
+        data = valid_model()
+        data["constraints"][1]["type"] = "other"
+        m = ConstraintModel.model_validate(data)
+        errors, _ = validate_semantics(m, TEST_PROMPT)
+        self.assertEqual(errors, [])
+        d = derive_all(m, TEST_PROMPT)
+        self.assertEqual(d["dialogue"][0]["text"], "我回来了。")
+        self.assertEqual(d["dialogue"][0]["dialogue_type"], "other")
+        self.assertEqual(d["v4_spec"]["dialogue"][0]["text"], "我回来了。")
+
 
 class TestBuilder(MockServerMixin, unittest.TestCase):
     def setUp(self):

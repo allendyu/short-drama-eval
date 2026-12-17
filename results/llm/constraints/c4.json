@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c4",
+  "prompt_sha256": "df7e54f283fc7125ff9ca414cbff4d9f9120a88011d72927b9a4c0354e82c1c0",
+  "prompt": "【第一幕｜东北马家】（全程东北话）\n\n场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天\n\n香烟缭绕。\n\n堂口。\n\n红布。\n\n香炉。\n\n仙家牌位。\n\n墙上挂着老旧的东北马家谱系。\n\n[马冬梅]坐在桌后。\n\n墨镜架在鼻梁上。\n\n对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”\n\n冬梅[图片+7 (1)]伸手。\n\n“先别说。”\n\n她[图片+7 (1)]拿起几枚铜钱。\n\n轻轻一撒。\n\n旁白响起。\n\n[马冬梅]（旁白）\n\n“我叫马冬梅。”\n\n“东北马家出马弟子。”\n\n镜头缓缓靠近香炉。\n\n烟雾：\n\n逐渐填满画面。\n\n“六岁那年。”\n\n“发生了一件改变我一辈子的事。”",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c4",
+    "prompt_sha256": "df7e54f283fc7125ff9ca414cbff4d9f9120a88011d72927b9a4c0354e82c1c0",
+    "summary": "东北堂口白天场景：马冬梅坐在桌后，中年女人紧张询问，冬梅打断并撒铜钱，旁白介绍身份，镜头靠近香炉、烟雾填满画面；全程东北话。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": null,
+        "start": null,
+        "end": null,
+        "description": "东北民俗堂口祭坛全景：香烟缭绕，红布、香炉、仙家牌位、墙上老旧东北马家谱系；马冬梅坐在桌后，墨镜架在鼻梁上，对面中年女人紧张询问，冬梅伸手打断并拿起铜钱轻撒，旁白响起，镜头缓缓靠近香炉，烟雾逐渐填满画面。",
+        "evidence": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "style",
+        "type": "dialect",
+        "statement": "全片对白与旁白使用东北话",
+        "evidence": "（全程东北话）",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "dialect": "东北话"
+        },
+        "verification_hint": "听角色对白与旁白，出现明显非东北口音或普通话标准音即违规；需人耳复核。"
+      },
+      {
+        "id": "C02",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景为东北民俗堂口祭坛，白天，画面有香烟缭绕",
+        "evidence": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "东北民俗堂口祭坛全景，白天，香烟缭绕"
+        },
+        "verification_hint": "确认堂口祭坛环境、白天光线与香烟烟雾；场景明显不符即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面出现红布",
+        "evidence": "红布。",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "红布"
+        },
+        "verification_hint": "确认堂口内有红布；缺失即违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面出现香炉",
+        "evidence": "香炉。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "香炉"
+        },
+        "verification_hint": "确认香炉可见；缺失即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面出现仙家牌位",
+        "evidence": "仙家牌位。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "仙家牌位"
+        },
+        "verification_hint": "确认祭坛上有仙家牌位；缺失即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "prop",
+        "statement": "墙上挂着老旧的东北马家谱系",
+        "evidence": "墙上挂着老旧的东北马家谱系。",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "东北马家谱系"
+        },
+        "verification_hint": "确认墙上挂有老旧谱系；缺失或明显不符即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "must",
+        "type": "character",
+        "statement": "马冬梅坐在桌后",
+        "evidence": "[马冬梅]坐在桌后。",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "马冬梅",
+          "count": 1
+        },
+        "verification_hint": "确认马冬梅作为主要角色出现并坐在桌后；未出现即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的马冬梅或同主体重复",
+        "evidence": "[马冬梅]坐在桌后。",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的马冬梅 / 同主体重复"
+        },
+        "verification_hint": "画面中同一角色出现两个及以上即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "other",
+        "statement": "马冬梅的墨镜架在鼻梁上",
+        "evidence": "墨镜架在鼻梁上。",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "墨镜架在鼻梁上"
+        },
+        "verification_hint": "确认墨镜位于鼻梁而非正常佩戴或缺失；明显不符即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面出现一个中年女人，位于马冬梅对面",
+        "evidence": "对面一个中年女人紧张地问：",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "中年女人",
+          "count": 1
+        },
+        "verification_hint": "确认一名中年女人出现在马冬梅对面；缺失或人数明显偏差即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "中年女人紧张地问出“马师傅，我家最近天天晚上有人敲门……”",
+        "evidence": "对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "中年女人",
+          "text": "马师傅，我家最近天天晚上有人敲门……"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规；语气应紧张。"
+      },
+      {
+        "id": "C12",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "马冬梅说出“先别说。”",
+        "evidence": "冬梅[图片+7 (1)]伸手。\n\n“先别说。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "马冬梅",
+          "text": "先别说。"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "action",
+        "statement": "马冬梅伸手打断中年女人",
+        "evidence": "冬梅[图片+7 (1)]伸手。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "马冬梅",
+          "description": "伸手打断"
+        },
+        "verification_hint": "确认马冬梅有伸手动作；缺失即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面出现几枚铜钱",
+        "evidence": "她[图片+7 (1)]拿起几枚铜钱。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "铜钱"
+        },
+        "verification_hint": "确认马冬梅拿起数枚铜钱；缺失即违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "action",
+        "statement": "马冬梅轻轻一撒铜钱",
+        "evidence": "轻轻一撒。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "马冬梅",
+          "description": "轻轻一撒铜钱"
+        },
+        "verification_hint": "确认铜钱被轻撒出去；缺失或动作明显不符即违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "dialogue",
+        "type": "other",
+        "statement": "旁白响起，由马冬梅旁白说出“我叫马冬梅。”",
+        "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "马冬梅",
+          "text": "我叫马冬梅。"
+        },
+        "verification_hint": "旁白缺失、说话人错误或内容不符即违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "dialogue",
+        "type": "other",
+        "statement": "马冬梅旁白说出“东北马家出马弟子。”",
+        "evidence": "“东北马家出马弟子。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "马冬梅",
+          "text": "东北马家出马弟子。"
+        },
+        "verification_hint": "旁白缺失或内容不符即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头缓缓靠近香炉",
+        "evidence": "镜头缓缓靠近香炉。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "镜头缓缓靠近香炉"
+        },
+        "verification_hint": "确认镜头向香炉推进；无推进或方向明显不符即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "must",
+        "type": "effect",
+        "statement": "烟雾逐渐填满画面",
+        "evidence": "烟雾：\n\n逐渐填满画面。",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "烟雾逐渐填满画面"
+        },
+        "verification_hint": "确认烟雾由少到多逐渐充满画面；缺失即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "dialogue",
+        "type": "other",
+        "statement": "马冬梅旁白说出“六岁那年。”",
+        "evidence": "“六岁那年。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "马冬梅",
+          "text": "六岁那年。"
+        },
+        "verification_hint": "旁白缺失或内容不符即违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "dialogue",
+        "type": "other",
+        "statement": "马冬梅旁白说出“发生了一件改变我一辈子的事。”",
+        "evidence": "“发生了一件改变我一辈子的事。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 1,
+          "speaker": "马冬梅",
+          "text": "发生了一件改变我一辈子的事。"
+        },
+        "verification_hint": "旁白缺失或内容不符即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "提示词未给出各镜头时间点与总时长，无法确定分镜时长。",
+        "assumption": "按单一连续镜头处理，时间范围留空。",
+        "evidence": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天"
+      },
+      {
+        "question": "“旁白响起”后连续四句引号内容是否全部为马冬梅旁白，提示词仅在第一句前标注“[马冬梅]（旁白）”。",
+        "assumption": "四句均为马冬梅旁白，按顺序说出。",
+        "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "马冬梅",
+        "count": 1,
+        "aliases": [],
+        "constraint_id": "C07",
+        "severity": "critical"
+      },
+      {
+        "name": "中年女人",
+        "count": 1,
+        "aliases": [],
+        "constraint_id": "C10",
+        "severity": "major"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "马师傅，我家最近天天晚上有人敲门……",
+        "speaker": "中年女人",
+        "shot": 1,
+        "constraint_id": "C11",
+        "severity": "critical",
+        "evidence": "对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "先别说。",
+        "speaker": "马冬梅",
+        "shot": 1,
+        "constraint_id": "C12",
+        "severity": "critical",
+        "evidence": "冬梅[图片+7 (1)]伸手。\n\n“先别说。”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "我叫马冬梅。",
+        "speaker": "马冬梅",
+        "shot": 1,
+        "constraint_id": "C16",
+        "severity": "critical",
+        "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”",
+        "dialogue_type": "other"
+      },
+      {
+        "text": "东北马家出马弟子。",
+        "speaker": "马冬梅",
+        "shot": 1,
+        "constraint_id": "C17",
+        "severity": "critical",
+        "evidence": "“东北马家出马弟子。”",
+        "dialogue_type": "other"
+      },
+      {
+        "text": "六岁那年。",
+        "speaker": "马冬梅",
+        "shot": 1,
+        "constraint_id": "C20",
+        "severity": "critical",
+        "evidence": "“六岁那年。”",
+        "dialogue_type": "other"
+      },
+      {
+        "text": "发生了一件改变我一辈子的事。",
+        "speaker": "马冬梅",
+        "shot": 1,
+        "constraint_id": "C21",
+        "severity": "critical",
+        "evidence": "“发生了一件改变我一辈子的事。”",
+        "dialogue_type": "other"
+      }
+    ],
+    "style": {
+      "black_and_white": false,
+      "dialect": "东北话",
+      "visual_styles": [],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": false,
+      "narration": false,
+      "voice": false,
+      "bgm": false
+    },
+    "negatives": [
+      "额外的马冬梅 / 同主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": null,
+        "start": null,
+        "end": null,
+        "description": "东北民俗堂口祭坛全景：香烟缭绕，红布、香炉、仙家牌位、墙上老旧东北马家谱系；马冬梅坐在桌后，墨镜架在鼻梁上，对面中年女人紧张询问，冬梅伸手打断并拿起铜钱轻撒，旁白响起，镜头缓缓靠近香炉，烟雾逐渐填满画面。",
+        "evidence": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "马冬梅",
+        "中年女人"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": "东北话",
+      "forbid": {
+        "subtitle": false,
+        "narration": false,
+        "voice": false,
+        "bgm": false
+      },
+      "negatives": [
+        "额外的马冬梅 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "场景2｜东北堂口[东北民俗堂口祭坛全景]｜白天",
+          "lines": [
+            {
+              "text": "马师傅，我家最近天天晚上有人敲门……",
+              "speaker": "中年女人",
+              "shot": 1
+            },
+            {
+              "text": "先别说。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "我叫马冬梅。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "东北马家出马弟子。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "六岁那年。",
+              "speaker": "马冬梅",
+              "shot": 1
+            },
+            {
+              "text": "发生了一件改变我一辈子的事。",
+              "speaker": "马冬梅",
+              "shot": 1
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "马师傅，我家最近天天晚上有人敲门……",
+          "speaker": "中年女人",
+          "shot": 1,
+          "constraint_id": "C11",
+          "severity": "critical",
+          "evidence": "对面一个中年女人紧张地问：\n\n“马师傅，我家最近天天晚上有人敲门……”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "先别说。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C12",
+          "severity": "critical",
+          "evidence": "冬梅[图片+7 (1)]伸手。\n\n“先别说。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我叫马冬梅。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "[马冬梅]（旁白）\n\n“我叫马冬梅。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "东北马家出马弟子。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "“东北马家出马弟子。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "六岁那年。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "“六岁那年。”",
+          "dialogue_type": "other"
+        },
+        {
+          "text": "发生了一件改变我一辈子的事。",
+          "speaker": "马冬梅",
+          "shot": 1,
+          "constraint_id": "C21",
+          "severity": "critical",
+          "evidence": "“发生了一件改变我一辈子的事。”",
+          "dialogue_type": "other"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3123,
+      "completion_tokens": 2243,
+      "total_tokens": 5366,
+      "prompt_cache_hit_tokens": 2688,
+      "prompt_cache_miss_tokens": 435
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:31:37.219601+00:00"
+  }
+}

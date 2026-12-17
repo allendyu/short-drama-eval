@@ -1,0 +1,850 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c2",
+  "prompt_sha256": "08b542716458bc6bee37538c1363876c9573a3688e0b3a913761559b424dcdc2",
+  "prompt": "60年代邵氏电影风格为基底，老电影胶片颗粒感。角色是：［参考1：图片10］ 女骗子：高情商的冷血骗子，连环骗局的设计者和主角。她伪装成一位大户人家的小姐／夫人，表面是温婉真诚，出手阔绰，实际是城府极深、精于算计的女骗子。拿捏人性、外柔内冷。语气甜美还带点撒娇，让人从第一眼就不设防。年轻女声，温柔甜美带撒娇气，说话声音参考［参考2：女骗子.mp3］ 的声音，名字叫女骗子。［参考3：图片24］马夫（卖马人）：憨厚的底层老实人，是骗局里的受害者。戴斗笠背竹篓的造型，憨厚朴实、没什么心机。本分买卖人。说话声音参考［参考4：马夫.mp3］ 的声音，名字叫马夫。\n\n【核心风格】 60年代邵氏电影风格，粗颗粒胶片质感。表演邵氏老片的表演调性。\n\n【全局声音规范】 全片无背景配乐，仅保留人物对白与场景环境音效；人物配音采用邵氏经典国配腔调，场景音效采用同期拟音风格。\n\n【总场景设定】 白天，古代露天市井街道，连片飞檐古建筑，蓝天白云；街边布棚摊位林立，市集人流熙攘，充满热闹烟火气。\n\n【分镜脚本（按时间线）】\n\n时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群；马匹膘肥体壮，毛色油亮，额头正中有一块菱形白色斑纹（白流星）；马行至画面中心时抬起前蹄嘶鸣，两侧古装百姓自发围拢观望；背景是连片布棚摊位与飞檐建筑，市集氛围热闹浓厚。\n\n时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈；镜头反打女子面部，眼神勾人，语气酥软：“这马真漂亮！怎么卖？”\n\n时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”\n\n时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”随即话锋一转，眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”\n\n时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜：中央是绿玉花瓣托着红宝石的花形吊坠，下坠粉白珍珠；女子话音伴随特写响起：“你随我回府上取钱，如何？”\n\n时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”\n\n时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑，鼻间轻哼一声；以观众全知视角展现猎人确认猎物上钩的狡黠，温柔表象下藏着算计。\n\n【全局强制规则】\n\n全程无任何字幕。",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c2",
+    "prompt_sha256": "08b542716458bc6bee37538c1363876c9573a3688e0b3a913761559b424dcdc2",
+    "summary": "60年代邵氏老片风格的古代市井骗局片段：马夫牵枣红骏马入市集，女骗子搭话问价、加价并邀其回府取钱，马夫应下，女子露出狡黠坏笑；全片无字幕、无背景配乐，保留对白与环境音效。",
+    "content_type": "short_drama",
+    "crowd_allowed": true,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-1s",
+        "start": 0.0,
+        "end": 1.0,
+        "description": "中远景平视固定机位：马夫牵枣红骏马穿行市集人群，马行至画面中心抬前蹄嘶鸣，两侧古装百姓围拢观望，背景为布棚摊位与飞檐建筑。",
+        "evidence": "时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群"
+      },
+      {
+        "index": 2,
+        "time_range": "1-3s",
+        "start": 1.0,
+        "end": 3.0,
+        "description": "中景平视深焦固定机位：女骗子走入人群走到马前轻抚马颈，反打面部，眼神勾人，说出问价台词。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈"
+      },
+      {
+        "index": 3,
+        "time_range": "3-5s",
+        "start": 3.0,
+        "end": 5.0,
+        "description": "中景正面固定机位：马夫正面拱手，神态憨厚，报出八十两。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”"
+      },
+      {
+        "index": 4,
+        "time_range": "5-9s",
+        "start": 5.0,
+        "end": 9.0,
+        "description": "中景反打固定机位：女子眼带笑意主动加价一百两，随即眉头轻蹙露出楚楚可怜神色，称没带太多银子。",
+        "evidence": "时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”"
+      },
+      {
+        "index": 5,
+        "time_range": "9-12s",
+        "start": 9.0,
+        "end": 12.0,
+        "description": "颈部特写轻微匀速推镜：华丽金项链入镜（绿玉花瓣托红宝石花形吊坠、下坠粉白珍珠），女子话音伴随特写响起。",
+        "evidence": "时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜"
+      },
+      {
+        "index": 6,
+        "time_range": "12-14s",
+        "start": 12.0,
+        "end": 14.0,
+        "description": "中景正面固定机位：马夫眼神憨厚懵懂，抱拳应下。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”"
+      },
+      {
+        "index": 7,
+        "time_range": "14-15s",
+        "start": 14.0,
+        "end": 15.0,
+        "description": "面部大特写固定机位：女子抿嘴浅笑、眼珠微转、嘴角勾起不易察觉的坏笑，鼻间轻哼一声。",
+        "evidence": "时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体画面为60年代邵氏电影风格，带粗颗粒老胶片质感，表演调性为邵氏老片风格",
+        "evidence": "60年代邵氏电影风格为基底，老电影胶片颗粒感",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "60年代邵氏电影风格，粗颗粒胶片质感，邵氏老片表演调性"
+        },
+        "verification_hint": "检查画面颗粒感、色调与表演调性是否呈现老邵氏片质感；明显现代高清数码质感或现代表演风格即违规，需人工复核。"
+      },
+      {
+        "id": "C02",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "全片不得出现背景配乐，只保留人物对白与场景环境音效",
+        "evidence": "全片无背景配乐，仅保留人物对白与场景环境音效",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "音频中出现任何持续音乐/配乐旋律即违规；仅对白与环境音效为合规。"
+      },
+      {
+        "id": "C03",
+        "kind": "must",
+        "type": "audio",
+        "statement": "场景音效采用同期拟音风格，保留市集环境音效",
+        "evidence": "场景音效采用同期拟音风格",
+        "severity": "minor",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "同期拟音风格的环境音效（市集人声、马蹄等）"
+        },
+        "verification_hint": "确认存在环境音效且非后期音乐化处理；完全无环境音或明显非同期拟音风格需人工复核。"
+      },
+      {
+        "id": "C04",
+        "kind": "style",
+        "type": "other",
+        "statement": "人物配音采用邵氏经典国配腔调",
+        "evidence": "人物配音采用邵氏经典国配腔调",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "邵氏经典国语配音腔调"
+        },
+        "verification_hint": "人耳判断对白是否为老式国语配音腔调；明显现代普通话或方言腔调即违规，需人工复核。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景为白天古代露天市井街道，有连片飞檐古建筑、蓝天白云、街边布棚摊位林立、市集人流熙攘",
+        "evidence": "白天，古代露天市井街道，连片飞檐古建筑，蓝天白云；街边布棚摊位林立，市集人流熙攘",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "白天古代露天市井街道，飞檐古建筑、蓝天白云、布棚摊位、人流熙攘"
+        },
+        "verification_hint": "检查是否白天、古代市井街道、有飞檐建筑与布棚摊位及人群；出现现代建筑/夜间/空无一人即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现女骗子（伪装成大户人家小姐/夫人的年轻女子）",
+        "evidence": "女骗子：高情商的冷血骗子，连环骗局的设计者和主角",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "女骗子",
+          "aliases": [
+            "女子"
+          ]
+        },
+        "verification_hint": "确认女骗子作为主要角色出现且形象与参考图一致；未出现或形象明显不符即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "must",
+        "type": "character",
+        "statement": "画面中出现马夫（卖马人），戴斗笠背竹篓造型",
+        "evidence": "马夫（卖马人）：憨厚的底层老实人，是骗局里的受害者。戴斗笠背竹篓的造型",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "马夫",
+          "aliases": [
+            "卖马人"
+          ]
+        },
+        "verification_hint": "确认马夫出现且戴斗笠背竹篓；未出现或造型缺失即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "must",
+        "type": "prop",
+        "statement": "画面中出现一匹枣红骏马，膘肥体壮、毛色油亮，额头正中有一块菱形白色斑纹（白流星）",
+        "evidence": "马夫牵着一匹枣红骏马穿行于市集人群；马匹膘肥体壮，毛色油亮，额头正中有一块菱形白色斑纹（白流星）",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "枣红骏马（额头菱形白斑）"
+        },
+        "verification_hint": "检查马匹毛色为枣红、体壮油亮且额头有菱形白斑；毛色或白斑缺失即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "action",
+        "statement": "马行至画面中心时抬起前蹄嘶鸣",
+        "evidence": "马行至画面中心时抬起前蹄嘶鸣",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "马",
+          "description": "行至画面中心时抬起前蹄嘶鸣"
+        },
+        "verification_hint": "确认镜头1中马有抬前蹄嘶鸣动作；无此动作即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "must",
+        "type": "action",
+        "statement": "两侧古装百姓自发围拢观望",
+        "evidence": "两侧古装百姓自发围拢观望",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "古装百姓",
+          "description": "围拢观望"
+        },
+        "verification_hint": "确认有古装百姓围拢观望；完全无围观人群即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头1为中远景、平视固定机位",
+        "evidence": "景别：中远景 | 运镜：平视固定机位",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中远景，平视固定机位"
+        },
+        "verification_hint": "检查景别与机位是否平视固定；明显运动镜头或景别不符即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "action",
+        "statement": "女骗子缓步走入画面，径直走到马前，伸手轻抚马颈",
+        "evidence": "人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "女骗子",
+          "description": "走入画面走到马前轻抚马颈"
+        },
+        "verification_hint": "确认女子走到马前并轻抚马颈；无此动作即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头2为中景、平视深焦固定机位，并反打女子面部",
+        "evidence": "景别：中景 | 运镜：平视深焦固定机位",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中景，平视深焦固定机位，反打面部"
+        },
+        "verification_hint": "检查景别与固定机位及反打面部；明显不符即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "女骗子说出“这马真漂亮！怎么卖？”",
+        "evidence": "语气酥软：“这马真漂亮！怎么卖？”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 2,
+          "speaker": "女骗子",
+          "text": "这马真漂亮！怎么卖？"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规；字词轻微偏差按 minor 处理。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "action",
+        "statement": "马夫正面拱手，神态憨厚",
+        "evidence": "马夫正面拱手，神态憨厚",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "马夫",
+          "description": "正面拱手，神态憨厚"
+        },
+        "verification_hint": "确认马夫有拱手动作且神态憨厚；无拱手即违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "马夫说出“姑娘好眼力，八十两。”",
+        "evidence": "神态憨厚：“姑娘好眼力，八十两。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 3,
+          "speaker": "马夫",
+          "text": "姑娘好眼力，八十两。"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规；字词轻微偏差按 minor 处理。"
+      },
+      {
+        "id": "C17",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "女骗子说出“我出一百两。”",
+        "evidence": "女子闻言眼带笑意，主动加价：“我出一百两。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 4,
+          "speaker": "女骗子",
+          "text": "我出一百两。"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规。"
+      },
+      {
+        "id": "C18",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "女骗子说出“只是我女儿家出门，没带太多银子。”",
+        "evidence": "眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 4,
+          "speaker": "女骗子",
+          "text": "只是我女儿家出门，没带太多银子。"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规；字词轻微偏差按 minor 处理。"
+      },
+      {
+        "id": "C19",
+        "kind": "must",
+        "type": "action",
+        "statement": "女骗子眉头轻蹙，露出楚楚可怜的神色",
+        "evidence": "眉头轻蹙，露出楚楚可怜的神色",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "女骗子",
+          "description": "眉头轻蹙，楚楚可怜"
+        },
+        "verification_hint": "确认表情变化；无明显可怜神态即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "must",
+        "type": "prop",
+        "statement": "女子颈部出现华丽金项链：中央绿玉花瓣托红宝石花形吊坠，下坠粉白珍珠",
+        "evidence": "一条华丽金项链清晰入镜：中央是绿玉花瓣托着红宝石的花形吊坠，下坠粉白珍珠",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "name": "金项链（绿玉花瓣托红宝石花形吊坠，下坠粉白珍珠）"
+        },
+        "verification_hint": "检查项链是否清晰入镜且吊坠结构符合描述；缺失或结构明显不符即违规。"
+      },
+      {
+        "id": "C21",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头5为颈部特写，轻微匀速推镜（zoom-in）",
+        "evidence": "景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in）",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "颈部特写，轻微匀速推镜"
+        },
+        "verification_hint": "检查是否为颈部特写并有轻微推镜；无推镜或景别不符即违规。"
+      },
+      {
+        "id": "C22",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "女骗子说出“你随我回府上取钱，如何？”",
+        "evidence": "女子话音伴随特写响起：“你随我回府上取钱，如何？”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 5,
+          "speaker": "女骗子",
+          "text": "你随我回府上取钱，如何？"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规；字词轻微偏差按 minor 处理。"
+      },
+      {
+        "id": "C23",
+        "kind": "must",
+        "type": "action",
+        "statement": "马夫眼神憨厚懵懂，抱拳应下",
+        "evidence": "马夫眼神憨厚懵懂，不假思索便抱拳应下",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "马夫",
+          "description": "眼神憨厚懵懂，抱拳应下"
+        },
+        "verification_hint": "确认马夫有抱拳动作；无抱拳即违规。"
+      },
+      {
+        "id": "C24",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "马夫说出“好，依你。”",
+        "evidence": "不假思索便抱拳应下：“好，依你。”",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 6,
+          "speaker": "马夫",
+          "text": "好，依你。"
+        },
+        "verification_hint": "台词缺失、顺序错或被改成其他内容即违规。"
+      },
+      {
+        "id": "C25",
+        "kind": "must",
+        "type": "action",
+        "statement": "女子抿嘴浅笑、眼珠微转、嘴角缓缓勾起不易察觉的坏笑，鼻间轻哼一声",
+        "evidence": "抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑，鼻间轻哼一声",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "女骗子",
+          "description": "抿嘴浅笑、眼珠微转、嘴角勾起坏笑、鼻间轻哼"
+        },
+        "verification_hint": "确认面部特写中有坏笑与轻哼；完全无狡黠表情即违规。"
+      },
+      {
+        "id": "C26",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头7为面部大特写、固定机位",
+        "evidence": "景别：面部大特写 | 运镜：固定机位",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "面部大特写，固定机位"
+        },
+        "verification_hint": "检查景别与固定机位；明显不符即违规。"
+      },
+      {
+        "id": "C27",
+        "kind": "forbid",
+        "type": "subtitle",
+        "statement": "全片不得出现任何字幕",
+        "evidence": "全程无任何字幕。",
+        "severity": "critical",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "画面任何位置出现可读字幕即违规。"
+      },
+      {
+        "id": "C28",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的女骗子或同主体重复",
+        "evidence": "女骗子：高情商的冷血骗子，连环骗局的设计者和主角",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的女骗子 / 同主体重复"
+        },
+        "verification_hint": "确认画面中女骗子仅一人，出现同脸重复或第二个女骗子即违规。"
+      },
+      {
+        "id": "C29",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的马夫或同主体重复",
+        "evidence": "马夫（卖马人）：憨厚的底层老实人，是骗局里的受害者",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的马夫 / 同主体重复"
+        },
+        "verification_hint": "确认画面中马夫仅一人，出现同脸重复或第二个马夫即违规。"
+      },
+      {
+        "id": "C30",
+        "kind": "must",
+        "type": "other",
+        "statement": "全片总时长约15秒，按分镜时间线依次呈现",
+        "evidence": "【分镜脚本（按时间线）】",
+        "severity": "minor",
+        "detector": "rule",
+        "auto_checkable": true,
+        "params": {
+          "description": "总时长约15秒"
+        },
+        "verification_hint": "各分镜时长1+2+2+4+3+2+1=15秒；总时长偏差超过±2秒即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "女骗子与马夫的配音是否必须严格匹配参考音频音色？",
+        "assumption": "提示词仅要求声音参考对应mp3，验收时以音色相近为准，不要求逐字复刻。",
+        "evidence": "说话声音参考［参考2：女骗子.mp3］ 的声音"
+      },
+      {
+        "question": "“邵氏经典国配腔调”与“年轻女声，温柔甜美带撒娇气”如何同时判定？",
+        "assumption": "以老式国语配音腔调为基础，同时保留甜美撒娇语气，二者不冲突。",
+        "evidence": "年轻女声，温柔甜美带撒娇气"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "女骗子",
+        "count": null,
+        "aliases": [
+          "女子"
+        ],
+        "constraint_id": "C06",
+        "severity": "critical"
+      },
+      {
+        "name": "马夫",
+        "count": null,
+        "aliases": [
+          "卖马人"
+        ],
+        "constraint_id": "C07",
+        "severity": "critical"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "这马真漂亮！怎么卖？",
+        "speaker": "女骗子",
+        "shot": 2,
+        "constraint_id": "C14",
+        "severity": "critical",
+        "evidence": "语气酥软：“这马真漂亮！怎么卖？”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "姑娘好眼力，八十两。",
+        "speaker": "马夫",
+        "shot": 3,
+        "constraint_id": "C16",
+        "severity": "critical",
+        "evidence": "神态憨厚：“姑娘好眼力，八十两。”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "我出一百两。",
+        "speaker": "女骗子",
+        "shot": 4,
+        "constraint_id": "C17",
+        "severity": "critical",
+        "evidence": "女子闻言眼带笑意，主动加价：“我出一百两。”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "只是我女儿家出门，没带太多银子。",
+        "speaker": "女骗子",
+        "shot": 4,
+        "constraint_id": "C18",
+        "severity": "critical",
+        "evidence": "眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "你随我回府上取钱，如何？",
+        "speaker": "女骗子",
+        "shot": 5,
+        "constraint_id": "C22",
+        "severity": "critical",
+        "evidence": "女子话音伴随特写响起：“你随我回府上取钱，如何？”",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "好，依你。",
+        "speaker": "马夫",
+        "shot": 6,
+        "constraint_id": "C24",
+        "severity": "critical",
+        "evidence": "不假思索便抱拳应下：“好，依你。”",
+        "dialogue_type": "line"
+      }
+    ],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [
+        "60年代邵氏电影风格，粗颗粒胶片质感，邵氏老片表演调性"
+      ],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": true,
+      "narration": false,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "额外的女骗子 / 同主体重复",
+      "额外的马夫 / 同主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "0-1s",
+        "start": 0.0,
+        "end": 1.0,
+        "description": "中远景平视固定机位：马夫牵枣红骏马穿行市集人群，马行至画面中心抬前蹄嘶鸣，两侧古装百姓围拢观望，背景为布棚摊位与飞檐建筑。",
+        "evidence": "时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群"
+      },
+      {
+        "index": 2,
+        "time_range": "1-3s",
+        "start": 1.0,
+        "end": 3.0,
+        "description": "中景平视深焦固定机位：女骗子走入人群走到马前轻抚马颈，反打面部，眼神勾人，说出问价台词。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈"
+      },
+      {
+        "index": 3,
+        "time_range": "3-5s",
+        "start": 3.0,
+        "end": 5.0,
+        "description": "中景正面固定机位：马夫正面拱手，神态憨厚，报出八十两。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”"
+      },
+      {
+        "index": 4,
+        "time_range": "5-9s",
+        "start": 5.0,
+        "end": 9.0,
+        "description": "中景反打固定机位：女子眼带笑意主动加价一百两，随即眉头轻蹙露出楚楚可怜神色，称没带太多银子。",
+        "evidence": "时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”"
+      },
+      {
+        "index": 5,
+        "time_range": "9-12s",
+        "start": 9.0,
+        "end": 12.0,
+        "description": "颈部特写轻微匀速推镜：华丽金项链入镜（绿玉花瓣托红宝石花形吊坠、下坠粉白珍珠），女子话音伴随特写响起。",
+        "evidence": "时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜"
+      },
+      {
+        "index": 6,
+        "time_range": "12-14s",
+        "start": 12.0,
+        "end": 14.0,
+        "description": "中景正面固定机位：马夫眼神憨厚懵懂，抱拳应下。",
+        "evidence": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”"
+      },
+      {
+        "index": 7,
+        "time_range": "14-15s",
+        "start": 14.0,
+        "end": 15.0,
+        "description": "面部大特写固定机位：女子抿嘴浅笑、眼珠微转、嘴角勾起不易察觉的坏笑，鼻间轻哼一声。",
+        "evidence": "时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "女骗子",
+        "马夫"
+      ],
+      "crowd": true,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的女骗子 / 同主体重复",
+        "额外的马夫 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "时长：1秒 | 景别：中远景 | 运镜：平视固定机位 画面正中，马夫牵着一匹枣红骏马穿行于市集人群",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "时长：2秒 | 景别：中景 | 运镜：平视深焦固定机位 人群中一名女子（女骗子）缓步走入画面，径直走到马前，伸手轻抚马颈",
+          "lines": [
+            {
+              "text": "这马真漂亮！怎么卖？",
+              "speaker": "女骗子",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫正面拱手，神态憨厚：“姑娘好眼力，八十两。”",
+          "lines": [
+            {
+              "text": "姑娘好眼力，八十两。",
+              "speaker": "马夫",
+              "shot": 3
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "text": "时长：4秒 | 景别：中景 | 运镜：反打固定机位 女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "lines": [
+            {
+              "text": "我出一百两。",
+              "speaker": "女骗子",
+              "shot": 4
+            },
+            {
+              "text": "只是我女儿家出门，没带太多银子。",
+              "speaker": "女骗子",
+              "shot": 4
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "text": "时长：3秒 | 景别：颈部特写 | 运镜：轻微匀速推镜（zoom-in） 镜头推近女子颈部，一条华丽金项链清晰入镜",
+          "lines": [
+            {
+              "text": "你随我回府上取钱，如何？",
+              "speaker": "女骗子",
+              "shot": 5
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "text": "时长：2秒 | 景别：中景 | 运镜：正面固定机位 马夫眼神憨厚懵懂，不假思索便抱拳应下：“好，依你。”",
+          "lines": [
+            {
+              "text": "好，依你。",
+              "speaker": "马夫",
+              "shot": 6
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "text": "时长：1秒 | 景别：面部大特写 | 运镜：固定机位 女子面部特写，抿嘴浅笑，眼珠微转，嘴角缓缓勾起一抹不易察觉的坏笑",
+          "lines": []
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "这马真漂亮！怎么卖？",
+          "speaker": "女骗子",
+          "shot": 2,
+          "constraint_id": "C14",
+          "severity": "critical",
+          "evidence": "语气酥软：“这马真漂亮！怎么卖？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "姑娘好眼力，八十两。",
+          "speaker": "马夫",
+          "shot": 3,
+          "constraint_id": "C16",
+          "severity": "critical",
+          "evidence": "神态憨厚：“姑娘好眼力，八十两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "我出一百两。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "女子闻言眼带笑意，主动加价：“我出一百两。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "只是我女儿家出门，没带太多银子。",
+          "speaker": "女骗子",
+          "shot": 4,
+          "constraint_id": "C18",
+          "severity": "critical",
+          "evidence": "眉头轻蹙，露出楚楚可怜的神色：“只是我女儿家出门，没带太多银子。”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "你随我回府上取钱，如何？",
+          "speaker": "女骗子",
+          "shot": 5,
+          "constraint_id": "C22",
+          "severity": "critical",
+          "evidence": "女子话音伴随特写响起：“你随我回府上取钱，如何？”",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "好，依你。",
+          "speaker": "马夫",
+          "shot": 6,
+          "constraint_id": "C24",
+          "severity": "critical",
+          "evidence": "不假思索便抱拳应下：“好，依你。”",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3741,
+      "completion_tokens": 4325,
+      "total_tokens": 8066,
+      "prompt_cache_hit_tokens": 2688,
+      "prompt_cache_miss_tokens": 1053
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:31:10.002059+00:00"
+  }
+}

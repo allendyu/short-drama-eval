@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "case_id": "c0",
+  "prompt_sha256": "6c7fb4a716d4d874b89a43ca7aa152dca9a626dc39fb9735bbf84aca31e44a3f",
+  "prompt": "没有配乐，没有字幕，有音效。电影《太平年》唐代宫殿风格，场景在［参考1：殿内.png］ ，皇帝是［参考2：皇帝三视图.png］ ，贵妃是［参考3：贵妃(1).png］ ，运输使是［参考4：运输使 - 副本.png］，随从是［参考5：随从.png］［参考6：随从2.png］皇帝和贵妃都坐在龙椅上。\n\n镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃，镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+  "constraint_model": {
+    "schema_version": "1.0",
+    "case_id": "c0",
+    "prompt_sha256": "6c7fb4a716d4d874b89a43ca7aa152dca9a626dc39fb9735bbf84aca31e44a3f",
+    "summary": "唐代宫殿内，皇帝与贵妃坐龙椅，运输使带两名随从捧蓝莓进殿跪献；贵妃疑惑无奈后对皇帝说指定台词，皇帝起身焦虑发问。无配乐、无字幕、有音效。",
+    "content_type": "short_drama",
+    "crowd_allowed": false,
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "中景：运输使风尘仆仆从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，跪下将蓝莓进贡给皇帝和贵妃",
+        "evidence": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃"
+      },
+      {
+        "index": 2,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "近景：贵妃先是疑惑，然后无奈，对皇帝说指定台词",
+        "evidence": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）"
+      },
+      {
+        "index": 3,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "皇帝马上站起来，焦虑地说指定台词",
+        "evidence": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C01",
+        "kind": "forbid",
+        "type": "bgm",
+        "statement": "全片不得出现配乐/背景音乐",
+        "evidence": "没有配乐",
+        "severity": "critical",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "检测到持续或明显的背景音乐即违规；仅环境音效不算。"
+      },
+      {
+        "id": "C02",
+        "kind": "forbid",
+        "type": "subtitle",
+        "statement": "画面不得出现字幕",
+        "evidence": "没有字幕",
+        "severity": "critical",
+        "detector": "ocr",
+        "auto_checkable": true,
+        "params": {},
+        "verification_hint": "画面底部或任意位置出现可读字幕即违规。"
+      },
+      {
+        "id": "C03",
+        "kind": "must",
+        "type": "audio",
+        "statement": "片中必须有音效",
+        "evidence": "有音效",
+        "severity": "major",
+        "detector": "audio",
+        "auto_checkable": true,
+        "params": {
+          "description": "音效"
+        },
+        "verification_hint": "全片完全无任何音效（如脚步、跪地、环境声等）即违规。"
+      },
+      {
+        "id": "C04",
+        "kind": "style",
+        "type": "visual_style",
+        "statement": "整体为电影《太平年》唐代宫殿风格",
+        "evidence": "电影《太平年》唐代宫殿风格",
+        "severity": "major",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "电影《太平年》唐代宫殿风格"
+        },
+        "verification_hint": "人工核对宫殿建筑、服饰、陈设是否符合唐代宫殿风格；明显现代或非唐代风格即违规。"
+      },
+      {
+        "id": "C05",
+        "kind": "must",
+        "type": "scene",
+        "statement": "场景为参考1所示的殿内",
+        "evidence": "场景在［参考1：殿内.png］",
+        "severity": "major",
+        "detector": "clip",
+        "auto_checkable": true,
+        "params": {
+          "description": "殿内场景，参考1：殿内.png"
+        },
+        "verification_hint": "与参考1比对宫殿内部结构、陈设；明显不符即违规。"
+      },
+      {
+        "id": "C06",
+        "kind": "must",
+        "type": "character",
+        "statement": "皇帝形象与参考2一致",
+        "evidence": "皇帝是［参考2：皇帝三视图.png］",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "皇帝"
+        },
+        "verification_hint": "核对皇帝面部与服饰是否与参考2一致；明显不符即违规。"
+      },
+      {
+        "id": "C07",
+        "kind": "must",
+        "type": "character",
+        "statement": "贵妃形象与参考3一致",
+        "evidence": "贵妃是［参考3：贵妃(1).png］",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "贵妃"
+        },
+        "verification_hint": "核对贵妃面部与服饰是否与参考3一致；明显不符即违规。"
+      },
+      {
+        "id": "C08",
+        "kind": "must",
+        "type": "character",
+        "statement": "运输使形象与参考4一致",
+        "evidence": "运输使是［参考4：运输使 - 副本.png］",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "运输使"
+        },
+        "verification_hint": "核对运输使面部与服饰是否与参考4一致；明显不符即违规。"
+      },
+      {
+        "id": "C09",
+        "kind": "must",
+        "type": "character",
+        "statement": "随从形象与参考5、参考6一致",
+        "evidence": "随从是［参考5：随从.png］［参考6：随从2.png］",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "随从"
+        },
+        "verification_hint": "核对两名随从是否分别对应参考5、参考6；明显不符即违规。"
+      },
+      {
+        "id": "C10",
+        "kind": "must",
+        "type": "action",
+        "statement": "皇帝和贵妃都坐在龙椅上",
+        "evidence": "皇帝和贵妃都坐在龙椅上",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "皇帝和贵妃",
+          "description": "都坐在龙椅上"
+        },
+        "verification_hint": "镜头1中确认皇帝与贵妃均坐在龙椅上；任一人未坐或不在龙椅即违规。"
+      },
+      {
+        "id": "C11",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头1为中景",
+        "evidence": "镜头1，中景",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "中景"
+        },
+        "verification_hint": "镜头1景别明显不是中景（如大远景或特写）即违规。"
+      },
+      {
+        "id": "C12",
+        "kind": "must",
+        "type": "action",
+        "statement": "运输使风尘仆仆地从门口双手拿着蓝莓进入宫殿",
+        "evidence": "运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "运输使",
+          "description": "风尘仆仆从门口双手拿着蓝莓进入宫殿"
+        },
+        "verification_hint": "确认运输使从门口进入、双手持蓝莓、有风尘仆仆状态；缺任一要素即违规。"
+      },
+      {
+        "id": "C13",
+        "kind": "must",
+        "type": "character",
+        "statement": "运输使身后跟着两名随从",
+        "evidence": "身后跟着两名随从",
+        "severity": "major",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "name": "随从",
+          "count": 2
+        },
+        "verification_hint": "镜头1中运输使身后应有两名随从；数量明显不符即违规。"
+      },
+      {
+        "id": "C14",
+        "kind": "must",
+        "type": "action",
+        "statement": "运输使跪下将蓝莓进贡给皇帝和贵妃",
+        "evidence": "运输使跪下将蓝莓进贡给皇帝和贵妃",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "运输使",
+          "description": "跪下将蓝莓进贡给皇帝和贵妃"
+        },
+        "verification_hint": "确认运输使跪地并呈献蓝莓给皇帝和贵妃；未跪或未进贡即违规。"
+      },
+      {
+        "id": "C15",
+        "kind": "must",
+        "type": "camera",
+        "statement": "镜头2为近景",
+        "evidence": "镜头2，近景",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "description": "近景"
+        },
+        "verification_hint": "镜头2景别明显不是近景即违规。"
+      },
+      {
+        "id": "C16",
+        "kind": "must",
+        "type": "action",
+        "statement": "贵妃先表现疑惑，再表现无奈",
+        "evidence": "贵妃先是有点儿疑惑，然后有一些无奈",
+        "severity": "minor",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "贵妃",
+          "description": "先疑惑后无奈"
+        },
+        "verification_hint": "确认贵妃表情/表演有疑惑到无奈的顺序变化；完全无此变化即违规。"
+      },
+      {
+        "id": "C17",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "贵妃对皇帝说出“臣妾要的是整颗蓝莓酸奶”",
+        "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 2,
+          "speaker": "贵妃",
+          "text": "臣妾要的是整颗蓝莓酸奶"
+        },
+        "verification_hint": "台词缺失、顺序错、说话人错或改成其他内容即违规；个别字词不准按 minor 处理。"
+      },
+      {
+        "id": "C18",
+        "kind": "must",
+        "type": "other",
+        "statement": "贵妃说台词时“整颗”二字语气加重",
+        "evidence": "（整颗这两个字语气加重）",
+        "severity": "minor",
+        "detector": "manual",
+        "auto_checkable": false,
+        "params": {
+          "description": "“整颗”二字语气加重"
+        },
+        "verification_hint": "人工听辨“整颗”是否明显重读；完全无重音即违规。"
+      },
+      {
+        "id": "C19",
+        "kind": "must",
+        "type": "action",
+        "statement": "皇帝马上站起来，呈焦虑样子",
+        "evidence": "皇帝马上站起来（焦虑的样子）",
+        "severity": "major",
+        "detector": "vlm",
+        "auto_checkable": false,
+        "params": {
+          "subject": "皇帝",
+          "description": "马上站起来，焦虑"
+        },
+        "verification_hint": "确认皇帝在镜头3起身且表情焦虑；未起身或明显无焦虑表现即违规。"
+      },
+      {
+        "id": "C20",
+        "kind": "dialogue",
+        "type": "line",
+        "statement": "皇帝说出“这可如何是好”",
+        "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+        "severity": "critical",
+        "detector": "asr",
+        "auto_checkable": true,
+        "params": {
+          "shot": 3,
+          "speaker": "皇帝",
+          "text": "这可如何是好"
+        },
+        "verification_hint": "台词缺失、顺序错、说话人错或改成其他内容即违规；个别字词不准按 minor 处理。"
+      },
+      {
+        "id": "C21",
+        "kind": "forbid",
+        "type": "extra_character",
+        "statement": "不得出现额外的运输使或同主体重复",
+        "evidence": "运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿",
+        "severity": "critical",
+        "detector": "face",
+        "auto_checkable": true,
+        "params": {
+          "description": "额外的运输使 / 同主体重复"
+        },
+        "verification_hint": "画面中出现两个及以上运输使或同脸重复即违规。"
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "镜头1中“两名随从”是否与参考5、参考6一一对应？",
+        "assumption": "按参考5、参考6各对应一名随从处理。",
+        "evidence": "随从是［参考5：随从.png］［参考6：随从2.png］"
+      },
+      {
+        "question": "“有音效”未指定具体音效类型",
+        "assumption": "只要求存在音效，不限定具体种类。",
+        "evidence": "有音效"
+      }
+    ],
+    "confidence": 0.86
+  },
+  "derived": {
+    "characters": [
+      {
+        "name": "皇帝",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C06",
+        "severity": "major"
+      },
+      {
+        "name": "贵妃",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C07",
+        "severity": "major"
+      },
+      {
+        "name": "运输使",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C08",
+        "severity": "major"
+      },
+      {
+        "name": "随从",
+        "count": null,
+        "aliases": [],
+        "constraint_id": "C09",
+        "severity": "major"
+      },
+      {
+        "name": "随从",
+        "count": 2,
+        "aliases": [],
+        "constraint_id": "C13",
+        "severity": "major"
+      }
+    ],
+    "dialogue": [
+      {
+        "text": "臣妾要的是整颗蓝莓酸奶",
+        "speaker": "贵妃",
+        "shot": 2,
+        "constraint_id": "C17",
+        "severity": "critical",
+        "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+        "dialogue_type": "line"
+      },
+      {
+        "text": "这可如何是好",
+        "speaker": "皇帝",
+        "shot": 3,
+        "constraint_id": "C20",
+        "severity": "critical",
+        "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+        "dialogue_type": "line"
+      }
+    ],
+    "style": {
+      "black_and_white": false,
+      "dialect": null,
+      "visual_styles": [
+        "电影《太平年》唐代宫殿风格"
+      ],
+      "aspect_ratio": null
+    },
+    "forbid": {
+      "subtitle": true,
+      "narration": false,
+      "voice": false,
+      "bgm": true
+    },
+    "negatives": [
+      "额外的运输使 / 同主体重复"
+    ],
+    "shots": [
+      {
+        "index": 1,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "中景：运输使风尘仆仆从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，跪下将蓝莓进贡给皇帝和贵妃",
+        "evidence": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃"
+      },
+      {
+        "index": 2,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "近景：贵妃先是疑惑，然后无奈，对皇帝说指定台词",
+        "evidence": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）"
+      },
+      {
+        "index": 3,
+        "time_range": "",
+        "start": null,
+        "end": null,
+        "description": "皇帝马上站起来，焦虑地说指定台词",
+        "evidence": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“"
+      }
+    ],
+    "v4_spec": {
+      "chars": [
+        "皇帝",
+        "贵妃",
+        "运输使",
+        "随从"
+      ],
+      "crowd": false,
+      "bw": false,
+      "dialect": null,
+      "forbid": {
+        "subtitle": true,
+        "narration": false,
+        "voice": false,
+        "bgm": true
+      },
+      "negatives": [
+        "额外的运输使 / 同主体重复"
+      ],
+      "shots": [
+        {
+          "idx": 1,
+          "text": "镜头1，中景，运输使风尘仆仆的从门口双手拿着蓝莓进入宫殿，身后跟着两名随从，运输使跪下将蓝莓进贡给皇帝和贵妃",
+          "lines": []
+        },
+        {
+          "idx": 2,
+          "text": "镜头2，近景，贵妃先是有点儿疑惑，然后有一些无奈，对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。（整颗这两个字语气加重）",
+          "lines": [
+            {
+              "text": "臣妾要的是整颗蓝莓酸奶",
+              "speaker": "贵妃",
+              "shot": 2
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "text": "镜头3，皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "lines": [
+            {
+              "text": "这可如何是好",
+              "speaker": "皇帝",
+              "shot": 3
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "text": "臣妾要的是整颗蓝莓酸奶",
+          "speaker": "贵妃",
+          "shot": 2,
+          "constraint_id": "C17",
+          "severity": "critical",
+          "evidence": "对着皇帝说：\"臣妾要的是整颗蓝莓酸奶”。",
+          "dialogue_type": "line"
+        },
+        {
+          "text": "这可如何是好",
+          "speaker": "皇帝",
+          "shot": 3,
+          "constraint_id": "C20",
+          "severity": "critical",
+          "evidence": "皇帝马上站起来（焦虑的样子）：”这可如何是好“",
+          "dialogue_type": "line"
+        }
+      ],
+      "has_dialogue": true
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "meta": {
+    "service": "constraint_service",
+    "service_version": "0.1.0",
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3136,
+      "completion_tokens": 2318,
+      "total_tokens": 5454,
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 1344
+    },
+    "attempts": 1,
+    "repair_attempts": 2,
+    "created_at": "2026-12-17T07:30:26.818961+00:00"
+  }
+}
