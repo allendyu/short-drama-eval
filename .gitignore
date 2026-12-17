@@ -1,0 +1,21 @@
+# 原始视频 / 模型 / 运行产物不提交
+/duanju/
+/wav/
+/models/*.onnx
+/scores_v4.json
+/test_out/
+/reports/
+/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

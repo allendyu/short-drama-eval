@@ -1,0 +1,6 @@
+# 依赖
+numpy>=1.26
+opencv-python==4.10.0.84
+faster-whisper==1.2.1
+rapidocr-onnxruntime==1.4.4
+opencc-python-reimplemented==0.1.7

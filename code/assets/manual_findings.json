@@ -1,0 +1,78 @@
+﻿{
+    "c2_v2":  [
+                  {
+                      "level":  "critical",
+                      "type":  "prompt_read",
+                      "desc":  "女骗子台词混入提示词内容",
+                      "time":  ""
+                  },
+                  {
+                      "level":  "critical",
+                      "type":  "duplicate",
+                      "desc":  "11s 马夫出现两个",
+                      "time":  "11s"
+                  }
+              ],
+    "c3_v2":  [
+                  {
+                      "level":  "critical",
+                      "type":  "extra_character",
+                      "desc":  "13s 右侧出现额外角色",
+                      "time":  "13s"
+                  }
+              ],
+    "c4_v2":  [
+                  {
+                      "level":  "major",
+                      "type":  "reference_bg",
+                      "desc":  "开头背景与参考图不符",
+                      "time":  "0-2s"
+                  },
+                  {
+                      "level":  "critical",
+                      "type":  "missing_effect",
+                      "desc":  "结尾烟雾缭绕效果缺失",
+                      "time":  "结尾"
+                  }
+              ],
+    "c5_v2":  [
+                  {
+                      "level":  "minor",
+                      "type":  "quality",
+                      "desc":  "结尾围着怪物的处理不佳",
+                      "time":  "结尾"
+                  }
+              ],
+    "c6_v1":  [
+                  {
+                      "level":  "critical",
+                      "type":  "negative_scene",
+                      "desc":  "7-8s 出现提示词明令禁止的车撞小女孩",
+                      "time":  "7-8s"
+                  }
+              ],
+    "c6_v2":  [
+                  {
+                      "level":  "major",
+                      "type":  "dialect",
+                      "desc":  "要求重庆话，未落实",
+                      "time":  ""
+                  }
+              ],
+    "c8_v2":  [
+                  {
+                      "level":  "critical",
+                      "type":  "duplicate_subject",
+                      "desc":  "出现两只黑猫",
+                      "time":  ""
+                  }
+              ],
+    "c7_v2":  [
+                  {
+                      "time":  "",
+                      "level":  "critical",
+                      "desc":  "把提示词当成台词让小猫说出",
+                      "type":  "prompt_read"
+                  }
+              ]
+}
