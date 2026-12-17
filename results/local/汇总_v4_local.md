@@ -1,6 +1,6 @@
 # 短剧评分 v4 本地运行汇总
 
-运行环境：Windows 本地 Python 3.10（numpy 1.26 / opencv 4.10 / faster-whisper small / RapidOCR / YuNet+SFace）
+运行环境：Windows 本地 Python 3.10（numpy 2.2.6 / opencv 4.10 / faster-whisper small / RapidOCR / YuNet+SFace）
 
 **总分 = 基础质量分 B × 合规系数**；任一 critical → 需重做。
 
