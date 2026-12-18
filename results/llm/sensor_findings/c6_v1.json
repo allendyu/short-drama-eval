@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "第4镜要求的唯一台词“我跳得最远！”在ASR转写中未匹配；ASR只识别出一段内容完全不同的短语音（相似度为0.0）。按规范，只有一句台词却未匹配，可能属于识别误差，因此只记 minor。",
+      "time": "",
+      "evidence": "required_dialogue[4]='我跳得最远！'; asr_segments[4.1-6.1]='Look how they're doing it!'; dialogue_best_similarity=0.0; dialogue_order_flag=false",
+      "source": "llm_sensor"
+    }
+  ],
+  "raw": {
+    "findings": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "第4镜要求的唯一台词“我跳得最远！”在ASR转写中未匹配；ASR只识别出一段内容完全不同的短语音（相似度为0.0）。按规范，只有一句台词却未匹配，可能属于识别误差，因此只记 minor。",
+        "evidence": "required_dialogue[4]='我跳得最远！'; asr_segments[4.1-6.1]='Look how they're doing it!'; dialogue_best_similarity=0.0; dialogue_order_flag=false"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1845,
+    "completion_tokens": 433,
+    "total_tokens": 2278,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 296
+    },
+    "prompt_cache_hit_tokens": 1664,
+    "prompt_cache_miss_tokens": 181
+  },
+  "model": "deepseek-flash",
+  "case": "c6",
+  "video": "v1",
+  "key": "c6_v1"
+}

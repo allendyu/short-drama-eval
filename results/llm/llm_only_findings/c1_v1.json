@@ -1,0 +1,9 @@
+{
+  "key": "c1_v1",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": []
+}

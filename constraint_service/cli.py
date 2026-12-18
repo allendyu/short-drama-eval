@@ -16,7 +16,10 @@ from .semantic_judge import (
     DEFAULT_MIN_CONFIDENCE,
     DEFAULT_VLM_MODEL,
     judge_video,
+    load_asr,
 )
+from .sensor_audit import build_sensor_packet, judge_sensor
+from .revisions import suggest_revisions
 
 
 def _configure(args: argparse.Namespace) -> Settings:
@@ -233,6 +236,117 @@ def cmd_judge(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    """研究轨道 B2：自动检测器只做传感器，LLM 裁决客观项（不读自动 verdict）。"""
+    s = Settings.from_env()
+    if not s.configured:
+        print("LLM 未配置：请设置 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL（或 .env）", file=sys.stderr)
+        return 2
+    client = OpenAIChatClient(s)
+    data_root = Path(args.data_root).resolve() if args.data_root else None
+    if not data_root or not data_root.exists():
+        print("audit 需要 --data-root（含 c0..c9/v*.mp4 与 prompt.txt）", file=sys.stderr)
+        return 2
+    scores_path = Path(args.scores).resolve()
+    items = json.loads(scores_path.read_text(encoding="utf-8-sig"))
+    out_dir = Path(args.out).resolve() if args.out else (Path.cwd() / "sensor_findings")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    asr_dir = Path(args.asr_dir).resolve() if args.asr_dir else None
+    wanted = {x.strip() for x in (args.cases or "").split(",") if x.strip()}
+    model = args.model or DEFAULT_VLM_MODEL
+    combined: dict[str, list[dict]] = {}
+    total = 0
+    for item in items:
+        case, video = item["case"], item["video"]
+        if wanted and case not in wanted:
+            continue
+        key = item["key"]
+        prompt_path = data_root / case / "prompt.txt"
+        prompt = prompt_path.read_text(encoding="utf-8", errors="ignore") if prompt_path.exists() else ""
+        segs = load_asr(asr_dir / f"a_{key}.asr.json") if asr_dir else []
+        packet = build_sensor_packet(item, prompt, segs)
+        rec = judge_sensor(client, packet, model=model)
+        rec.update({"case": case, "video": video, "key": key})
+        (out_dir / f"{key}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+        combined[key] = rec.get("findings", [])
+        total += len(combined[key])
+        print(f"{key}: findings={[(f['level'], f['type']) for f in combined[key]]}")
+        if args.json:
+            print(json.dumps(rec, ensure_ascii=False, indent=2))
+    summary = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "model": model,
+        "scores": str(scores_path),
+        "findings": combined,
+    }
+    (out_dir / "findings.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"done: {len(combined)} videos, {total} findings; out={out_dir}")
+    return 0
+
+
+def cmd_suggest(args: argparse.Namespace) -> int:
+    """把 findings + 画质参考变成带时间戳修改建议。"""
+    s = Settings.from_env()
+    if not s.configured:
+        print("LLM 未配置：请设置 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL（或 .env）", file=sys.stderr)
+        return 2
+    client = OpenAIChatClient(s)
+    findings_dir = Path(args.findings).resolve()
+    data_root = Path(args.data_root).resolve() if args.data_root else None
+    if not data_root or not data_root.exists():
+        print("suggest 需要 --data-root（含 c0..c9/prompt.txt）", file=sys.stderr)
+        return 2
+    scores = {}
+    if args.scores:
+        for it in json.loads(Path(args.scores).read_text(encoding="utf-8-sig")):
+            scores[it["key"]] = it
+    out_dir = Path(args.out).resolve() if args.out else (Path.cwd() / "revisions")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model = args.model or DEFAULT_VLM_MODEL
+    wanted = {x.strip() for x in (args.cases or "").split(",") if x.strip()}
+    keys = sorted(p.stem for p in findings_dir.glob("c*.json"))
+    combined: dict[str, list[dict]] = {}
+    total = 0
+    for key in keys:
+        case = key.split("_")[0]
+        if wanted and case not in wanted:
+            continue
+        rec = json.loads((findings_dir / f"{key}.json").read_text(encoding="utf-8"))
+        findings = rec.get("findings", [])
+        score = scores.get(key)
+        prompt_path = data_root / case / "prompt.txt"
+        prompt = prompt_path.read_text(encoding="utf-8", errors="ignore") if prompt_path.exists() else ""
+        res = suggest_revisions(client, prompt, findings, score=score, model=model)
+        if res.get("skipped"):
+            continue
+        out = {
+            "key": key,
+            "case": case,
+            "video": key.split("_", 1)[1],
+            "findings": findings,
+            "quality": {
+                "B": score.get("base") if score else None,
+                "quality_band": score.get("quality_band") if score else None,
+            },
+            "suggestions": res.get("suggestions", []),
+            "usage": res.get("usage"),
+            "model": res.get("model", model),
+            "error": res.get("error"),
+        }
+        (out_dir / f"{key}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        combined[key] = out["suggestions"]
+        total += len(out["suggestions"])
+        print(f"{key}: issues={len(findings)} quality={out['quality']['quality_band']} suggestions={len(out['suggestions'])}")
+        if args.json:
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+    (out_dir / "revisions.json").write_text(
+        json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "model": model, "revisions": combined}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"done: {len(combined)} videos, {total} suggestions; out={out_dir}")
+    return 0
+
+
 def cmd_schema(args: argparse.Namespace) -> int:
     data = ConstraintModel.model_json_schema()
     text = json.dumps(data, ensure_ascii=False, indent=2)
@@ -285,6 +399,26 @@ def build_parser() -> argparse.ArgumentParser:
     j.add_argument("--out", default=None, help="输出目录（默认 ./findings）")
     j.add_argument("--json", action="store_true", help="在 stdout 打印每条视频完整 JSON")
     j.set_defaults(func=cmd_judge)
+
+    au = sub.add_parser("audit", help="研究轨道 B2：传感器证据 → LLM 裁决客观项（不读自动 verdict）")
+    au.add_argument("--scores", required=True, help="含 dialogue/subtitle/face/bw 传感器诊断的 scores JSON")
+    au.add_argument("--data-root", default=None, help="含 c0..c9/prompt.txt 与 v*.mp4 的目录")
+    au.add_argument("--asr-dir", default=None, help="ASR 缓存目录（a_<case>_<video>.asr.json）")
+    au.add_argument("--cases", default=None, help="只跑指定案例，如 c6,c9")
+    au.add_argument("--model", default=None, help=f"模型（默认 {DEFAULT_VLM_MODEL}）")
+    au.add_argument("--out", default=None, help="输出目录（默认 ./sensor_findings）")
+    au.add_argument("--json", action="store_true", help="在 stdout 打印每条视频完整 JSON")
+    au.set_defaults(func=cmd_audit)
+
+    su = sub.add_parser("suggest", help="根据 findings + 画质参考生成带时间戳修改建议")
+    su.add_argument("--findings", required=True, help="findings 目录（cX_vY.json）")
+    su.add_argument("--scores", default=None, help="可选：scores JSON（提供 B/画质档）")
+    su.add_argument("--data-root", default=None, help="含 c0..c9/prompt.txt 的目录")
+    su.add_argument("--cases", default=None, help="只跑指定案例，如 c4,c6")
+    su.add_argument("--model", default=None, help=f"模型（默认 {DEFAULT_VLM_MODEL}）")
+    su.add_argument("--out", default=None, help="输出目录（默认 ./revisions）")
+    su.add_argument("--json", action="store_true", help="在 stdout 打印每条视频完整 JSON")
+    su.set_defaults(func=cmd_suggest)
 
     s = sub.add_parser("schema", help="输出约束模型 JSON Schema")
     s.add_argument("--out", default=None)

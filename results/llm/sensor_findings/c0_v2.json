@@ -1,0 +1,53 @@
+{
+  "findings": [
+    {
+      "level": "critical",
+      "type": "subtitle",
+      "desc": "提示词明确要求“没有字幕”，但底部 OCR 在 6 个采样帧中有 3 帧检出文字，达到一半，属于出现字幕。",
+      "time": "",
+      "evidence": "forbid.subtitle=true；subtitle_text_frames=3，subtitle_sampled_frames=6（3/6≥1/2）",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "critical",
+      "type": "duplicate",
+      "desc": "既未允许人群，同脸重复比例也偏高（0.194≥0.1），因此存在同脸重复问题。",
+      "time": "",
+      "evidence": "crowd_allowed=false；face_dup_ratio=0.194，face_main_clusters=3，face_expected_characters=4，face_sampled_frames=31",
+      "source": "llm_sensor"
+    }
+  ],
+  "raw": {
+    "findings": [
+      {
+        "level": "critical",
+        "type": "subtitle",
+        "desc": "提示词明确要求“没有字幕”，但底部 OCR 在 6 个采样帧中有 3 帧检出文字，达到一半，属于出现字幕。",
+        "evidence": "forbid.subtitle=true；subtitle_text_frames=3，subtitle_sampled_frames=6（3/6≥1/2）"
+      },
+      {
+        "level": "critical",
+        "type": "duplicate",
+        "desc": "既未允许人群，同脸重复比例也偏高（0.194≥0.1），因此存在同脸重复问题。",
+        "evidence": "crowd_allowed=false；face_dup_ratio=0.194，face_main_clusters=3，face_expected_characters=4，face_sampled_frames=31"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1353,
+    "completion_tokens": 968,
+    "total_tokens": 2321,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 797
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 457
+  },
+  "model": "deepseek-flash",
+  "case": "c0",
+  "video": "v2",
+  "key": "c0_v2"
+}

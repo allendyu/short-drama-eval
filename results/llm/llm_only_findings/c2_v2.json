@@ -1,0 +1,29 @@
+{
+  "key": "c2_v2",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "extra_character",
+      "desc": "VLM：不得出现额外的马夫或同主体重复",
+      "time": "11.0-13.0s",
+      "source": "vlm",
+      "constraint_id": "C29",
+      "confidence": 0.97,
+      "evidence": "t=11.0s至13.0s整段画面中同时出现两个完全相同的马夫（同样斗笠、同样灰褐交领短衫、同样绳结与背篓带、同一张脸），左右并排各占画面一半，属于“同主体重复/额外马夫”，明显违反约束。t=0.0-8.0s段仅有一名马夫（正常），t=8.5-10.5s为项链特写、t=13.5-15.0s为女子面部特写，均无马夫画面。"
+    },
+    {
+      "level": "critical",
+      "type": "prompt_read",
+      "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+      "time": "0.1-5.1s",
+      "source": "llm_text",
+      "confidence": 0.97,
+      "evidence": "ASR开头将角色设定提示词“高情商的冷血骗子，连环骗局的设计者和主角”以近似音念出（转写为“高情上的冷血片子,连环片绝的设计者”），随后才接正常台词“这马真漂亮！怎么卖？”，属于成段念出提示词正文。"
+    }
+  ]
+}

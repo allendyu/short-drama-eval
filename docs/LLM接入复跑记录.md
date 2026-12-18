@@ -3,6 +3,8 @@
 > 2026-12-17 ｜ 模型：`deepseek-chat`（`https://api.deepseek.com`，OpenAI 协议；服务端实际返回 `deepseek-flash` / DeepSeek-V4.1-Flash）｜ 10 条提示词 → 10 份独立约束模型 → 21 条重新评分
 >
 > API Key 仅写入本地 `.env`（已 gitignore），未进入仓库。
+>
+> **v4.1 口径（2026-12-18）**：本记录是约束模型接入阶段；评分口径已改为“合规与质量分开 + 低分保护线”，并新增 LLM-only 研究轨道。当前结论见 [v4.1 整改记录](v4.1_整改与LLM_only实验.md)。
 
 ## 1. 这次做了什么
 

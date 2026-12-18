@@ -1,0 +1,23 @@
+{
+  "findings": [],
+  "raw": {
+    "findings": []
+  },
+  "usage": {
+    "prompt_tokens": 1506,
+    "completion_tokens": 100,
+    "total_tokens": 1606,
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 93
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 866
+  },
+  "model": "deepseek-flash",
+  "case": "c5",
+  "video": "v1",
+  "key": "c5_v1"
+}

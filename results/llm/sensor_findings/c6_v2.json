@@ -1,0 +1,67 @@
+{
+  "findings": [
+    {
+      "level": "critical",
+      "type": "duplicate",
+      "desc": "同脸重复比例达 0.52，明显超过阈值；主脸聚类 2 个，超过预期角色数 1，且并非人群场景可作豁免，因此属于同脸重复。",
+      "time": "",
+      "evidence": "face_dup_ratio=0.52，face_main_clusters=2，face_expected_characters=1，crowd_allowed=false",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "critical",
+      "type": "style_bw",
+      "desc": "要求黑白质感，但采样帧中检测到人脸和画面出现彩色，彩色占比偏高。",
+      "time": "",
+      "evidence": "bw_required=true，bw_face_color_frames=2（≥1），bw_color_ratio=0.75",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "唯一要求台词“我跳得最远！”与 ASR 转写相似度极低；但只有 1 句台词且 ASR 可能识别误差，因此按 rubric 仅记 minor。",
+      "time": "",
+      "evidence": "required_dialogue[0]='我跳得最远！'，dialogue_best_similarity=0.095，ASR='整支的数字要不然可以刹菜高得起了'",
+      "source": "llm_sensor"
+    }
+  ],
+  "raw": {
+    "findings": [
+      {
+        "level": "critical",
+        "type": "duplicate",
+        "desc": "同脸重复比例达 0.52，明显超过阈值；主脸聚类 2 个，超过预期角色数 1，且并非人群场景可作豁免，因此属于同脸重复。",
+        "evidence": "face_dup_ratio=0.52，face_main_clusters=2，face_expected_characters=1，crowd_allowed=false"
+      },
+      {
+        "level": "critical",
+        "type": "style_bw",
+        "desc": "要求黑白质感，但采样帧中检测到人脸和画面出现彩色，彩色占比偏高。",
+        "evidence": "bw_required=true，bw_face_color_frames=2（≥1），bw_color_ratio=0.75"
+      },
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "唯一要求台词“我跳得最远！”与 ASR 转写相似度极低；但只有 1 句台词且 ASR 可能识别误差，因此按 rubric 仅记 minor。",
+        "evidence": "required_dialogue[0]='我跳得最远！'，dialogue_best_similarity=0.095，ASR='整支的数字要不然可以刹菜高得起了'"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1849,
+    "completion_tokens": 576,
+    "total_tokens": 2425,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 312
+    },
+    "prompt_cache_hit_tokens": 1664,
+    "prompt_cache_miss_tokens": 185
+  },
+  "model": "deepseek-flash",
+  "case": "c6",
+  "video": "v2",
+  "key": "c6_v2"
+}

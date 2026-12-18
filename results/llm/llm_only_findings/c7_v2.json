@@ -1,0 +1,27 @@
+{
+  "key": "c7_v2",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "prompt_read",
+      "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+      "time": "0.0-4.0s",
+      "source": "llm_text",
+      "confidence": 0.95,
+      "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。"
+    },
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "第2镜要求台词“像。很像咪。”，ASR 仅在后两段检出“象”“很像迷”，内容基本对应但缺字/错字，判为台词部分不准。",
+      "time": "",
+      "evidence": "asr_segments 4-5s：\"象\"、5-6s：\"很像迷\"；dialogue_best_similarity=0.571",
+      "source": "llm_sensor"
+    }
+  ]
+}

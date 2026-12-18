@@ -1,0 +1,57 @@
+{
+  "key": "c0_v1",
+  "case": "c0",
+  "video": "v1",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "duplicate",
+      "desc": "未允许同脸重复（crowd_allowed=false），但同脸重复比例达 0.258，明显超过 0.1；主脸聚类仅 3 个，少于 4 个预期角色，说明不同角色之间复用了同一张脸。",
+      "time": "",
+      "evidence": "face_dup_ratio=0.258；face_main_clusters=3；face_expected_characters=4；face_sampled_frames=31；crowd_allowed=false",
+      "source": "llm_sensor"
+    }
+  ],
+  "quality": {
+    "B": 0.7795,
+    "quality_band": "正常"
+  },
+  "suggestions": [
+    {
+      "time": "全片（需人工定位具体镜头，优先排查镜头1多人同框段：运输使+两名随从）",
+      "issue": "不同角色复用了同一张脸：预期4个角色（皇帝、贵妃、运输使、随从）但主脸聚类仅3个，同脸重复比例0.258远超0.1阈值，且 crowd_allowed=false 不允许同脸重复",
+      "action": "逐镜头人脸聚类定位复用脸的角色（重点查运输使、随从1、随从2之间是否共用一张脸，其次是皇帝与运输使/随从混脸）。对由错误脸生成的片段重新生成：在生成时按角色显式绑定身份参考图——皇帝=参考2、贵妃=参考3、运输使=参考4、随从1=参考5、随从2=参考6，一句/一镜只允许绑定一个角色参考，禁止同一 seed/同一底图跨角色复用；镜头1两人随从必须分别指定参考5与参考6两张不同底图",
+      "priority": "高",
+      "expected_effect": "4个角色各自形成独立主脸聚类（face_main_clusters≥4），同脸重复比例降至0.1以下，消除观众认错角色的风险"
+    },
+    {
+      "time": "需人工定位（重生成前的排查环节）",
+      "issue": "现有聚类证据无法定位具体出错的镜头时间点，直接全片重生成成本高",
+      "action": "对31个采样帧做带时间戳的人脸比对，输出每帧-每角色的脸ID表，标出所有与角色参考图不匹配或跨角色同ID的片段，形成重生成清单后再执行重生成，避免整片盲重做",
+      "priority": "中",
+      "expected_effect": "产出精确到镜头/时间段的重生成清单，减少无效重生成，缩短返工周期"
+    },
+    {
+      "time": "全片（重生成完成后复检）",
+      "issue": "缺少重生成后的角色一致性验收闭环，可能残留同脸复用",
+      "action": "重生成完成后重新跑人脸聚类校验，确认 face_main_clusters≥4、face_dup_ratio<0.1 且四角色与参考2/3/4/5/6一一对应；对仍超标片段做单镜头局部重生成，直至达标再进入配音/剪辑流程",
+      "priority": "中",
+      "expected_effect": "确保交付版本角色身份唯一且与参考图一致，避免二次返工"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 705,
+    "completion_tokens": 906,
+    "total_tokens": 1611,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 396
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 577
+  },
+  "model": "deepseek-flash",
+  "error": null
+}

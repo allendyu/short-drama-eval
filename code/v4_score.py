@@ -16,6 +16,11 @@ WAVDIR = pathlib.Path(os.environ.get("V4_WAV") or (BASE / "wav"))
 OUT = pathlib.Path(os.environ.get("V4_OUT") or (BASE / "scores_v4.json"))
 FINDINGS_DIR = os.environ.get("V4_FINDINGS_DIR") or ""
 _manual_override = os.environ.get("V4_MANUAL_FILE") or ""
+COMPLIANCE_MODE = (os.environ.get("V4_COMPLIANCE_MODE") or "hybrid").strip().lower()
+if COMPLIANCE_MODE not in ("hybrid", "llm"):
+    COMPLIANCE_MODE = "hybrid"
+QUALITY_FLOOR = float(os.environ.get("V4_QUALITY_FLOOR") or 0.55)
+QUALITY_LOW = float(os.environ.get("V4_QUALITY_LOW") or 0.65)
 
 # assets: explicit env -> code/assets -> assets -> base
 _cands = []
@@ -337,16 +342,28 @@ def bw_judge(path, spec):
     return {"ok": True, "face_color_frames": fc, "color_ratio": round(color / max(total, 1), 3),
             "frames": total}
 
-def verdict(b, crit, major, minor):
-    if crit: return "需重做"
-    if b < 0.55 or major >= 3: return "需重做"
-    if b < 0.65 or major >= 1: return "建议修改"
+def compliance_verdict(crit, major, minor):
+    """只看合规 findings；质量分不参与这里。"""
+    if crit or major >= 3: return "需重做"
+    if major >= 1: return "建议修改"
+    return "通过"
+
+def quality_band(b):
+    """画质保护线：<floor 不可用（需重做/超分）；<low 偏低（建议修改）；否则正常。"""
+    if b < QUALITY_FLOOR: return "不可用"
+    if b < QUALITY_LOW: return "偏低"
+    return "正常"
+
+def final_verdict(comp_v, qband):
+    """合规结论 + 画质保护线；质量分不再用“总分阈值”参与。"""
+    if comp_v == "需重做" or qband == "不可用": return "需重做"
+    if comp_v == "建议修改" or qband == "偏低": return "建议修改"
     return "通过"
 
 items = []
 only = sorted(x.strip() for x in os.environ.get("ONLY_CASES", "").split(",") if x.strip())
 constraints_dir = os.environ.get("V4_CONSTRAINTS_DIR") or ""
-no_manual = os.environ.get("V4_NO_MANUAL", "").strip().lower() in ("1", "true", "yes")
+no_manual = (COMPLIANCE_MODE == "llm") or (os.environ.get("V4_NO_MANUAL", "").strip().lower() in ("1", "true", "yes"))
 for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(p.name[1:])):
     if only and case.name not in only:
         continue
@@ -368,33 +385,43 @@ for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(
           "src", spec_source, flush=True)
     for v in sorted(case.glob("v*.mp4")):
         key = f"{case.name}_{v.stem}"
-        segs = transcribe(v)
-        d = dialogue_judge(segs, spec)
-        rd = read_prompt_judge(segs, spec)
-        sb = subtitle_judge(v)
-        fa = face_judge(v, spec)
-        bw = bw_judge(v, spec)
+        if COMPLIANCE_MODE == "llm":
+            # 研究轨道：自动规则不产出 verdict；只加载 LLM/VLM findings
+            segs = []
+            d = {"rated": [], "missing": 0, "partial": 0, "extra_ratio": None, "critical": False, "major": False}
+            rd = {"coverage": 0.0, "read": False}
+            sb = {"frames": 0, "text_frames": 0, "has_subtitle": False}
+            fa = {"ok": False}
+            bw = {"ok": True, "face_color_frames": 0, "color_ratio": None, "frames": 0}
+        else:
+            segs = transcribe(v)
+            d = dialogue_judge(segs, spec)
+            rd = read_prompt_judge(segs, spec)
+            sb = subtitle_judge(v)
+            fa = face_judge(v, spec)
+            bw = bw_judge(v, spec)
         prev = PREV.get(key, {}).get("scores", {})
         T = prev.get("T", 0.6); S = prev.get("S", 0.6); I = prev.get("I", 0.7); A = prev.get("A", 0.6)
         B = 0.35 * T + 0.25 * S + 0.25 * I + 0.15 * A
         crit, major, minor = [], [], []
-        if d["critical"]:
-            crit.append({"type": "dialogue", "desc": f"台词缺失 {d['missing']} 句 / 顺序错", "time": ""})
-        if rd["read"]:
-            crit.append({"type": "prompt_read", "desc": f"疑似把提示词当旁白/台词念出（覆盖 {rd['coverage']}）", "time": ""})
-        if spec["forbid"]["subtitle"] and sb["has_subtitle"]:
-            crit.append({"type": "subtitle", "desc": "提示词要求无字幕，但检出字幕", "time": ""})
-        if (not spec["has_dialogue"]) and sb["has_subtitle"] and not spec["forbid"]["subtitle"]:
-            crit.append({"type": "unrequested_subtitle", "desc": "提示词未要求字幕，但检出字幕", "time": ""})
-        if spec["bw"] and (bw.get("face_color_frames", 0) >= 2 or (bw.get("color_ratio") or 0) > 0.3):
-            crit.append({"type": "style_bw", "desc": "要求黑白，但人物/画面出现彩色", "time": ""})
-        if fa.get("ok") and not spec["crowd"]:
-            if fa.get("dup_ratio", 0) > 0.05:
-                crit.append({"type": "duplicate", "desc": f"同脸同帧重复（{fa['dup_ratio']}）", "time": ""})
-        if not spec["has_dialogue"] and len(norm("".join(t for _, _, t in segs))) > 12:
-            crit.append({"type": "unrequested_voice", "desc": "提示词无台词，却有明显人声/旁白", "time": ""})
-        if d.get("partial"):
-            minor.append({"type": "dialogue_partial", "desc": f"台词部分不准（{d['partial']} 句）", "time": ""})
+        if COMPLIANCE_MODE != "llm":
+            if d["critical"]:
+                crit.append({"type": "dialogue", "desc": f"台词缺失 {d['missing']} 句 / 顺序错", "time": ""})
+            if rd["read"]:
+                crit.append({"type": "prompt_read", "desc": f"疑似把提示词当旁白/台词念出（覆盖 {rd['coverage']}）", "time": ""})
+            if spec["forbid"]["subtitle"] and sb["has_subtitle"]:
+                crit.append({"type": "subtitle", "desc": "提示词要求无字幕，但检出字幕", "time": ""})
+            if (not spec["has_dialogue"]) and sb["has_subtitle"] and not spec["forbid"]["subtitle"]:
+                crit.append({"type": "unrequested_subtitle", "desc": "提示词未要求字幕，但检出字幕", "time": ""})
+            if spec["bw"] and (bw.get("face_color_frames", 0) >= 2 or (bw.get("color_ratio") or 0) > 0.3):
+                crit.append({"type": "style_bw", "desc": "要求黑白，但人物/画面出现彩色", "time": ""})
+            if fa.get("ok") and not spec["crowd"]:
+                if fa.get("dup_ratio", 0) > 0.05:
+                    crit.append({"type": "duplicate", "desc": f"同脸同帧重复（{fa['dup_ratio']}）", "time": ""})
+            if not spec["has_dialogue"] and len(norm("".join(t for _, _, t in segs))) > 12:
+                crit.append({"type": "unrequested_voice", "desc": "提示词无台词，却有明显人声/旁白", "time": ""})
+            if d.get("partial"):
+                minor.append({"type": "dialogue_partial", "desc": f"台词部分不准（{d['partial']} 句）", "time": ""})
         sem = []
         if FINDINGS_DIR:
             fpath = pathlib.Path(FINDINGS_DIR) / f"{key}.json"
@@ -412,14 +439,21 @@ for case in sorted([p for p in ROOT.iterdir() if p.is_dir()], key=lambda p: int(
         comp = 1 - 0.25 * len(crit) - 0.10 * len(major) - 0.03 * len(minor)
         comp = clamp(comp)
         total = B * comp
+        comp_v = compliance_verdict(len(crit), len(major), len(minor))
+        qband = quality_band(B)
         items.append({"case": case.name, "video": v.stem, "key": key, "spec": spec,
                       "spec_source": spec_source,
+                      "mode": COMPLIANCE_MODE,
                       "dialogue": d, "read": rd, "subtitle": sb, "face": fa, "bw": bw,
                       "base": round(B, 4), "compliance": round(comp, 3),
+                      "compliance_verdict": comp_v,
+                      "quality_band": qband,
+                      "quality_floor": QUALITY_FLOOR, "quality_low": QUALITY_LOW,
                       "total": round(total, 4), "crit": crit, "major": major, "minor": minor,
-                      "verdict": verdict(total, len(crit), len(major), len(minor))})
+                      "verdict": final_verdict(comp_v, qband)})
         print(key, "B", round(B, 3), "comp", round(comp, 2), "total", round(total, 3),
-              "verdict", items[-1]["verdict"], "crit", [c["type"] for c in crit], flush=True)
+              "comp_v", comp_v, "quality", qband, "verdict", items[-1]["verdict"],
+              "crit", [c["type"] for c in crit], flush=True)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")

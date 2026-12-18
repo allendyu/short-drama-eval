@@ -1,0 +1,66 @@
+{
+  "key": "c7_v2",
+  "case": "c7",
+  "video": "v2",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "prompt_read",
+      "desc": "LLM：把提示词说明/镜头或负面提示词当台词念出",
+      "time": "0.0-4.0s",
+      "source": "llm_text",
+      "confidence": 0.95,
+      "evidence": "ASR前段出现“全城禁止出现字幕”“禁止配批夫屯碎屋”，明显是把提示词中的“全程禁止出现字幕”“禁止背景音乐/配乐”等说明文字当成台词念出；后段“象”“很像迷”才是要求台词“像。很像咪。”的近似转写。"
+    },
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "第2镜要求台词“像。很像咪。”，ASR 仅在后两段检出“象”“很像迷”，内容基本对应但缺字/错字，判为台词部分不准。",
+      "time": "",
+      "evidence": "asr_segments 4-5s：\"象\"、5-6s：\"很像迷\"；dialogue_best_similarity=0.571",
+      "source": "llm_sensor"
+    }
+  ],
+  "quality": {
+    "B": 0.8185,
+    "quality_band": "正常"
+  },
+  "suggestions": [
+    {
+      "time": "0.0-4.0s",
+      "issue": "音频中把提示词说明与负面提示词当作台词念出，导致出现违规人声内容",
+      "action": "对该时间段音轨做强制人声清除：删掉错误朗读段，保留真实环境音；若环境音被污染，则重新生成/补录环境音床并回贴到0.0-4.0s，确保不引入BGM、配乐与额外音效。",
+      "priority": "高",
+      "expected_effect": "消除提示词误读人声，0.0-4.0s仅保留真实环境音，避免审核与观感问题。"
+    },
+    {
+      "time": "4.0-6.0s",
+      "issue": "第2镜台词内容不完整/错字，ASR仅检出“象”“很像迷”，与要求“像。很像咪。”不一致",
+      "action": "对4.0-6.0s进行重配音：用参考音色重新生成或人工补录“像。很像咪。”，并回贴到原口型时间点；重配音后做口型小幅对齐，保持MoMo嘴部自然小幅动作。",
+      "priority": "高",
+      "expected_effect": "台词内容完整准确、音色一致，与画面口型基本同步。"
+    },
+    {
+      "time": "全片",
+      "issue": "需确保修改后仍满足“无字幕、无BGM/配乐/音效、保留真实环境音”的交付规范",
+      "action": "在音频回贴后做全片复检：确认字幕轨为空、无BGM/配乐/额外音效轨，仅保留环境音；必要时输出带环境音的无字幕母版。",
+      "priority": "中",
+      "expected_effect": "避免修掉误读人声后又引入字幕或BGM等违规元素，保证成片符合提示词约束。"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 953,
+    "completion_tokens": 696,
+    "total_tokens": 1649,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 304
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 569
+  },
+  "model": "deepseek-flash",
+  "error": null
+}

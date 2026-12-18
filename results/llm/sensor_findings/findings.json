@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-18T02:44:55.101998+00:00",
+  "model": "deepseek-flash",
+  "scores": "C:\\Users\\Allen_work\\Desktop\\专业团队\\short-drama-eval-v4\\results\\llm\\scores_v4_semantic.json",
+  "findings": {
+    "c0_v1": [
+      {
+        "level": "critical",
+        "type": "duplicate",
+        "desc": "未允许同脸重复（crowd_allowed=false），但同脸重复比例达 0.258，明显超过 0.1；主脸聚类仅 3 个，少于 4 个预期角色，说明不同角色之间复用了同一张脸。",
+        "time": "",
+        "evidence": "face_dup_ratio=0.258；face_main_clusters=3；face_expected_characters=4；face_sampled_frames=31；crowd_allowed=false",
+        "source": "llm_sensor"
+      }
+    ],
+    "c0_v2": [
+      {
+        "level": "critical",
+        "type": "subtitle",
+        "desc": "提示词明确要求“没有字幕”，但底部 OCR 在 6 个采样帧中有 3 帧检出文字，达到一半，属于出现字幕。",
+        "time": "",
+        "evidence": "forbid.subtitle=true；subtitle_text_frames=3，subtitle_sampled_frames=6（3/6≥1/2）",
+        "source": "llm_sensor"
+      },
+      {
+        "level": "critical",
+        "type": "duplicate",
+        "desc": "既未允许人群，同脸重复比例也偏高（0.194≥0.1），因此存在同脸重复问题。",
+        "time": "",
+        "evidence": "crowd_allowed=false；face_dup_ratio=0.194，face_main_clusters=3，face_expected_characters=4，face_sampled_frames=31",
+        "source": "llm_sensor"
+      }
+    ],
+    "c0_v3": [],
+    "c1_v1": [],
+    "c1_v2": [],
+    "c2_v1": [],
+    "c2_v2": [],
+    "c3_v1": [],
+    "c3_v2": [],
+    "c4_v1": [],
+    "c4_v2": [],
+    "c5_v1": [],
+    "c5_v2": [],
+    "c6_v1": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "第4镜要求的唯一台词“我跳得最远！”在ASR转写中未匹配；ASR只识别出一段内容完全不同的短语音（相似度为0.0）。按规范，只有一句台词却未匹配，可能属于识别误差，因此只记 minor。",
+        "time": "",
+        "evidence": "required_dialogue[4]='我跳得最远！'; asr_segments[4.1-6.1]='Look how they're doing it!'; dialogue_best_similarity=0.0; dialogue_order_flag=false",
+        "source": "llm_sensor"
+      }
+    ],
+    "c6_v2": [
+      {
+        "level": "critical",
+        "type": "duplicate",
+        "desc": "同脸重复比例达 0.52，明显超过阈值；主脸聚类 2 个，超过预期角色数 1，且并非人群场景可作豁免，因此属于同脸重复。",
+        "time": "",
+        "evidence": "face_dup_ratio=0.52，face_main_clusters=2，face_expected_characters=1，crowd_allowed=false",
+        "source": "llm_sensor"
+      },
+      {
+        "level": "critical",
+        "type": "style_bw",
+        "desc": "要求黑白质感，但采样帧中检测到人脸和画面出现彩色，彩色占比偏高。",
+        "time": "",
+        "evidence": "bw_required=true，bw_face_color_frames=2（≥1），bw_color_ratio=0.75",
+        "source": "llm_sensor"
+      },
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "唯一要求台词“我跳得最远！”与 ASR 转写相似度极低；但只有 1 句台词且 ASR 可能识别误差，因此按 rubric 仅记 minor。",
+        "time": "",
+        "evidence": "required_dialogue[0]='我跳得最远！'，dialogue_best_similarity=0.095，ASR='整支的数字要不然可以刹菜高得起了'",
+        "source": "llm_sensor"
+      }
+    ],
+    "c7_v1": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "MoMo 的台词内容基本呈现，但 ASR 识别与要求文本存在个别错字/缺字（“咪”识别为“迷”），属于台词部分不准。",
+        "time": "",
+        "evidence": "required_dialogue=“像。很像咪。”；asr_segments=[“像”,”很像迷”]；dialogue_best_similarity=0.571；dialogue_order_flag=false",
+        "source": "llm_sensor"
+      }
+    ],
+    "c7_v2": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "第2镜要求台词“像。很像咪。”，ASR 仅在后两段检出“象”“很像迷”，内容基本对应但缺字/错字，判为台词部分不准。",
+        "time": "",
+        "evidence": "asr_segments 4-5s：\"象\"、5-6s：\"很像迷\"；dialogue_best_similarity=0.571",
+        "source": "llm_sensor"
+      }
+    ],
+    "c8_v1": [],
+    "c8_v2": [],
+    "c9_v1": [],
+    "c9_v2": [
+      {
+        "level": "critical",
+        "type": "unrequested_subtitle",
+        "desc": "提示词未要求字幕且 has_dialogue_requirement=false、forbid.subtitle=false，但底部 OCR 在 6 个采样帧中有 3 帧检出文字（达到一半），属于未要求字幕却出现字幕。",
+        "time": "",
+        "evidence": "subtitle_text_frames=3, subtitle_sampled_frames=6（3/6）；has_dialogue_requirement=false, forbid.subtitle=false",
+        "source": "llm_sensor"
+      },
+      {
+        "level": "critical",
+        "type": "unrequested_voice",
+        "desc": "提示词无任何台词/人声要求（has_dialogue_requirement=false），但 ASR 检出 0.2–3.2 秒约 3 秒的连续非空说话人声，属未要求人声。",
+        "time": "",
+        "evidence": "asr_segments=[[0.2,3.2,\"只守才你我人一邊記令他睡啊\"]]；has_dialogue_requirement=false",
+        "source": "llm_sensor"
+      }
+    ]
+  }
+}

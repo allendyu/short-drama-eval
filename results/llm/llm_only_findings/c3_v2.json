@@ -1,0 +1,20 @@
+{
+  "key": "c3_v2",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "extra_character",
+      "desc": "VLM：除郑晚棠外不得出现其他角色",
+      "time": "12.6-15.1s",
+      "source": "vlm",
+      "constraint_id": "C03",
+      "confidence": 0.88,
+      "evidence": "t=12.58-12.83仅见戴眼镜短发主角在左侧，红帽搭在右侧空座椅头枕；t=13.08后镜头变化，红帽进入左前景并遮住左侧人物头部，帽下/下方可见深色头发、颈肩及浅色装甲手臂在操作台；同时右侧持续可见另一名短发、穿浅色装甲的人物头部、肩背和手臂。t=13.33-14.83两人同框，红帽为戴在人头上而非空椅。"
+    }
+  ]
+}

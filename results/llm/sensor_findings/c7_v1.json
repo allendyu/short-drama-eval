@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "MoMo 的台词内容基本呈现，但 ASR 识别与要求文本存在个别错字/缺字（“咪”识别为“迷”），属于台词部分不准。",
+      "time": "",
+      "evidence": "required_dialogue=“像。很像咪。”；asr_segments=[“像”,”很像迷”]；dialogue_best_similarity=0.571；dialogue_order_flag=false",
+      "source": "llm_sensor"
+    }
+  ],
+  "raw": {
+    "findings": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "MoMo 的台词内容基本呈现，但 ASR 识别与要求文本存在个别错字/缺字（“咪”识别为“迷”），属于台词部分不准。",
+        "evidence": "required_dialogue=“像。很像咪。”；asr_segments=[“像”,”很像迷”]；dialogue_best_similarity=0.571；dialogue_order_flag=false"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 472,
+    "total_tokens": 1853,
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 365
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 741
+  },
+  "model": "deepseek-flash",
+  "case": "c7",
+  "video": "v1",
+  "key": "c7_v1"
+}

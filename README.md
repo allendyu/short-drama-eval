@@ -1,25 +1,40 @@
-# 短剧成片评分 v4：约束验收 × 质量基础
+# 短剧成片评分 v4.1：合规优先 × 质量参考（含 LLM-only 研究轨道）
 
 > 10 个案例 / 21 条 AI 短剧成片 ｜ 16 条人工基准 **16/16 一致** ｜ 通过 10、建议修改 1、需重做 10
+>
+> **v4.1 更新**：合规结论与质量分分开；质量仅保留低分保护线（B＜0.55 不可用、0.55≤B＜0.65 偏低）；新增 **LLM-only 研究轨道**（自动规则只作传感器证据、不产出 verdict、不加载人工 findings），同样 **16/16**、21 条结论 **21/21** 与混合基线一致。详见 [v4.1 整改记录](docs/v4.1_整改与LLM_only实验.md)。
 
 这套方案把评分对象从“这条视频好不好”改成两个问题：
 
 1. **它有没有做到提示词要求的事、有没有做提示词禁止的事？**（约束验收）
 2. **画面、稳定、参考一致、音频这些质量项如何？**（质量基础）
 
-总分 = **基础质量分 B × 合规系数**。违规不再被平均分稀释，多余内容只扣分、不加分。
+合规结论由 findings 决定；质量分 B 单独参考；`总分(参考)=100×B×合规系数` 只用于排序。违规不再被平均分稀释，多余内容只扣分、不加分。
 
 > 相关讨论：[MicroDramaEval issue #6](https://github.com/ThinkFlowLab/MicroDramaEval/issues/6)
 >
 > 数据说明：本仓库不包含 10 个案例的原始视频（私有批次）；代码、提示词解析结果、判定逻辑、分数与校准结果全部在仓库内。
 >
-> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型，已附 mock 服务与 26 个测试。
+> 新增：[约束模型服务（OpenAI 协议 / API Key）](constraint_service/README.md)：把每条提示词编译成独立约束模型；支持 `judge`（语义判定）、`audit`（传感器证据 → LLM 裁决）、`suggest`（带时间戳修改建议）；共 31 个测试。
 
 ---
 
 ## 1. 结果速览
 
-### 1.1 21 条评分结果（Colab 参考结果）
+### 1.1 v4.1 两条轨道
+
+| 轨道 | 自动规则 verdict | 人工 findings | 16 条校准 | 21 条结论 | findings | 说明 |
+|---|---|---|---|---|---|---|
+| **A. 混合轨道** | 参与评分 | 2 条残留（c5_v2 质量、c6_v2 方言） | **16/16** | 10 / 1 / 10 | 22（自动 + VLM/LLM + 人工） | 生产对照 |
+| **B. LLM-only 研究轨道（B2）** | **不参与**；只作传感器证据 | **不加载** | **16/16** | 10 / 1 / 10 | 20（9 条 VLM/LLM 语义 + 11 条 LLM 传感器裁决） | 验证“LLM 检测与偏好一致” |
+
+- 16 条校准与 21 条结论：两条轨道均与人工基准一致；
+- 问题级（相对原规则基线 20 条 findings）：LLM-only 匹配 **16/20（80%）**；缺 c2_v2/c4_v1 台词 partial、c5_v2 质量、c6_v2 方言；多出 c0_v2 字幕、c4_v2 prompt_read、c6_v1/c6_v2 partial，待人工裁决；详见 [问题级对比](results/llm/llm_only_issue_eval.md)；
+- 画质保护线：当前无 `B<0.55` 样本；c5_v2（B=0.61）、c6_v1（B=0.64）为“偏低”，c5_v2 因此建议修改；
+- 两条轨道的报告：[混合轨道](results/llm/v5_hybrid/汇总_v4.md)、[LLM-only](results/llm/v5_llm_only/汇总_v4.md)；
+- **限制**：21 条仍是设计内样本；VLM 的 focus/策略仍是设计期人工配置；没有留出集/双人标注/重复稳定性实验。LLM-only 是对“混合方案去除自动 verdict + 人工”的可行性验证，不是泛化证明。
+
+### 1.2 v4 规则基线（历史，Colab 参考结果）
 
 | 案例 | 视频 | B | 合规 | 总分 | 结论 | critical / major |
 |---|---|---|---|---|---|---|
@@ -123,18 +138,26 @@
 ```
 B = 0.35·T + 0.25·S + 0.25·I + 0.15·A
 合规系数 = max(0, 1 − 0.25×critical − 0.10×major − 0.03×minor)
-总分 = B × 合规系数
+总分(参考) = 100 × B × 合规系数        # 只用于排序/参考，不决定结论
 ```
 
-| 条件 | 结论 |
+| 合规结论（只看 findings） | 结果 |
 |---|---|
-| 任一 critical | 需重做 |
-| 无 critical，总分 <55 或 major ≥3 | 需重做 |
-| 无 critical，55 ≤ 总分 <65 或 major 1–2 | 建议修改 |
-| 无 critical，总分 ≥65 | 通过 |
+| 任一 critical 或 major ≥3 | 需重做 |
+| major 1–2 | 建议修改 |
+| 其余 | 通过 |
+
+| 画质档（只看 B） | 结果 |
+|---|---|
+| B < 0.55（默认 `V4_QUALITY_FLOOR`） | 不可用 → 需重做（先超分/处理） |
+| 0.55 ≤ B < 0.65（默认 `V4_QUALITY_LOW`） | 偏低 → 建议修改 |
+| B ≥ 0.65 | 正常 |
+
+**最终结论** = 合规结论 + 画质保护线：`需重做` 优先于 `建议修改`，`建议修改` 优先于 `通过`。质量分不再通过“总分 55/65 阈值”决定结论；`minor` 只影响合规系数/参考分，不单独触发建议修改。
 
 - T 成像/美学、S 主体/背景一致性、I 参考相似度、A 音频质量（来源：`code/assets/correct_scores.json`，为前序 VBench/CLIP/音频结果；完整 VBench 六维未跑全，详见“局限”）。
-- 分数与结论分离：critical 决定“能不能用”，分数反映“整体质量”。
+- 分数与结论分离：合规决定“对不对/能不能用”，质量 B 只作参考；低分保护线用于“低到不可用”的情况（c5_v2 B=0.61 → 建议修改；无当前 B<0.55 样本）。
+- 阈值可用 `V4_QUALITY_FLOOR` / `V4_QUALITY_LOW` 调整；若只保留一条不可用线，把两者都设为 0.55。
 
 ---
 
@@ -188,7 +211,7 @@ data/README.md             # 数据布局（视频不随仓库）
 data/prompts/c0..c9/       # 10 条原始提示词（约束服务直接可用）
 constraint_service/        # LLM 约束模型服务（OpenAI 协议 / API Key）
   api.py / cli.py / ...    # 约束服务 API、CLI、schema、builder
-  tests/                   # mock OpenAI 服务与 26 个自动化测试
+  tests/                   # mock OpenAI 服务与 31 个自动化测试
 models/README.md           # 模型来源与哈希
 requirements.txt
 ```
@@ -238,15 +261,55 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 | `V4_ASSETS` | 自动查找 `code/assets` | 三个 JSON 资产所在目录 |
 | `ONLY_CASES` | 空（全部） | 单案例调试，如 `c5,c6` |
 | `V4_CONSTRAINTS_DIR` | 空（用规则解析） | 指向 `constraints/`，用 LLM 约束模型的 `derived.v4_spec` 评分 |
-| `V4_NO_MANUAL` | 空 | 设为 `1` 时不加载 `manual_findings.json`（用于观察自动覆盖） |
-| `V4_FINDINGS_DIR` | 空 | 指向 `results/llm/semantic_findings/`，加载 VLM/LLM 约束级判定 findings |
+| `V4_NO_MANUAL` | 空 | 设为 `1` 时不加载人工清单；`V4_COMPLIANCE_MODE=llm` 强制不加载 |
+| `V4_FINDINGS_DIR` | 空 | findings 目录；混合轨道用 `results/llm/semantic_findings`，LLM-only 用 `results/llm/llm_only_findings` |
 | `V4_MANUAL_FILE` | `code/assets/manual_findings.json` | 覆盖人工清单路径；语义版使用 `manual_findings_residual.json` |
+| `V4_COMPLIANCE_MODE` | `hybrid` | `hybrid`=自动规则 + findings + 人工残留；`llm`=研究轨道：自动规则不产出 verdict、不加载人工、只读 findings |
+| `V4_QUALITY_FLOOR` | `0.55` | 画质可用线：B 低于此值 → 需重做/预超分 |
+| `V4_QUALITY_LOW` | `0.65` | 画质偏低线：FLOOR ≤ B 低于此值 → 建议修改；设为 0.55 可只保留一条保护线 |
 
 `v4_score.py` 的 ASR 固定 `temperature=0`、`condition_on_previous_text=False`，并把转写缓存为 `wav/*.asr.json`；同一视频重跑不会因 Whisper 温度回退产生分数漂移。
 
+### 5.2 LLM-only 研究轨道
+
+```powershell
+# 1) 约束（已有 constraints/ 可跳过）
+python -m constraint_service build-all --data-root data/prompts --out constraints
+
+# 2) VLM/LLM 语义 findings（已有 results/llm/semantic_findings 可跳过）
+python -m constraint_service judge `
+  --data-root C:\Users\Allen_work\duanju_v4_run\duanju `
+  --constraints constraints `
+  --asr-dir C:\Users\Allen_work\duanju_v4_run\wav `
+  --reference-dir C:\Users\Allen_work\duanju_v4_run\refs `
+  --focus-file data\semantic_focus.json `
+  --out results\llm\semantic_findings
+
+# 3) 传感器证据 → LLM 裁决（21 条）
+python -m constraint_service audit `
+  --scores results/llm/scores_v4_semantic.json `
+  --data-root C:\Users\Allen_work\duanju_v4_run\duanju `
+  --asr-dir C:\Users\Allen_work\duanju_v4_run\wav `
+  --out results/llm/sensor_findings
+
+# 4) 合并 findings
+python code/merge_findings.py --semantic results/llm/semantic_findings --sensor results/llm/sensor_findings --out results/llm/llm_only_findings
+
+# 5) LLM-only 评分（不跑自动检测器，不加载人工）
+$env:V4_COMPLIANCE_MODE="llm"
+$env:V4_FINDINGS_DIR="$PWD\results\llm\llm_only_findings"
+$env:V4_OUT="$PWD\results\llm\scores_v5_llm_only.json"
+python code/v4_score.py
+
+# 6) 报告
+python code/v4_report.py --scores results/llm/scores_v5_llm_only.json --out results/llm/v5_llm_only
+```
+
+混合轨道把 `V4_COMPLIANCE_MODE` 设为 `hybrid`（默认），`V4_FINDINGS_DIR=results/llm/semantic_findings`，`V4_MANUAL_FILE=code/assets/manual_findings_residual.json`。
+
 在 Colab 上复现原始环境：先运行 `code/colab/setup_v4.py`，再把资产放到 `/content/`（`correct_scores.json` 等）和 `/content/duanju`、`/content/models`；原始 `v4_score_colab.py` 使用 `/content` 硬编码路径。
 
-### 5.2 模型
+### 5.3 模型
 
 `python code/download_models.py` 会依次尝试多个源并强制校验 SHA256（见 `models/README.md`）。注意：
 
@@ -263,7 +326,7 @@ python code/v4_report.py --scores "$V4_OUT" --out reports
 - 通过 `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL` 连接任意 OpenAI 兼容服务；`response_format=json_object` 不支持时自动降级；
 - Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查；失败自动让模型修复（默认 2 轮）；
 - 确定性派生 `derived.v4_spec`，为后续替换 `v4_score.py` 的正则解析做准备；
-- 已用 DeepSeek（`deepseek-chat`）真实跑通 10 条提示词；同时自带本地 mock OpenAI 服务与 26 个测试，无真实 Key 也能跑通全链路。
+- 已用 DeepSeek（`deepseek-chat`）真实跑通 10 条提示词；同时自带本地 mock OpenAI 服务与 31 个测试，无真实 Key 也能跑通全链路。
 
 ```powershell
 pip install -r constraint_service/requirements.txt
@@ -284,7 +347,7 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 
 完整记录：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)；LLM 结果：[results/llm/](results/llm/)；约束模型：[results/llm/constraints/](results/llm/constraints/)。
 
-### 6.2 VLM/LLM 约束级判定（2026-12-17）
+### 6.2 VLM/LLM 约束级判定（2026-12-17，混合轨道）
 
 用 `constraint_service judge` 把原人工复核项交给 `deepseek-flash`（支持 image + text）做约束级取证：
 
@@ -295,7 +358,21 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 - 自动替代的 8 条：c2_v2 马夫重复 + 念提示词、c3_v2 额外人物、c4_v2 烟雾缺失 + 背景不符、c6_v1 车撞人、c7_v2 念提示词、c8_v2 两只黑猫；
 - 关键工程点：VLM 不是“一次性判全部”，而是按策略取证——`reference_scene_opening`（场景参考对比）、`effect_end`（结尾特效）、`extra_person_late`（结尾额外人物）、`negative_event`（禁止画面）、`prompt_read`（LLM 文本）；低置信度不进入评分，严重级别由代码策略统一。
 
+> 口径修正：这里的“完全不用人工项也是 16/16”仍然是**自动规则 + VLM/LLM 的混合结果**，自动规则（字幕/人声/同脸/黑白/台词）仍在评分里；它不等于“LLM 独立检测已验证”。v4.1 的 LLM-only 轨道见 6.3。
+
 完整记录：[docs/VLM约束级判定记录.md](docs/VLM约束级判定记录.md)；findings：[results/llm/semantic_findings/](results/llm/semantic_findings/)；语义版评分与报告：[results/llm/scores_v4_semantic.json](results/llm/scores_v4_semantic.json)、[results/llm/semantic/汇总_v4.md](results/llm/semantic/汇总_v4.md)。
+
+### 6.3 v4.1 LLM-only 研究轨道（2026-12-18）
+
+对应方法评审里“自动规则不直接参与评分、验证 LLM 检测与偏好一致”的要求：
+
+- **自动规则退出 verdict**：`V4_COMPLIANCE_MODE=llm` 下不运行自动检测器；自动检测器只提供传感器证据；
+- **新增传感器裁决**：`constraint_service audit` 把 ASR、字幕帧计数、同脸重复比例、黑白彩色统计等交给 LLM，由 LLM 按 rubric 判 8 类客观项（台词/字幕/人声/同脸/黑白），不读取自动 `missing/status/critical/has_subtitle` 等 verdict；21 条共 42,691 tokens，产出 11 条 findings，找回 c6_v2（同脸+黑白）与 c9_v2（字幕+人声）；
+- **不加载人工 findings**；VLM/LLM 语义 findings（9 条）+ 传感器 findings（11 条）合并为 20 条；
+- **结果**：16 条校准 **16/16**；21 条结论 **21/21** 与混合基线一致（10/1/10）；问题级对比 16/20（80%），缺 c2_v2/c4_v1 台词 partial、c5_v2 质量、c6_v2 方言，多出 4 条待裁决；
+- **修改建议**：`constraint_service suggest` 生成 12 条视频、41 条带时间戳建议（未人工评分）；
+- **仍未解决**：21 条仍是设计内样本；VLM focus/策略仍是设计期人工配置；没有留出集、双人标注、重复稳定性；纯 VLM/LLM 无工具（B1）未跑；
+- 详细记录：[docs/v4.1_整改与LLM_only实验.md](docs/v4.1_整改与LLM_only实验.md)。
 
 关于“大模型只解析提示词，还是也参与打分/汇总/修改意见”的分析，见 [docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)：
 
@@ -315,6 +392,10 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 6. **完整剧集未验证**：21 条都是 5–15 秒单条片段，不是多集多镜头成片；自动拆分分镜、跨镜头角色一致性都还没有数据。
 7. **无提示词视频**：v4 的合规系数依赖提示词；没有提示词时只能出质量参考分，不能验收。
 8. **VLM 语义判定仍有限**：本轮覆盖 c2/c3/c4/c6/c8 的高风险约束 + 全部念稿检测；`must/action`、`must/camera` 等未系统覆盖；VLM 存在波动（关键 critical 建议多次投票）；方言/主观质量仍需人工或专门模型。
+9. **LLM-only 仍不是盲测**：21 条是设计内样本；VLM 的 focus/策略（c3 红帽、c4 参考图/烟雾、c6 撞车）仍是设计期人工配置；没有留出集、双人标注、重复稳定性；B1 纯 VLM/LLM 无工具尚未运行。
+10. **问题级仍有缺口**：LLM-only 相对原基线缺 c2_v2/c4_v1 台词 partial、c5_v2 质量、c6_v2 方言；多出 4 条待人工裁决；人工清单本身不完整。
+11. **画质保护线未标定**：0.55/0.65 是业务初始值，当前 21 条没有 B<0.55 样本；c5_v2 处于“偏低→建议修改”。需要更多低分样本标定；可用 `V4_QUALITY_FLOOR` / `V4_QUALITY_LOW` 调整。
+12. **修改建议未人工评估**：41 条建议只做了生成与抽看；时间码部分只能写“需人工定位”；没有“修改后复检”闭环。
 
 这些也是我们希望继续讨论/改进的方向。
 
@@ -327,12 +408,14 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 - 技术报告（含 v3→v4 动机、完整方法、校准与边界）：[docs/技术报告.md](docs/技术报告.md)
 - 新手讲解（全部指标含义、方法、评分与 LLM 使用）：[docs/指标与LLM讲解_小白版.md](docs/指标与LLM讲解_小白版.md)
 - 方法评审（当前 benchmark 与原始 LLM-only 设计的偏差与整改建议）：[docs/方法评审_当前benchmark与原始设计.md](docs/方法评审_当前benchmark与原始设计.md)
+- v4.1 整改记录（合规/质量分离、LLM-only 轨道、传感器裁决、修改建议、限制）：[docs/v4.1_整改与LLM_only实验.md](docs/v4.1_整改与LLM_only实验.md)
+- LLM-only 报告：[results/llm/v5_llm_only/汇总_v4.md](results/llm/v5_llm_only/汇总_v4.md)；问题级对比：[results/llm/llm_only_issue_eval.md](results/llm/llm_only_issue_eval.md)
 - SOP：[docs/评分SOP.md](docs/评分SOP.md)
 - 总体设计：[docs/AI视频评分系统设计方案_v2.md](docs/AI视频评分系统设计方案_v2.md)
 - 约束模型服务：[constraint_service/README.md](constraint_service/README.md)
 - LLM 参与边界分析：[docs/LLM参与边界分析.md](docs/LLM参与边界分析.md)
 - LLM 接入复跑记录（DeepSeek / 21 条 / 三组对照）：[docs/LLM接入复跑记录.md](docs/LLM接入复跑记录.md)
-- VLM/LLM 约束级判定记录（人工复核 10→2，0 人工仍 16/16）：[docs/VLM约束级判定记录.md](docs/VLM约束级判定记录.md)
+- VLM/LLM 约束级判定记录（混合轨道：人工复核 10→2，0 人工仍 16/16）：[docs/VLM约束级判定记录.md](docs/VLM约束级判定记录.md)
 
 ---
 

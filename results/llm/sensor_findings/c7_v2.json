@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "第2镜要求台词“像。很像咪。”，ASR 仅在后两段检出“象”“很像迷”，内容基本对应但缺字/错字，判为台词部分不准。",
+      "time": "",
+      "evidence": "asr_segments 4-5s：\"象\"、5-6s：\"很像迷\"；dialogue_best_similarity=0.571",
+      "source": "llm_sensor"
+    }
+  ],
+  "raw": {
+    "findings": [
+      {
+        "level": "minor",
+        "type": "dialogue_partial",
+        "desc": "第2镜要求台词“像。很像咪。”，ASR 仅在后两段检出“象”“很像迷”，内容基本对应但缺字/错字，判为台词部分不准。",
+        "evidence": "asr_segments 4-5s：\"象\"、5-6s：\"很像迷\"；dialogue_best_similarity=0.571"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1427,
+    "completion_tokens": 634,
+    "total_tokens": 2061,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 532
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 403
+  },
+  "model": "deepseek-flash",
+  "case": "c7",
+  "video": "v2",
+  "key": "c7_v2"
+}

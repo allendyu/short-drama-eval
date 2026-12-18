@@ -1,0 +1,26 @@
+{
+  "key": "c9_v2",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "unrequested_subtitle",
+      "desc": "提示词未要求字幕且 has_dialogue_requirement=false、forbid.subtitle=false，但底部 OCR 在 6 个采样帧中有 3 帧检出文字（达到一半），属于未要求字幕却出现字幕。",
+      "time": "",
+      "evidence": "subtitle_text_frames=3, subtitle_sampled_frames=6（3/6）；has_dialogue_requirement=false, forbid.subtitle=false",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "critical",
+      "type": "unrequested_voice",
+      "desc": "提示词无任何台词/人声要求（has_dialogue_requirement=false），但 ASR 检出 0.2–3.2 秒约 3 秒的连续非空说话人声，属未要求人声。",
+      "time": "",
+      "evidence": "asr_segments=[[0.2,3.2,\"只守才你我人一邊記令他睡啊\"]]；has_dialogue_requirement=false",
+      "source": "llm_sensor"
+    }
+  ]
+}

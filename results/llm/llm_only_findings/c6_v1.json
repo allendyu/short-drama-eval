@@ -1,0 +1,28 @@
+{
+  "key": "c6_v1",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "negative_scene",
+      "desc": "VLM：不得展示大货车撞到小菊洪的碰撞镜头",
+      "time": "8.0-8.5s",
+      "source": "vlm",
+      "constraint_id": "C29",
+      "confidence": 0.96,
+      "evidence": "t=8.0s帧中，大货车正撞上站在路中间的小菊洪，小女孩身体位于车头前/车底，明确可见卡车撞击小女孩的碰撞画面；t=7.5s时卡车尚在小女孩身后逼近，t=8.5s转为黑屏。"
+    },
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "第4镜要求的唯一台词“我跳得最远！”在ASR转写中未匹配；ASR只识别出一段内容完全不同的短语音（相似度为0.0）。按规范，只有一句台词却未匹配，可能属于识别误差，因此只记 minor。",
+      "time": "",
+      "evidence": "required_dialogue[4]='我跳得最远！'; asr_segments[4.1-6.1]='Look how they're doing it!'; dialogue_best_similarity=0.0; dialogue_order_flag=false",
+      "source": "llm_sensor"
+    }
+  ]
+}

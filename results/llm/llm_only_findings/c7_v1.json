@@ -1,0 +1,18 @@
+{
+  "key": "c7_v1",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "MoMo 的台词内容基本呈现，但 ASR 识别与要求文本存在个别错字/缺字（“咪”识别为“迷”），属于台词部分不准。",
+      "time": "",
+      "evidence": "required_dialogue=“像。很像咪。”；asr_segments=[“像”,”很像迷”]；dialogue_best_similarity=0.571；dialogue_order_flag=false",
+      "source": "llm_sensor"
+    }
+  ]
+}

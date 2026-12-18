@@ -7,7 +7,9 @@
 - 输出经过 **Pydantic 结构校验 + 证据必须逐字来自提示词 + 语义一致性检查**，失败自动让模型修复（默认 2 次）；
 - 确定性代码派生 `derived.v4_spec`，可后续接现有 v4 评分器；
 - **VLM/LLM 约束级判定**（`judge` 子命令）：把负向画面、额外角色、特效、场景参考等高风险约束交给 `deepseek-flash`（image+text）取证，输出结构化 findings 供 v4 评分；
-- 附本地 mock OpenAI 服务与 26 个自动化测试，**无需真实 API Key 即可跑通全链路**。
+- **传感器裁决**（`audit` 子命令）：自动检测器只提供 ASR/OCR/人脸/饱和度等证据，由 LLM 按 rubric 判台词/字幕/人声/同脸/黑白，不读取自动 verdict；
+- **带时间戳修改建议**（`suggest` 子命令）：findings + 画质参考 → 可执行的修改动作；
+- 附本地 mock OpenAI 服务与 31 个自动化测试，**无需真实 API Key 即可跑通全链路**。
 
 > 关于“LLM 只解析，还是也参与打分/汇总/修改意见”的取舍，见 [docs/LLM参与边界分析.md](../docs/LLM参与边界分析.md)。
 
@@ -246,7 +248,7 @@ python -m constraint_service schema --out constraint_service/schema/constraint_m
 - `shots`：镜头与台词归属；
 - `v4_spec`：与现有 [code/v4_score.py](../code/v4_score.py) 兼容的 `chars/crowd/bw/dialect/forbid/negatives/shots/dialogue/has_dialogue` 结构。
 
-> 说明：当前 `code/v4_score.py` 仍使用规则解析 `parse_prompt`；`derived.v4_spec` 已准备好，后续可加一个 `--constraints <json>` 入口直接消费 LLM 约束，替换规则解析。尚未在本轮改动 v4 评分主流程，避免破坏已验证的 16/16 校准。
+> 说明：`code/v4_score.py` 已支持 `V4_CONSTRAINTS_DIR` 读取 `derived.v4_spec`；LLM-only 轨道通过 `V4_COMPLIANCE_MODE=llm` 关闭自动规则 verdict，只消费 findings。
 
 ---
 
@@ -298,11 +300,12 @@ python -m constraint_service schema --out constraint_service/schema/constraint_m
 python -m unittest discover -s constraint_service/tests -p "test_*.py" -v
 ```
 
-当前 **26 / 26 通过**，覆盖：
+当前 **31 / 31 通过**，覆盖：
 
 - schema / 派生 / 证据校验 / kind-type 校验 / 台词镜头引用；
 - 正常构建与落盘、证据修复、非法 JSON 修复、非法 schema 修复、修复耗尽后报错、`response_format` 自动降级；
 - FastAPI 的 health / build / build-case / validate / schema、缺 Key 503、校验失败 422、404。
+- 传感器裁决：只传测量值不传自动 verdict、findings 类型/级别过滤；修改建议 payload 与异常输入。
 - VLM/LLM 语义判定：严重级别策略、置信度阈值、verdict 归一化、缺失约束处理、类型映射。
 
 mock OpenAI 服务也可单独启动：
@@ -350,6 +353,38 @@ python -m constraint_service judge `
 - **输出**：`<case>_<video>.json`（含原始 verdict/evidence/usage，可审计）+ `findings.json`；`code/v4_score.py` 用 `V4_FINDINGS_DIR` 加载；
 - **`--all-risk`**：不按 focus、自动选全部 `negative_scene/extra_character/effect/scene` 约束；本轮主结果使用 focus（一次性全量判定噪声更大）；
 - 实际结果：人工复核项 10→2（残留 c5_v2 主观质量、c6_v2 方言），16/16 校准在 **0 人工项** 下仍成立；完整记录见 [docs/VLM约束级判定记录.md](../docs/VLM约束级判定记录.md)。
+
+### 传感器裁决（`audit` 子命令，LLM-only 轨道 B2）
+
+自动检测器只负责测量，LLM 负责判定：
+
+```powershell
+python -m constraint_service audit `
+  --scores results\llm\scores_v4_semantic.json `
+  --data-root "C:\Users\Allen_work\duanju_v4_run\duanju" `
+  --asr-dir "C:\Users\Allen_work\duanju_v4_run\wav" `
+  --out results\llm\sensor_findings
+```
+
+- 传入 LLM 的只有传感器证据：ASR、台词最佳相似度、字幕命中帧数/采样帧数、同脸重复比例、主脸聚类/预期角色数、黑白彩色帧数/比例；
+- **不传**自动 `missing / partial / status / critical / has_subtitle / extra` 等 verdict 字段；
+- LLM 按 rubric 判 `dialogue / dialogue_partial / dialogue_order / subtitle / unrequested_subtitle / unrequested_voice / duplicate / style_bw`；
+- 21 条实测 42,691 tokens、11 条 findings；c6_v2（同脸+黑白）、c9_v2（字幕+人声）被找回；详见 [docs/v4.1_整改与LLM_only实验.md](../docs/v4.1_整改与LLM_only实验.md)；
+- 这是 B2（LLM 裁决 + 工具取证），不是纯 VLM/LLM 无工具（B1）。
+
+### 修改建议（`suggest` 子命令）
+
+```powershell
+python -m constraint_service suggest `
+  --findings results\llm\llm_only_findings `
+  --scores results\llm\scores_v5_llm_only.json `
+  --data-root "C:\Users\Allen_work\duanju_v4_run\duanju" `
+  --out results\llm\revisions
+```
+
+- 输入：提示词、findings（含证据）、画质 B/画质档；
+- 输出：`time / issue / action / priority / expected_effect`；12 条视频、41 条建议；
+- 未做人工评分；传感器没有时间戳时会写“需人工定位”；没有“修改后复检”闭环。
 
 ---
 

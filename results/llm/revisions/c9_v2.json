@@ -1,0 +1,65 @@
+{
+  "key": "c9_v2",
+  "case": "c9",
+  "video": "v2",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "unrequested_subtitle",
+      "desc": "提示词未要求字幕且 has_dialogue_requirement=false、forbid.subtitle=false，但底部 OCR 在 6 个采样帧中有 3 帧检出文字（达到一半），属于未要求字幕却出现字幕。",
+      "time": "",
+      "evidence": "subtitle_text_frames=3, subtitle_sampled_frames=6（3/6）；has_dialogue_requirement=false, forbid.subtitle=false",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "critical",
+      "type": "unrequested_voice",
+      "desc": "提示词无任何台词/人声要求（has_dialogue_requirement=false），但 ASR 检出 0.2–3.2 秒约 3 秒的连续非空说话人声，属未要求人声。",
+      "time": "",
+      "evidence": "asr_segments=[[0.2,3.2,\"只守才你我人一邊記令他睡啊\"]]；has_dialogue_requirement=false",
+      "source": "llm_sensor"
+    }
+  ],
+  "quality": {
+    "B": 0.8395,
+    "quality_band": "正常"
+  },
+  "suggestions": [
+    {
+      "time": "0.2–3.2 秒（证据：asr_segments=[[0.2,3.2,\"只守才你我人一邊記令他睡啊\"]]）",
+      "issue": "提示词没有台词或人声要求（has_dialogue_requirement=false），但这段音频检出约 3 秒连续说话人声，属于未要求人声，并且这段人声还混入了提示词未要求的背景人声",
+      "action": "先做音频重制：对 0.2–3.2 秒整段做人声分离，去掉 ASR 检出的人声通道，保留原来的环境音或静音（提示词没有要求出现人声，因此静音也可接受）；如果无法干净分离，就直接把这段重配成纯环境音。若人声与画面动作或口型绑定，并且已经处理不干净，就按原提示词（固定镜头、白衣小孩低头看糖果、黑衣小孩身体微动、不转动风筝卷轴、糖果变灰）局部重生成 0.2–3.2 秒这段，并在生成设置中加上“禁止人声”“禁止背景音乐”的负向约束",
+      "priority": "高",
+      "expected_effect": "全片不再出现提示词未要求的说话人声，避免观众误以为有台词或配错音，同时也不影响原本要保留的无音乐、无人声纯净画面感"
+    },
+    {
+      "time": "全片（需人工定位；证据为 3/6 采样帧检到底部 OCR 文字，findings 未给出具体时间点，建议逐帧或按 0.5 秒步长定位）",
+      "issue": "提示词没有要求字幕，但采样帧中有 3/6 检到底部文字，属于未要求字幕却出现字幕，违反提示词约束，也破坏了固定镜头的干净构图",
+      "action": "先用人工逐帧确认字幕出现的起止时间，再按区间处理：优先对字幕区域做遮罩擦除或内容感知修复（字幕叠在白衣和黑衣小孩下半身或地面上时，要注意糖果变灰前后的地面纹理需保持连续）；如果字幕和画面元素混在一起、无法干净去除，就按原提示词重生成该区间画面，并在生成设置中显式加入“无字幕、无文字、无水印”的负向提示；同时对音频做字幕清除，并去掉与画面同步的硬字幕轨道，确保导出文件没有软字幕轨",
+      "priority": "高",
+      "expected_effect": "底部不再出现提示词未要求的字幕文字，画面构图恢复固定镜头的干净状态，避免出现“未要求字幕”验收项再次被扣分"
+    },
+    {
+      "time": "全片",
+      "issue": "两条 critical 都来自生成结果的输出污染（多出字幕和多出人声），并非画质本身的问题（quality_band=正常，B=0.8395）；因此需要把这类约束固定到后续的制作环节中，防止返工",
+      "action": "重建生成和后期模板：在生成配置中锁定负向约束“无字幕/无文字/无人声/无背景音乐”，并在合成和导出环节增加自动校验步骤：导出前对成品运行一次 ASR 和底部 OCR 抽检，确认人声与字幕命中率为 0 后再交付；抽检频率不低于每 6 帧 1 帧",
+      "priority": "中",
+      "expected_effect": "后续重制版本一次性通过字幕和人声两项验收，减少重复返工，并保持现有的正常画质水平不被二次生成拉低"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 683,
+    "completion_tokens": 856,
+    "total_tokens": 1539,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 171
+  },
+  "model": "deepseek-flash",
+  "error": null
+}

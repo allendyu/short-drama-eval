@@ -1,0 +1,18 @@
+{
+  "key": "c0_v1",
+  "mode": "llm_only",
+  "sources": [
+    "semantic_findings",
+    "sensor_findings"
+  ],
+  "findings": [
+    {
+      "level": "critical",
+      "type": "duplicate",
+      "desc": "未允许同脸重复（crowd_allowed=false），但同脸重复比例达 0.258，明显超过 0.1；主脸聚类仅 3 个，少于 4 个预期角色，说明不同角色之间复用了同一张脸。",
+      "time": "",
+      "evidence": "face_dup_ratio=0.258；face_main_clusters=3；face_expected_characters=4；face_sampled_frames=31；crowd_allowed=false",
+      "source": "llm_sensor"
+    }
+  ]
+}

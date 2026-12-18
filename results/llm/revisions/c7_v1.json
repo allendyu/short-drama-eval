@@ -1,0 +1,43 @@
+{
+  "key": "c7_v1",
+  "case": "c7",
+  "video": "v1",
+  "findings": [
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "MoMo 的台词内容基本呈现，但 ASR 识别与要求文本存在个别错字/缺字（“咪”识别为“迷”），属于台词部分不准。",
+      "time": "",
+      "evidence": "required_dialogue=“像。很像咪。”；asr_segments=[“像”,”很像迷”]；dialogue_best_similarity=0.571；dialogue_order_flag=false",
+      "source": "llm_sensor"
+    }
+  ],
+  "quality": {
+    "B": 0.7315,
+    "quality_band": "正常"
+  },
+  "suggestions": [
+    {
+      "time": "1—6s（镜头02 台词段，具体起止需人工逐帧定位）",
+      "issue": "MoMo 台词“像。很像咪。”ASR 识别为“像/很像迷”，台词相似度仅 0.571，末字“咪”发音/咬字不准，属于台词部分错误",
+      "action": "对该段台词重新配音：使用[MOMO音色10S]参考音色合成/重录“像。很像咪。”，重点校正“咪”字咬字与句尾收音；重配后与原口型对齐，若口型偏差仅做小幅自然口型微调（不做大幅张嘴）；同时逐帧确认该段无任何硬字幕/内嵌字幕残留（提示词要求全程无字幕）",
+      "priority": "中",
+      "expected_effect": "ASR 可正确识别为“像。很像咪。”，台词相似度提升至接近 1.0；口型自然、无夸张张嘴；画面无字幕，符合提示词与负面提示词要求"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 809,
+    "completion_tokens": 543,
+    "total_tokens": 1352,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 317
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 681
+  },
+  "model": "deepseek-flash",
+  "error": null
+}

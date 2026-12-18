@@ -1,0 +1,80 @@
+{
+  "key": "c6_v2",
+  "case": "c6",
+  "video": "v2",
+  "findings": [
+    {
+      "level": "critical",
+      "type": "duplicate",
+      "desc": "同脸重复比例达 0.52，明显超过阈值；主脸聚类 2 个，超过预期角色数 1，且并非人群场景可作豁免，因此属于同脸重复。",
+      "time": "",
+      "evidence": "face_dup_ratio=0.52，face_main_clusters=2，face_expected_characters=1，crowd_allowed=false",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "critical",
+      "type": "style_bw",
+      "desc": "要求黑白质感，但采样帧中检测到人脸和画面出现彩色，彩色占比偏高。",
+      "time": "",
+      "evidence": "bw_required=true，bw_face_color_frames=2（≥1），bw_color_ratio=0.75",
+      "source": "llm_sensor"
+    },
+    {
+      "level": "minor",
+      "type": "dialogue_partial",
+      "desc": "唯一要求台词“我跳得最远！”与 ASR 转写相似度极低；但只有 1 句台词且 ASR 可能识别误差，因此按 rubric 仅记 minor。",
+      "time": "",
+      "evidence": "required_dialogue[0]='我跳得最远！'，dialogue_best_similarity=0.095，ASR='整支的数字要不然可以刹菜高得起了'",
+      "source": "llm_sensor"
+    }
+  ],
+  "quality": {
+    "B": 0.664,
+    "quality_band": "正常"
+  },
+  "suggestions": [
+    {
+      "time": "全片（重点在 0:00-0:06 田边与小伙伴同框段、0:09-0:11 货车与菊洪同框段；具体帧需人工定位）",
+      "issue": "face_dup_ratio=0.52、face_main_clusters=2 超出预期唯一角色，片中非李菊洪人物也用了近似同脸，与“人脸严格参考李菊洪4岁阶段头部”的约束冲突。",
+      "action": "对出现两张同脸的主聚类镜头做重生成：用李菊洪4岁参考头/身体替换主角脸与身形，并在同一镜头内把小菊洪与其他人做差异区分（小伙伴改为背身/侧影/出画/浅景深虚化，大人远景可用，不加新角色特写）；重生成后按同一参考图重锁脸再出片。",
+      "priority": "高",
+      "expected_effect": "同一画面内不再出现双胞胎式同脸，主脸聚类收敛到 1，同脸重复比例降到阈值以下。"
+    },
+    {
+      "time": "0:00-0:00.5（黑白质感段；若全片均需黑白则覆盖全片 0:00-0:12，需人工确认后再做全片调色）",
+      "issue": "bw_required=true 但采样帧检测到人脸和画面仍有彩色，bw_color_ratio=0.75，黑白质感未落实。",
+      "action": "对该段做二次调色重出：转灰度、去除肤色偏暖残留，统一加胶片颗粒/轻微高对比，禁止任何彩色服饰与彩色道具色偏；若原生成素材已是彩色且去色后层次有问题，则直接以黑白描述重生成该段。",
+      "priority": "高",
+      "expected_effect": "采样帧无彩色残留，bw_face_color_frames 归零，黑白质感与跳跃石子格的特写节奏一致。"
+    },
+    {
+      "time": "0:04-0:06（小菊洪台词段，可连带 0:03-0:04 转身的嘴型衔接）",
+      "issue": "台词“我跳得最远！”与转写相似度仅 0.095，转写为“整支的数字要不然可以刹菜高得起了”，存在台词未按重庆话正确生成或口型/语音错配。",
+      "action": "重新配音并做口型对齐：用重庆话童声（奶声奶气、正常儿童语速、不抢拍）重录该句，句后留自然停顿；同时检查 0:04-0:06 画面无任何字幕/花字残留（严禁字幕），必要时重生成该镜头的口型。",
+      "priority": "中",
+      "expected_effect": "ASR 能稳定识别出“我跳得最远！”，相似度显著提升，重庆话口音真实、无字幕、无旁白。"
+    },
+    {
+      "time": "全片（可由 0:00-0:12 各段黑屏/硬切点逐一核对）",
+      "issue": "提示词最高优先级要求禁止后期音乐及音效，现有证据未确认音量条干净、易在声音替代段被后期音效污染。",
+      "action": "做一次声音合规复核：核对 0:07-0:11 的货车轰鸣、喇叭、刹车声皆为现场同期声而非后期叠加音效，去掉任何配乐轨与额外音效层；并在 0:04-0:06 保证只有童声台词与田野环境声。",
+      "priority": "中",
+      "expected_effect": "全片无配乐、无后期音效，仅保留现场环境声与同期声，符合最高优先级约束。"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1498,
+    "completion_tokens": 1219,
+    "total_tokens": 2717,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 442
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 218
+  },
+  "model": "deepseek-flash",
+  "error": null
+}
