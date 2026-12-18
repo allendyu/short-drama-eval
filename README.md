@@ -326,6 +326,7 @@ python -m uvicorn constraint_service.api:app --host 127.0.0.1 --port 8000
 - 讨论稿全文：[docs/microdrama-eval-issue.md](docs/microdrama-eval-issue.md)
 - 技术报告（含 v3→v4 动机、完整方法、校准与边界）：[docs/技术报告.md](docs/技术报告.md)
 - 新手讲解（全部指标含义、方法、评分与 LLM 使用）：[docs/指标与LLM讲解_小白版.md](docs/指标与LLM讲解_小白版.md)
+- 方法评审（当前 benchmark 与原始 LLM-only 设计的偏差与整改建议）：[docs/方法评审_当前benchmark与原始设计.md](docs/方法评审_当前benchmark与原始设计.md)
 - SOP：[docs/评分SOP.md](docs/评分SOP.md)
 - 总体设计：[docs/AI视频评分系统设计方案_v2.md](docs/AI视频评分系统设计方案_v2.md)
 - 约束模型服务：[constraint_service/README.md](constraint_service/README.md)
